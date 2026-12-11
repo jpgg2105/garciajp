@@ -48,7 +48,7 @@ name = site["name"]
 domain = site["domain"].rstrip("/")
 default_desc = site["description"]
 info = site.get("person", {})
-home_title = f"{name} · AI Developer, RAG, Agents and LLM Evaluation"
+home_title = f"{name} · AI Developer in Argentina, RAG and Agents"
 
 # Shared styles, content and code go to /assets so every page is small and its text comes first.
 import hashlib
@@ -81,6 +81,7 @@ person = {
     "alumniOf": [{"@type": "CollegeOrUniversity", "name": n} for n in info.get("alumniOf", [])],
     "worksFor": {"@type": "Organization", "name": info["worksFor"]} if info.get("worksFor") else None,
     "knowsAbout": info.get("knowsAbout", []),
+    "knowsLanguage": info.get("knowsLanguage"),
     "sameAs": [u for u in site["links"].values() if u],
 }
 person = {k: v for k, v in person.items() if v}
@@ -151,6 +152,8 @@ def head_for(path, title, desc, ld, noindex=False):
     graph = json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False).replace("</", "<\\/")
     out = out.replace('<script type="application/ld+json" id="ld">{}</script>',
                       f'<script type="application/ld+json" id="ld">{graph}</script>', 1)
+    if path.startswith("/writing/") and path != "/writing/":
+        out = out.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
     if noindex:
         out = out.replace('<meta name="color-scheme"', '<meta name="robots" content="noindex">\n<meta name="color-scheme"', 1)
     return out
@@ -179,9 +182,11 @@ for path, (title, desc, ld) in pages.items():
 (OUT / "404.html").write_text(head_for("/404.html", f"Not found · {name}", default_desc, [], noindex=True), encoding="utf-8")
 (OUT / ".nojekyll").write_text("", encoding="utf-8")
 today = date.today().isoformat()
+# A post's lastmod is its own date, so Google can trust the field; other pages use the build date.
+post_dates = {f"/writing/{p['slug']}/": p.get("updated") or p.get("date") for p in site.get("posts", [])}
 (OUT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{domain}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in pages)
+    + "".join(f"  <url><loc>{domain}{u}</loc><lastmod>{post_dates.get(u) or today}</lastmod></url>\n" for u in pages)
     + "</urlset>\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {domain}/sitemap.xml\n", encoding="utf-8")
 
