@@ -126,8 +126,9 @@ class Plate:
         s.ink[:] = 0
         s.acc[:] = 0
 
-    def line(s, P, w=2., p=1., red=False, al=1., dash=None):
-        """A stroke; p from 0 to 1 draws it along its own length."""
+    def line(s, P, w=2., p=1., red=False, al=1., dash=None, flat=False, clip=None):
+        """A stroke; p from 0 to 1 draws it along its own length. flat: square ends and true corners, for an end that
+        meets another line. clip: polygons (even-odd) that cut the stroke, for an end that takes the shape of a curve."""
         if p <= 0:
             return
         c, P = s.ctx[bool(red)], np.asarray(P, float)
@@ -139,10 +140,24 @@ class Plate:
         c.set_source_rgba(0, 0, 0, al)
         c.set_line_width(w)
         c.set_dash(dash or [])
+        c.save()
+        if clip is not None:
+            for K in clip:
+                c.move_to(*K[0])
+                for q in K[1:]:
+                    c.line_to(*q)
+                c.close_path()
+            c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
+            c.clip()
+        if flat:
+            c.set_line_cap(0)
+            c.set_line_join(0)
+            c.set_miter_limit(4)
         c.move_to(*P[0])
         for q in P[1:]:
             c.line_to(*q)
         c.stroke()
+        c.restore()
         c.set_dash([])
 
     def poly(s, P, red=False, al=1.):
@@ -254,13 +269,54 @@ def ring(c, x, y, r, w=9, red=False, kn=False):
     c.line(P, w, red=red)
 
 
-def hatch(c, x, y, r, a=0, gap=22, w=(4, 8)):
+def hatch(c, x, y, r, a=0, gap=22, w=(4, 8), clip=None):
+    """Parallel lines inside a circle: evenly spaced, the same margin on both sides, cut by the circle itself.
+    Draw the ring after it, so the ends lie under the outline."""
     d = np.array([np.cos(a), np.sin(a)])
     n = np.array([-d[1], d[0]])
-    for u in np.arange(-r + gap * 0.8, r - 4, gap):
-        h = max(r * r - u * u, 0) ** 0.5
+    m = max(round(2 * r / gap), 2)
+    clip = clip or [circle(x, y, r)]
+    for i in range(1, m):
+        u = r * (2 * i / m - 1)
+        h = (r * r - u * u) ** 0.5 + 8
         p = np.array([x, y]) + n * u
-        c.line([p - d * h, p + d * h], w[0] + (w[1] - w[0]) * (u + r) / (2 * r))
+        c.line([p - d * h, p + d * h], w[0] + (w[1] - w[0]) * i / m, flat=True, clip=clip)
+
+
+FAR = np.array([(0, -900), (3000, -900), (3000, 2000), (0, 2000)], float)
+outside = lambda *P: [FAR, *P]                                # for clip: everything but these shapes
+
+
+def loop(c, Q, w, red=False, clip=None):
+    """A closed outline with true corners. It starts and ends in the middle of a side, never on a corner."""
+    Q = np.asarray(Q, float)
+    m = (Q[0] + Q[1]) / 2
+    d = (Q[1] - Q[0]) / np.hypot(*(Q[1] - Q[0]))
+    c.line(np.vstack([[m], Q[1:], Q[:1], [m + d]]), w, red=red, flat=True, clip=clip)
+
+
+def link(c, p, q, rp, rq, w, red=False):
+    """A straight line between two discs of outer radius rp and rq. It ends just under their edge: draw the discs after it."""
+    p, q = np.asarray(p, float), np.asarray(q, float)
+    d = (q - p) / np.hypot(*(q - p))
+    k = lambda r: (r * r - w * w / 4) ** 0.5 - 2
+    c.line([p + d * k(rp), q - d * k(rq)], w, red=red, flat=True)
+
+
+def dots(c, P, gap, r, clear):
+    """A dotted line. Dots that would touch something are left out whole; clear(p) is the room around p."""
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+    n = round(s[-1] / gap)
+    for u in np.linspace(0, s[-1], n + 1):
+        p = np.array([np.interp(u, s, P[:, 0]), np.interp(u, s, P[:, 1])])
+        if clear(p) > r + 4:
+            c.dot(*p, r=r, red=False)
+
+
+def seg_dist(p, a, b):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    t = np.clip((p - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1)
+    return np.hypot(*(p - a - (b - a) * t))
 
 
 def box(c, x0, y0, x1, y1, w=9, h=0, acc=False, lw=5):
@@ -268,9 +324,11 @@ def box(c, x0, y0, x1, y1, w=9, h=0, acc=False, lw=5):
     if acc:
         c.poly(Q, True)
     elif h:
-        for y in np.arange(y0 + h, y1 - 4, h):
-            c.line([(x0 + 9, y), (x1 - 9, y)], lw)
-    c.line(Q + [Q[0]], w, red=acc)
+        m = round((y1 - y0) / h)
+        for i in range(1, m):
+            y = y0 + (y1 - y0) * i / m
+            c.line([(x0, y), (x1, y)], lw, flat=True)
+    loop(c, Q, w, red=acc)
 
 # ---------------------------------------------------------------- 6. the thirty drawings (red=True means "in the accent")
 C0 = (1530, 500)
@@ -285,36 +343,39 @@ def ellipse(c):
     def f(P):
         return np.array(C0) + (np.asarray(P) @ M.T) * [Z, -Z]
 
-    t = np.linspace(0, 6.2832, 181)
+    t = np.linspace(0, 2 * np.pi, 361)
+    edge = f(np.c_[np.cos(t), np.sin(t)])
     for i in range(1, n):
         y = -1 + 2 * i / n
-        x = (1 - y * y) ** 0.5
-        c.line([f((-x, y)), f((x, y))], 3 + 5 * ((1 - y) / 2) ** 1.4)
-    c.line(f(np.c_[np.cos(t), np.sin(t)]), 10)
+        x = (1 - y * y) ** 0.5 + 0.06
+        c.line([f((-x, y)), f((x, y))], 3 + 5 * ((1 - y) / 2) ** 1.4, flat=True, clip=[edge])
     for i in (0, 1):
-        e = U[:, i] * SG[i] / SG[0]
-        c.line([pt(C0, Z, -e), pt(C0, Z, e)], 26, red=True)
+        e = U[:, i] * SG[i] / SG[0] * (1 + 0.04 / SG[i] * SG[0])
+        c.line([pt(C0, Z, -e), pt(C0, Z, e)], 26, red=True, flat=True, clip=[edge])
+    c.line(edge, 10)
 
 
 def descent(c):
     L = np.array([1.0, 2.6])
     R = rot(np.radians(28))
-    t = np.linspace(0, 6.2832, 241)
+    t = np.linspace(0, 2 * np.pi, 241)
 
     def f(P):
         return np.array([1555, 500]) + (np.asarray(P) @ R.T) * [1, -1]
 
-    for j, v in enumerate(np.linspace(0.13, 1, 7)):
-        c.line(f(np.c_[np.cos(t), np.sin(t) / L[1] ** 0.5] * v * 318), 5 + j * 1.2)
+    for j in range(7):
+        c.line(f(np.c_[np.cos(t), np.sin(t) / L[1] ** 0.5] * (j + 1) / 7 * 318), 5 + j * 1.2)
     p = np.array([-232.0, 128.0])
+    p *= 318 / np.hypot(p[0], p[1] * L[1] ** 0.5)             # it starts on the outer contour and ends in the centre
     P = [p]
     for _ in range(16):
         p = p - 0.62 * p * L / 1.0 * np.array([0.45, 1.0])
         P.append(p)
+    P[-1] = p * 0
     P = f(np.array(P))
     c.line(P, 20, red=True)
     c.dot(*P[0], r=28)
-    c.dot(*P[-1], r=22)
+    c.dot(*P[-1], r=20)
 
 
 def attention(c):
@@ -322,13 +383,14 @@ def attention(c):
     y = 640
     q = 5
     w = [0.25, 0.95, 0.2, 0.45, 0.7, 0, 0.3]
-    for i, x in enumerate(xs):
-        if i != q:
-            t = np.linspace(0, np.pi, 90)
-            m = (x + xs[q]) / 2
-            r = abs(x - xs[q]) / 2
-            red = i == 1
-            c.line(np.c_[m + r * np.cos(t), y - 46 - np.sin(t) * r * 1.75], 30 if red else 5 + w[i] * 16, red=red)
+    for i in (0, 2, 3, 4, 6, 1):                              # the marked one last: the others run into it
+        x = xs[i]
+        t = np.linspace(0, np.pi, 90)
+        m = (x + xs[q]) / 2
+        r = abs(x - xs[q]) / 2
+        red = i == 1
+        P = np.c_[m + r * np.cos(t), y - 46 - np.sin(t) * r * 1.75]
+        c.line(np.vstack([[(m + r, y - 6)], P, [(m - r, y - 6)]]), 30 if red else 5 + w[i] * 16, red=red, flat=True)
     for i, x in enumerate(xs):
         c.line([(x, y), (x, y + 190)], 44, red=i in (1,))
 
@@ -340,32 +402,31 @@ def heap(c):
         px, py = N[i // 2]
         N[i] = (px + (-1 if i % 2 == 0 else 1) * 320 / 2**d, 170 + d * 205)
     path = [1, 3, 6, 12]
+    r = lambda i: [62, 50, 40, 30][int(np.log2(i))]
     for i in range(2, 16):
         if i not in path:
-            c.line([N[i // 2], N[i]], 9)
-    c.line([N[i] for i in path], 26, red=True)
+            link(c, N[i // 2], N[i], r(i // 2) + 4.5, r(i) + 4.5, 9)
+    for i in path[1:]:
+        link(c, N[i // 2], N[i], r(i // 2) + 4.5, r(i) + 4.5, 26, red=True)
     for i, (x, y) in N.items():
-        r = [66, 54, 44, 34][int(np.log2(i))]
-        t = np.linspace(0, 6.2832, 90)
-        c.knock(np.c_[x + r * np.cos(t), y + r * np.sin(t)])
         if i in path:
-            c.dot(x, y, r=r)
+            c.dot(x, y, r=r(i) + 4.5)
         else:
-            c.line(np.c_[x + r * np.cos(t), y + r * np.sin(t)], 9)
-            for u in np.arange(-r + 12, r - 4, 14):
-                h = (r * r - u * u) ** 0.5
-                c.line([(x - h, y + u), (x + h, y + u)], 3 + 3 * (u + r) / (2 * r))
+            hatch(c, x, y, r(i), 0, 14, (3, 6))
+            ring(c, x, y, r(i))
 
 
 def bayes(c):
     r = 225
     a, b = (1450, 490), (1640, 490)
-    hatch(c, *a, r, -0.6)
-    hatch(c, *b, r, 0.6)
     h = np.arccos(95 / r)
     t = np.linspace(-h, h, 60)
+    u = np.linspace(h, 2 * np.pi - h, 120)
+    for (x, y), s in ((a, 1), (b, -1)):                       # each circle without the lens
+        far = np.c_[x + s * r * np.cos(u), y + r * np.sin(u)]
+        near = np.c_[x + s * (190 - r * np.cos(t)), y + r * np.sin(t)]
+        hatch(c, x, y, r, -0.6 * s, clip=[np.vstack([far, near])])
     L = np.r_[np.c_[a[0] + r * np.cos(t), 490 + r * np.sin(t)], np.c_[b[0] - r * np.cos(t), 490 - r * np.sin(t)]]
-    c.knock(L)
     c.poly(L, True)
     ring(c, *a, r, 11)
     ring(c, *b, r, 11)
@@ -391,7 +452,6 @@ def overfit(c):
 
     y = m(x) + n
     X = np.linspace(1265, 1825, 200)
-    c.line(np.c_[X, m(X)], 10, dash=[2, 24])
     k = []
     xx = np.r_[2 * x[0] - x[1], x, 2 * x[-1] - x[-2]]
     yy = np.r_[y[0] + 120, y, y[-1] + 120]
@@ -403,47 +463,51 @@ def overfit(c):
             0.5
             * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t**3)
         )
-    c.line(np.vstack(k), 22, red=True)
+    k = np.vstack(k)
+    dots(c, np.c_[X, m(X)], 16, 4, lambda p: min(np.hypot(*(k - p).T).min() - 11, np.hypot(x - p[0], y - p[1]).min() - 35))
+    c.line(k, 22, red=True)
     for a, b in zip(x, y):
-        ring(c, a, b, 30, 10, kn=True)
-        hatch(c, a, b, 30, 0, 13, (4, 6))
+        c.knock(circle(a, b, 30))
+        hatch(c, a, b, 30, 0, 12, (4, 6))
+        ring(c, a, b, 30, 10)
 
 
 def clusters(c):
     g = np.random.default_rng(8)
-    for (x, y), R, a in (((1390, 290), 165, 0.5), ((1690, 420), 160, -0.5), ((1470, 690), 175, 1.4)):
+    for (x, y), R, a in (((1390, 290), 165, 0.5), ((1710, 429), 160, -0.5), ((1483, 707.5), 175, 1.4)):
         P = []
         while len(P) < 9:
-            q = g.uniform(-R + 30, R - 30, 2)
-            if 62 < np.hypot(*q) < R - 30 and all(np.hypot(*(q - p)) > 58 for p in P):
+            q = g.uniform(-R + 40, R - 40, 2)
+            if 74 < np.hypot(*q) < R - 40 and all(np.hypot(*(q - p)) > 61 for p in P):
                 P.append(q)
         ring(c, x, y, R, 7)
         for q in P:
-            ring(c, x + q[0], y + q[1], 21, 7)
             hatch(c, x + q[0], y + q[1], 21, a, 10, (3, 5))
+            ring(c, x + q[0], y + q[1], 21, 7)
         c.dot(x, y, r=36)
 
 
 def neurons(c):
     Ls = [
         [(1290, y) for y in (250, 490, 730)],
-        [(1540, y) for y in (150, 376, 604, 830)],
+        [(1540, 490 + k * 340 / 3) for k in (-3, -1, 1, 3)],
         [(1790, y) for y in (350, 630)],
     ]
     pa = [Ls[0][1], Ls[1][1], Ls[2][1]]
     for A, B in zip(Ls, Ls[1:]):
         for a in A:
             for b in B:
-                c.line([a, b], 5)
-    c.line(pa, 24, red=True)
+                if not (a in pa and b in pa):
+                    link(c, a, b, 61, 61, 5)
+    for a, b in zip(pa, pa[1:]):
+        link(c, a, b, 61, 61, 24, red=True)
     for L in Ls:
         for a in L:
             if a in pa:
-                c.knock(np.c_[a[0] + 66 * np.cos(T), a[1] + 66 * np.sin(T)])
-                c.dot(*a, r=58)
+                c.dot(*a, r=61)
             else:
-                ring(c, *a, 56, 10, kn=True)
                 hatch(c, *a, 56, 0, 16, (4, 8))
+                ring(c, *a, 56, 10)
 
 
 def convolve(c):
@@ -454,82 +518,104 @@ def convolve(c):
             x, y = x0 + i * s, y0 + j * s
             v = np.exp(-((i - 2.2) ** 2 + (j - 3) ** 2) / 5)
             n = int(2 + v * 8)
-            for k in range(n):
-                q = y + 8 + (s - 16) * (k + 0.5) / n
-                c.line([(x + 10, q), (x + s - 10, q)], 3 + 5 * v)
-    for k in range(7):
-        c.line([(x0, y0 + k * s), (x0 + 6 * s, y0 + k * s)], 5)
-        c.line([(x0 + k * s, y0), (x0 + k * s, y0 + 6 * s)], 5)
+            for k in range(1, n + 1):
+                q = y + s * k / (n + 1)
+                c.line([(x, q), (x + s, q)], 3 + 3.5 * v, flat=True)
+    for k in range(1, 6):
+        c.line([(x0, y0 + k * s), (x0 + 6 * s, y0 + k * s)], 5, flat=True)
+        c.line([(x0 + k * s, y0), (x0 + k * s, y0 + 6 * s)], 5, flat=True)
+    loop(c, [(x0, y0), (x0 + 6 * s, y0), (x0 + 6 * s, y0 + 6 * s), (x0, y0 + 6 * s)], 7)
     a, b = x0 + s, y0 + s
-    c.line([(a, b), (a + 3 * s, b), (a + 3 * s, b + 3 * s), (a, b + 3 * s), (a, b)], 28, red=True)
+    loop(c, [(a, b), (a + 3 * s, b), (a + 3 * s, b + 3 * s), (a, b + 3 * s)], 28, red=True)
 
 
 def diffusion(c):
     g = np.random.default_rng(3)
     r = 330
-    o = (1550, 490)
-    for u in np.arange(-r + 14, r, 24):
+    o = np.array((1550, 490))
+    X = -r * 0.44                                             # up to here nothing has moved yet
+    kept = []
+    rows = (np.arange(27) - 13) * 24.0
+    for u in rows:
         h = (r * r - u * u) ** 0.5
-        xs = np.arange(-h, h, 34)
-        for x in xs:
+        if -h < X - 20:
+            c.line([o + (-h, u), o + (X, u)], 10, red=True)
+    for u in rows:
+        h = (r * r - u * u) ** 0.5
+        for x in np.arange(max(X + 24, X + 24 + 40 * np.ceil((-h - X - 24) / 40)), h - 12, 40):
             q = np.clip((x + r * 0.45) / (r * 1.3), 0, 1) ** 1.4
-            L = min(34, h - x)
-            if g.random() < q * 0.35:
+            L = 28 * (1 - 0.3 * q)
+            if q > 0.05 and g.random() < q * 0.3:
                 continue
-            p = np.array([o[0] + x, o[1] + u]) + g.normal(0, 1, 2) * q * 62
-            a = g.normal(0, 1) * q * 1.5
-            c.line([p, p + np.array([np.cos(a), np.sin(a)]) * L * (1 - 0.35 * q)], 10, red=x < -r * 0.42)
+            for _ in range(40):                               # moved and turned at random, but never onto another
+                p = np.array([x, u]) + g.normal(0, 1, 2) * q * 62
+                a = g.normal(0, 1) * q * 1.5
+                e = p + np.array([np.cos(a), np.sin(a)]) * L
+                S = np.linspace(p, e, 6)
+                if max(np.hypot(*p), np.hypot(*e)) > r + 45 or p[0] < X + 22:
+                    continue
+                if all(np.hypot(*(S[:, None] - K[None]).transpose(2, 0, 1)).min() > 17 for K in kept):
+                    kept.append(S)
+                    c.line([o + p, o + e], 10)
+                    break
 
 
 def margin(c):
     d = np.array([0.62, -0.785])
-    n = np.array([0.785, 0.62])
+    d /= np.hypot(*d)
+    n = np.array([-d[1], d[0]])
     o = np.array([1545, 490])
-    for u in np.arange(-84, 85, 21):
-        if abs(u) > 24:
-            c.line([o + n * u - d * 430, o + n * u + d * 430], 9 if abs(u) > 80 else 4)
+    for u in (-84, -58.3, -35.2, 35.2, 58.3, 84):             # the same clear space between all of them
+        c.line([o + n * u - d * 430, o + n * u + d * 430], 9 if abs(u) > 80 else 4)
     c.line([o - d * 440, o + d * 440], 28, red=True)
-    for a, b in ((-150, 230), (-165, 20), (-140, -190), (-255, 120), (-270, -80)):
+    for a, b in ((-150, 230), (-165, 20), (-150, -190), (-255, 120), (-270, -80)):
         p = o + n * a + d * b
-        c.dot(*p, r=34, red=False)
-    for a, b in ((150, 190), (140, -20), (165, -235), (255, 80), (262, -130)):
+        c.dot(*p, r=35, red=False)
+    for a, b in ((150, 190), (150, -20), (165, -235), (255, 80), (262, -130)):
         p = o + n * a + d * b
-        ring(c, *p, 32, 10)
+        ring(c, *p, 30, 10)
 
 
 def recursion(c):
     o = np.array([1545, 490])
-    q = np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]]) * 285.0
-    for k in range(11):
-        P = q @ rot(k * np.radians(13)).T * (0.80**k) + o
-        last = k == 10
-        if k == 10:
-            c.poly(P, True)
-        elif k % 2 == 0 and k < 9:
-            In = q @ rot((k + 1) * np.radians(13)).T * (0.80 ** (k + 1)) + o  # hatch the four corner triangles
+    th = np.radians(15)
+    s = 1 / (np.cos(th) + np.sin(th))                         # so the corners of each square lie on the sides of the one before
+    sq = lambda k: np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]]) * 285.0 @ rot(k * th).T * s**k + o
+    for k in range(10):
+        P, In = sq(k), sq(k + 1)
+        if k % 2 == 0:                                        # hatch the four corner triangles
+            m = max(10 - k, 4)
             for j in range(4):
                 a, b, d = P[j], In[j], In[(j - 1) % 4]
-                for t in np.linspace(0.15, 0.95, max(9 - k, 3)):
-                    c.line([a + (b - a) * t, a + (d - a) * t], max(5.5 - 0.4 * k, 3))
-        c.line(np.vstack([P, P[:1]]), max(11 - 0.7 * k, 5), red=False) if not last else None
+                e = (b - d) / np.hypot(*(b - d)) * 14
+                for t in np.arange(1, m) / m:
+                    c.line([a + (d - a) * t - e, a + (b - a) * t + e], max(5.5 - 0.4 * k, 3), flat=True, clip=[P])
+        if k == 9:
+            c.poly(In, True)
+    for k in range(10):
+        loop(c, sq(k), max(11 - 0.7 * k, 5), clip=[sq(k - 1)] if k else None)
 
 
 def vectors(c):
     o = np.array([1290, 800])
-    for r in (190, 340, 490, 640):
-        t = np.linspace(-0.04, np.pi / 2 + 0.04, 60)
-        c.line(np.c_[o[0] + r * np.cos(t) * 0.92, o[1] - r * np.sin(t)], 5, dash=[2, 20])
-    for a, l, red in ((82, 560, 0), (68, 640, 0), (49, 700, 1), (33, 520, 0), (17, 600, 0), (6, 430, 0)):
+    V = []
+    for a, l in ((82, 560), (68, 640), (33, 520), (17, 600), (6, 430), (49, 700)):
         a = np.radians(a)
         d = np.array([np.cos(a) * 0.92, -np.sin(a)])
-        d /= np.hypot(*d)
+        V.append((d / np.hypot(*d), l, l == 700))
+    def room(p):
+        w = min(seg_dist(p, o, o + d * (l - 40)) - (13 if red else 5.5) for d, l, red in V)
+        return min(w, *(seg_dist(p, o + d * (l - 45), o + d * l) - (28 if red else 18) for d, l, red in V))
+    for r in (190, 340, 490, 640):
+        t = np.linspace(-0.04, np.pi / 2 + 0.04, 200)
+        dots(c, np.c_[o[0] + r * np.cos(t) * 0.92, o[1] - r * np.sin(t)], 16, 3, room)
+    for d, l, red in V:
         n = np.array([-d[1], d[0]])
         e = o + d * l
-        w = 26 if red else 11
         h = 70 if red else 46
-        c.line([o, e - d * h * 0.8], w, red=bool(red))
-        c.poly([e, e - d * h + n * h * 0.48, e - d * h - n * h * 0.48], bool(red))
-    c.knock(np.c_[o[0] + 44 * np.cos(T), o[1] + 44 * np.sin(T)])
+        c.line([o + d * 36, e - d * h * 0.8], 26 if red else 11, red=red, flat=True)
+        c.poly([e, e - d * h + n * h * 0.48, e - d * h - n * h * 0.48], red)
+    c.knock(circle(*o, 38))
     ring(c, *o, 38, 11)
 
 
@@ -557,46 +643,55 @@ def maze(c):
         par[q] = (x, y)
         seen.add(q)
         st.append(q)
-    for y in range(n):
-        for x in range(n):
-            X, Y = x0 + x * s, y0 + y * s
-            if x < n - 1 and ((x, y), (x + 1, y)) not in op:
-                c.line([(X + s, Y), (X + s, Y + s)], 13)
-            if y < n - 1 and ((x, y), (x, y + 1)) not in op:
-                c.line([(X, Y + s), (X + s, Y + s)], 13)
-    c.line([(x0, y0), (x0 + n * s, y0), (x0 + n * s, y0 + n * s), (x0, y0 + n * s), (x0, y0)], 15)
+    # walls: every straight run is one stroke. It stops in the middle of a wall that goes on, and squares a corner
+    up = lambda i, j: 0 < i < n and 0 <= j < n and ((i - 1, j), (i, j)) not in op       # a wall from (i, j) down
+    lie = lambda i, j: 0 < j < n and 0 <= i < n and ((i, j - 1), (i, j)) not in op      # a wall from (i, j) right
+    def runs(wall, end):
+        for i in range(1, n):
+            k = 0
+            while k < n:
+                j = k
+                while j < n and wall(i, j):
+                    j += 1
+                if j > k:
+                    yield i, k * s - end(i, k), j * s + end(i, j)
+                k = j + 1
+    for i, a, b in runs(up, lambda i, j: 0 if j in (0, n) or lie(i, j) or lie(i - 1, j) else 6.5):
+        c.line([(x0 + i * s, y0 + a), (x0 + i * s, y0 + b)], 13, flat=True)
+    for i, a, b in runs(lambda i, j: lie(j, i), lambda i, j: 0 if j in (0, n) or (up(j, i) and up(j, i - 1)) else 6.5):
+        c.line([(x0 + a, y0 + i * s), (x0 + b, y0 + i * s)], 13, flat=True)
+    loop(c, [(x0, y0), (x0 + n * s, y0), (x0 + n * s, y0 + n * s), (x0, y0 + n * s)], 15)
     p = [(n - 1, n - 1)]
     while p[-1] != (0, 0):
         p.append(par[p[-1]])
     P = [(x0 + (x + 0.5) * s, y0 + (y + 0.5) * s) for x, y in p]
-    c.line(P, 24, red=True)
-    c.dot(*P[0], r=32)
-    c.dot(*P[-1], r=32)
+    c.line(P, 24, red=True, flat=True)
+    c.dot(*P[0], r=28)
+    c.dot(*P[-1], r=28)
 
 
 def cube(c):
     n = 3
     s = 108
-    ex = np.array([0.866, 0.5]) * s
-    ey = np.array([-0.866, 0.5]) * s
+    ex = np.array([0.75**0.5, 0.5]) * s
+    ey = np.array([-(0.75**0.5), 0.5]) * s
     ez = np.array([0, -1]) * s
     o = np.array([1545, 490.0])
-
-    def face(a, u, v, k, acc, m):
-        Q = [a, a + u, a + u + v, a + v]
-        if acc:
-            c.poly(Q, True)
-        else:
-            for t in np.linspace(0, 1, m + 2)[1:-1]:
-                c.line([a + v * t + u * 0.07, a + v * t + u * 0.93], k)
-        c.line(Q + [Q[0]], 9)
-
     for i in range(n):
         for j in range(n):
-            t = o + ez * 0
-            face(t - ex * (i + 1) - ey * (j + 1) + 0 * ez, ex, ey, 3, (i, j) == (0, 0), 3)  # top
-            face(t - ex * (i + 1) - ez * (j + 1), ex, ez, 6, (i, j) == (0, 0), 6)  # left
-            face(t - ey * (i + 1) - ez * (j + 1), ey, ez, 9, (i, j) == (0, 0), 6)  # right
+            for p, u, v, k, m in ((ex, ex, ey, 3, 4), (ex, ex, ez, 6, 7), (ey, ey, ez, 9, 7)):      # top, left, right
+                a = o - u * (i + 1) - v * (j + 1)
+                if i or j:
+                    for t in np.arange(1, m) / m:
+                        c.line([a + v * t, a + v * t + u], k, flat=True)
+                else:
+                    c.poly([a, a + u, a + u + v, a + v], True)
+    for k in range(n):                                        # each line of the grid runs over two faces
+        for u, v, w in ((ex, ey, ez), (ey, ex, ez), (ez, ex, ey)):
+            if k or u is ez:
+                c.line([o - u * k - v * n, o - u * k, o - u * k - w * n], 9, flat=True)
+    c.line([o, o - ez * n], 9, flat=True)
+    loop(c, [o - (ex * a + ey * b + ez * d) * n for a, b, d in ((1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 1, 1), (0, 0, 1), (1, 0, 1))], 9)
 
 
 def graph(c):
@@ -614,17 +709,18 @@ def graph(c):
         (4, 7),
     ]
     pa = [7, 3, 8, 2]
+    red = [{a, b} for a, b in zip(pa, pa[1:])]
     for a, b in E:
-        c.line([N[a], N[b]], 6)
-    c.line([N[i] for i in pa], 24, red=True)
+        if {a, b} not in red:
+            link(c, N[a], N[b], 59, 59, 6)
+    for a, b in zip(pa, pa[1:]):
+        link(c, N[a], N[b], 59, 59, 24, red=True)
     for i, p in enumerate(N):
-        r = 54
         if i in pa:
-            c.knock(np.c_[p[0] + (r + 8) * np.cos(T), p[1] + (r + 8) * np.sin(T)])
-            c.dot(*p, r=r)
+            c.dot(*p, r=59)
         else:
-            ring(c, *p, r, 10, kn=True)
-            hatch(c, *p, r, i * 0.7, 15, (4, 7))
+            hatch(c, *p, 54, i * 0.7, 15, (4, 7))
+            ring(c, *p, 54, 10)
 
 
 def tokens(c):
@@ -642,27 +738,20 @@ def tokens(c):
         x = 1240
         for i, w in enumerate(ws):
             w *= k
-            acc = (j, i) in ((2, 3),)
-            h = 84
-            r = h / 2
-            t1 = np.linspace(np.pi / 2, 3 * np.pi / 2, 20)
-            t2 = np.linspace(-np.pi / 2, np.pi / 2, 20)
+            r = 42
+            t1 = np.linspace(np.pi / 2, 3 * np.pi / 2, 40)
+            t2 = np.linspace(-np.pi / 2, np.pi / 2, 40)
             rr = min(r, w / 2)
             P = np.vstack(
-                [
-                    np.c_[x + rr + rr * np.cos(t1), y - r * np.sin(t1) * -1],
-                    np.c_[x + w - rr + rr * np.cos(t2), y + r * np.sin(t2)],
-                ]
+                [np.c_[x + rr + rr * np.cos(t1), y + r * np.sin(t1)], np.c_[x + w - rr + rr * np.cos(t2), y + r * np.sin(t2)]]
             )
+            acc = (j, i) == (2, 3)
             if acc:
                 c.poly(P, True)
             elif (i + j) % 2 == 0:
-                for u in np.arange(-r + 14, r - 6, 15):
-                    h_ = rr * (1 - (u / r) ** 2) ** 0.5
-                    c.line([(x + rr - h_, y + u), (x + w - rr + h_, y + u)], 5)
-                c.line(np.vstack([P, P[:1]]), 9)
-            else:
-                c.line(np.vstack([P, P[:1]]), 9)
+                for u in range(-28, 29, 14):
+                    c.line([(x, y + u), (x + w, y + u)], 5, flat=True, clip=[P])
+            c.line(np.vstack([P, P[:1]]), 9, red=acc)
             x += w + 24
 
 
@@ -680,35 +769,39 @@ def stack(c):
 
 
 def target(c):
+    for a in np.linspace(0, 2 * np.pi, 73)[:-1]:
+        d = np.array([np.cos(a), np.sin(a)])
+        c.line([(CX, CY) + d * 245, (CX, CY) + d * 320], 5, flat=True)
+        c.line([(CX, CY) + d * 95, (CX, CY) + d * 170], 4, flat=True)
     for r in (320, 245, 170, 95):
         ring(c, CX, CY, r, 11)
-    for a in np.linspace(0, 2 * np.pi, 73)[:-1]:
-        c.line([(CX + 252 * np.cos(a), CY + 252 * np.sin(a)), (CX + 313 * np.cos(a), CY + 313 * np.sin(a))], 5)
-        c.line([(CX + 102 * np.cos(a), CY + 102 * np.sin(a)), (CX + 163 * np.cos(a), CY + 163 * np.sin(a))], 4)
     c.dot(CX, CY, r=44)
 
 
 def hourglass(c):
-    for i, h in enumerate((310, 210, 110, 0, 110, 210, 310)):
-        x = 1250 + i * 98
+    H_ = (310, 210, 110, 0, 110, 210, 310)
+    X = [CX + 98 * (i - 3) for i in range(7)]
+    for i in range(6):                                        # corner to corner, and straight at the centre of the disc
+        a, b = [(X[k] + s * 26, H_[k]) if H_[k] else (X[k] + s * 26, 42) for k, s in ((i, 1), (i + 1, -1))]
+        for s in (-1, 1):
+            c.line([(a[0], CY + s * a[1]), (b[0], CY + s * b[1])], 5, flat=True)
+    for x, h in zip(X, H_):
         if h:
             box(c, x - 26, CY - h, x + 26, CY + h, 10, 20)
         else:
             c.dot(x, CY, r=52)
-    for i, (a, b) in enumerate(((310, 210), (210, 110), (110, 40), (40, 110), (110, 210), (210, 310))):
-        x = 1250 + i * 98
-        [c.line([(x + 30, CY + s * a), (x + 68, CY + s * b)], 5) for s in (-1, 1)]
 
 
 def stairs(c):
-    P = [(1235, 200)]
-    for i in range(6):
-        P += [(1235 + (i + 1) * 103, 200 + i * 108), (1235 + (i + 1) * 103, 200 + (i + 1) * 108)]
-    for x in np.arange(1255, 1850, 22):
-        i = min(int((x - 1235) // 103), 5)
-        c.line([(x, 214 + i * 108), (x, 810)], 6)
-    c.line(P[:-1], 24, red=True)
-    c.line([(1235, 812), (1855, 812)], 11)
+    x0, n, w, h = 1235, 6, 103, 108
+    for k in range(n * 5 + 1):                                # five lines to a tread, so every tread is ruled alike
+        i = min(k // 5, n - 1)
+        c.line([(x0 + k * w / 5, 211 + i * h), (x0 + k * w / 5, 807.5)], 6, flat=True)
+    c.line([(x0 - 3, 812), (x0 + n * w + 3, 812)], 11, flat=True)
+    P = [(x0 - 3, 200)]
+    for i in range(1, n):
+        P += [(x0 + i * w, 200 + (i - 1) * h), (x0 + i * w, 200 + i * h)]
+    c.line(P + [(x0 + n * w + 3, 200 + (n - 1) * h)], 24, red=True, flat=True)
 
 
 def dag(c):
@@ -719,18 +812,17 @@ def dag(c):
         p, q = np.array(N[a], float), np.array(N[b], float)
         d = (q - p) / np.hypot(*(q - p))
         n = np.array([-d[1], d[0]])
-        e = q - d * 70
+        e = q - d * 61                                        # the tip rests on the edge of the circle
         R = (a, b) in red
-        c.line([p, e - d * 30], 22 if R else 8, red=R)
         h = 64 if R else 44
+        c.line([p + d * 56, e - d * h * 0.8], 22 if R else 8, red=R, flat=True)
         c.poly([e, e - d * h + n * h * 0.5, e - d * h - n * h * 0.5], R)
     for i, (x, y) in enumerate(N):
         if i in (0, 2, 5):
-            c.knock(np.c_[x + 66 * np.cos(T), y + 66 * np.sin(T)])
-            c.dot(x, y, r=56)
+            c.dot(x, y, r=61)
         else:
-            ring(c, x, y, 56, 10, kn=True)
             hatch(c, x, y, 56, 0.5, 16, (4, 7))
+            ring(c, x, y, 56, 10)
 
 
 def confusion(c):
@@ -739,74 +831,76 @@ def confusion(c):
         for j in range(4):
             x, y = CX - 312 + j * s, CY - 312 + i * s
             box(
-                c, x + 7, y + 7, x + s - 7, y + s - 7, 9, 0 if (i + j) % 3 == 1 else 14 if (i + j) % 2 else 26, i == j
+                c, x + 9.5, y + 9.5, x + s - 9.5, y + s - 9.5, 9, 0 if (i + j) % 3 == 1 else 14 if (i + j) % 2 else 26, i == j
             )
 
 
 def spiral(c):
     t = np.linspace(0, 5.25 * 2 * np.pi, 900)
     r = 18 + t / t[-1] * 310
-    c.line(np.c_[CX + r * np.cos(t - np.pi / 2), CY + r * np.sin(t - np.pi / 2)], 15)
-    k = t > 4.25 * 2 * np.pi
-    c.line(np.c_[CX + r * np.cos(t - np.pi / 2), CY + r * np.sin(t - np.pi / 2)][k], 28, red=True)
+    P = np.c_[CX + r * np.cos(t - np.pi / 2), CY + r * np.sin(t - np.pi / 2)]
+    k = int(np.searchsorted(t, 4.25 * 2 * np.pi))
+    c.line(P[: k + 1], 15)
+    d = (P[k + 1] - P[k]) / np.hypot(*(P[k + 1] - P[k]))
+    n = np.array([-d[1], d[0]])
+    back = np.array([P[k] - n * 20, P[k] + n * 20, P[k] + n * 20 - d * 20, P[k] - n * 20 - d * 20])
+    c.line(P[k:], 28, red=True, clip=outside(back))           # square where it takes over from the thin line
 
 
 def residual(c):
+    t = np.linspace(-np.pi / 2, np.pi / 2, 60)
+    for a, b in ((398, 742), (226, 570)):
+        red = a == 226
+        P = np.c_[1655 + 165 * np.cos(t) * (1 if red else 0.62), (a + b) / 2 + (b - a) / 2 * np.sin(t)]
+        c.line(np.vstack([[(1640, a)], P, [(1640, b)]]), 26 if red else 9, red=red, flat=True)
     for i in range(4):
         y = 170 + i * 172
+        i < 3 and c.line([(1465, y + 112), (1465, y + 172)], 10, flat=True)
         box(c, 1290, y, 1640, y + 112, 11, 18)
-        i < 3 and c.line([(1465, y + 118), (1465, y + 166)], 10)
-    t = np.linspace(-np.pi / 2, np.pi / 2, 60)
-    for a, b in ((226, 570), (398, 742)):
-        red = a == 226
-        c.line(
-            np.c_[1655 + 165 * np.cos(t) * (1 if red else 0.62), (a + b) / 2 + (b - a) / 2 * np.sin(t)],
-            26 if red else 9,
-            red=red,
-        )
 
 
 def waves(c):
-    x = np.linspace(1230, 1860, 200)
+    x = np.linspace(1200, 1890, 220)
+    B = np.array([(1225, 0), (1865, 0), (1865, 1000), (1225, 1000)], float)      # all cut on the same two verticals
     for i in range(9):
         c.line(
             np.c_[x, 190 + i * 75 + 44 * np.sin((x - 1230) / 630 * 4 * np.pi + i * 0.55) * (1 - abs(i - 4) * 0.08)],
             26 if i == 1 else 10,
-            red=i == 1,
+            red=i == 1, flat=True, clip=[B],
         )
 
 
 def sun(c):
     for i, a in enumerate(np.linspace(0, 2 * np.pi, 37)[:-1] - np.pi / 2):
-        l = [330, 230, 280][i % 3]
+        l = [330, 230, 280, 330, 250][min(i % 9, 9 - i % 9)]  # the same on both sides of each orange ray
         R = i % 9 == 0
         c.line(
-            [(CX + 120 * np.cos(a), CY + 120 * np.sin(a)), (CX + l * np.cos(a), CY + l * np.sin(a))],
+            [(CX + 90 * np.cos(a), CY + 90 * np.sin(a)), (CX + l * np.cos(a), CY + l * np.sin(a))],
             24 if R else 10,
-            red=R,
+            red=R, clip=outside(circle(CX, CY, 114)),
         )
-    ring(c, CX, CY, 92, 11)
     hatch(c, CX, CY, 92, 0.6, 18, (4, 8))
+    ring(c, CX, CY, 92, 11)
 
 
 def hexes(c):
     s = 78
+    R = 66
+    a = np.arange(6) * np.pi / 3 + np.pi / 6
     for q in range(-2, 3):
         for r in range(-2, 3):
             if abs(q + r) > 2:
                 continue
-            x, y = CX + s * 1.732 * (q + r / 2) * 0.98, CY + s * 1.5 * r * 0.98
-            P = np.array(
-                [[x + s * 0.9 * np.cos(a), y + s * 0.9 * np.sin(a)] for a in np.arange(7) * np.pi / 3 + np.pi / 6]
-            )
-            if (q, r) in ((0, -2), (0, -1), (1, -1)):
+            x, y = CX + s * 3**0.5 * (q + r / 2) * 0.98, CY + s * 1.5 * r * 0.98
+            P = np.c_[x + R * np.cos(a), y + R * np.sin(a)]
+            acc = (q, r) in ((0, -2), (0, -1), (1, -1))
+            if acc:
                 c.poly(P, True)
-            else:
-                if (q - r) % 3 != 1:
-                    for u in np.arange(-s * 0.7, s * 0.72, 19):
-                        h = min(s * 0.76, (s * 0.9 - abs(u)) * 1.732) - 10
-                        c.line([(x - h, y + u), (x + h, y + u)], 5)
-                c.line(P, 10)
+            elif (q - r) % 3 != 1:
+                for i in range(1, 7):
+                    u = R * (2 * i / 7 - 1)
+                    c.line([(x - R, y + u), (x + R, y + u)], 5, flat=True, clip=[P])
+            loop(c, P, 10, red=acc)
 
 # ---------------------------------------------------------------- 7. which drawing, which word, which colours
 F, A, E = "AI Fundamentals", "Advanced AI", "AI Engineering"
@@ -859,8 +953,8 @@ class Tape:
     """Records the strokes of a drawing so they can be replayed little by little."""
     def __init__(s):
         s.ops = []
-    def line(s, P, w=2., p=1., red=False, al=1., dash=None):
-        s.ops.append(("line", bool(red), dict(P=np.array(P, float), w=w, al=al, dash=dash)))
+    def line(s, P, w=2., p=1., red=False, al=1., dash=None, flat=False, clip=None):
+        s.ops.append(("line", bool(red), dict(P=np.array(P, float), w=w, al=al, dash=dash, flat=flat, clip=clip)))
     def poly(s, P, red=False, al=1.):
         s.ops.append(("poly", bool(red), dict(P=np.array(P, float), al=al)))
     def dot(s, x, y, r=6, red=True):
@@ -895,7 +989,7 @@ def draw(c, art, cx=CX, cy=CY, scale=1., ink=1., accent=1.):
         if p <= 0:
             continue
         if name == "line":
-            c.line(a["P"], a["w"], p, red, a["al"], a["dash"])
+            c.line(a["P"], a["w"], p, red, a["al"], a["dash"], a["flat"], a["clip"])
         elif name == "poly":
             c.poly(a["P"], red, a["al"] * p)
         elif name == "dot":

@@ -30,42 +30,70 @@ DRAW = dict(bell=bell, ellipse=ellipse, attention=attention, heap=heap, bayes=ba
     maze=maze, recursion=recursion, graph=graph, cube=cube, sorting=sorting, stack=stack, target=target, hourglass=hourglass,
     stairs=stairs, dag=dag, confusion=confusion, spiral=spiral, residual=residual, waves=waves, sun=sun, hexes=hexes)
 
-def rdp(P, e=.06):
-    if len(P) < 3: return P
-    a, b = P[0], P[-1]; d = b - a; L = np.hypot(*d)
-    r = P - a
-    h = np.hypot(*r.T) if L < 1e-9 else np.abs(d[0] * r[:, 1] - d[1] * r[:, 0]) / L
-    i = int(np.argmax(h))
-    if h[i] <= e: return np.array([a, b])
-    return np.vstack([rdp(P[:i + 1], e)[:-1], rdp(P[i:], e)])
 n1 = lambda v: f"{v:.1f}".rstrip("0").rstrip(".")
+n2 = lambda v: f"{v:.2f}".rstrip("0").rstrip(".")
+def bend(P):
+    """A smooth run of points as cubic curves through some of them, so that no curve shows facets."""
+    D = np.diff(P, axis=0); a = np.unwrap(np.arctan2(D[:, 1], D[:, 0])); L = np.hypot(*D.T)
+    t = np.r_[a[0] - (a[1] - a[0]) / 2, (a[1:] * L[:-1] + a[:-1] * L[1:]) / (L[1:] + L[:-1]), a[-1] + (a[-1] - a[-2]) / 2]
+    s = np.r_[0, np.cumsum(L)]; turn = np.r_[0, np.cumsum(np.abs(np.diff(t)))]; out, i = "", 0
+    while i < len(P) - 1:
+        j = max(min(int(np.searchsorted(turn, turn[i] + .5)), len(P) - 1), i + 1)
+        while True:
+            h = (s[j] - s[i]) / 3; q1 = P[i] + h * np.array([np.cos(t[i]), np.sin(t[i])]); q2 = P[j] - h * np.array([np.cos(t[j]), np.sin(t[j])])
+            u = ((s[i:j + 1] - s[i]) / (s[j] - s[i]))[:, None]
+            B = P[i] * (1 - u) ** 3 + 3 * q1 * u * (1 - u) ** 2 + 3 * q2 * u * u * (1 - u) + P[j] * u ** 3
+            if j == i + 1 or np.hypot(*(B - P[i:j + 1]).T).max() < .08: break
+            j = i + max((j - i) * 3 // 4, 1)
+        out += "C" + " ".join(f"{n2(x)} {n2(y)}" for x, y in (q1, q2, P[j])); i = j
+    return out
+def trace(P):
+    """Straight pieces and corners as lines, the rest as curves."""
+    P = np.asarray(P, float); P = P[np.r_[True, np.hypot(*np.diff(P, axis=0).T) > 1e-6]]
+    D = np.diff(P, axis=0); L = np.hypot(*D.T)
+    straight = L > 4 * np.median(L) if len(P) > 8 else np.ones(len(L), bool)
+    a = np.arctan2(D[:, 1], D[:, 0]); corner = np.abs((np.diff(a) + np.pi) % (2 * np.pi) - np.pi) > .35
+    out, i = f"M{n2(P[0, 0])} {n2(P[0, 1])}", 0
+    while i < len(L):
+        j = i + 1
+        if not straight[i]:
+            while j < len(L) and not straight[j] and not corner[j - 1]: j += 1
+        out += bend(P[i:j + 1]) if j - i > 3 else "".join(f"L{n2(x)} {n2(y)}" for x, y in P[i + 1:j + 1]); i = j
+    return out
 def shape(P, closed):
     """A path, or a circle when the points are one."""
     m = (P.max(0) + P.min(0)) / 2; r = np.hypot(*(P - m).T)
-    if len(P) > 60 and r.std() < .3 and np.hypot(*(P[0] - P[-1])) < 6: return "circle", f'cx="{n1(m[0])}" cy="{n1(m[1])}" r="{n1(r.mean())}"'
-    return "path", 'd="M' + "L".join(f"{n1(x)} {n1(y)}" for x, y in rdp(P)) + ("Z" if closed else "") + '"'
+    if len(P) > 60 and r.std() < .3 and np.hypot(*(P[0] - P[-1])) < 6: return "circle", f'cx="{n2(m[0])}" cy="{n2(m[1])}" r="{n2(r.mean())}"'
+    return "path", f'd="{trace(P)}{"Z" if closed else ""}"'
 
 for name, art in DRAW.items():
     t = Tape(); art(t)
     kinds = [r for _, r, _ in t.ops]
     for i in range(len(kinds) - 1, -1, -1):
         if kinds[i] is None: kinds[i] = kinds[i + 1] if i + 1 < len(kinds) else False
-    lo, hi, body = np.array([9e9, 9e9]), -np.array([9e9, 9e9]), []
+    lo, hi, body, clips = np.array([9e9, 9e9]), -np.array([9e9, 9e9]), [], {}
     total = {k: max(kinds.count(k), 1) for k in (False, True)}; seen = {False: 0, True: 0}
     for (op, _, a), red in zip(t.ops, kinds):
         P = a["P"] if "P" in a else np.array([[a["x"] - a["r"], a["y"] - a["r"]], [a["x"] + a["r"], a["y"] + a["r"]]])
-        w = a.get("w", 0) / 2; lo, hi = np.minimum(lo, P.min(0) - w), np.maximum(hi, P.max(0) + w)
+        w = a.get("w", 0) / 2; l, h, cut = P.min(0) - w, P.max(0) + w, ""
+        if a.get("clip"):
+            K = a["clip"]; tag, g = shape(K[0], True)
+            if tag == "path": g = 'clip-rule="evenodd" d="' + "".join(trace(q) + "Z" for q in K) + '"'
+            cut = f' clip-path="url(#{clips.setdefault(f"<{tag} {g}/>", f"{name}{len(clips)}")})"'
+            if K[0] is not FAR: l, h = np.maximum(l, K[0].min(0)), np.minimum(h, K[0].max(0))
+        lo, hi = np.minimum(lo, l), np.maximum(hi, h)
         k = "a" if red else "i"; q = seen[red] / total[red]; seen[red] += 1; st = f'style="--q:{q:.3f}"'
         if op == "line":
             tag, g = shape(P, False)
             dash = f' stroke-dasharray="{" ".join(map(str, a["dash"]))}"' if a["dash"] else ' pathLength="1"'
-            body.append(f'<{tag} class="{k} {"g" if a["dash"] else "s"}" {st} stroke-width="{n1(a["w"])}"{dash} {g}/>')
+            body.append(f'<{tag} class="{k} {"g" if a["dash"] else "s"}{" b" if a["flat"] else ""}" {st} stroke-width="{n1(a["w"])}"{dash}{cut} {g}/>')
         elif op == "poly": tag, g = shape(P, True); body.append(f'<{tag} class="{k} f{" up" if name == "bell" else ""}" {st} {g}/>')
         elif op == "knock": tag, g = shape(P, True); body.append(f'<{tag} class="{k} k" {st} {g}/>')
         else: body.append(f'<circle class="{k} f" {st} cx="{n1(a["x"])}" cy="{n1(a["y"])}" r="{n1(a["r"])}"/>')
     lo -= 6; hi += 6; x, y = lo; w, h = hi - lo
-    css = ".i{stroke:#EEF4FA}.a{stroke:#FF7A30}.s,.g{fill:none;stroke-linecap:round;stroke-linejoin:round}.f{stroke:none}.i.f{fill:#EEF4FA}.a.f{fill:#FF7A30}.k{fill:#122C4E;stroke:none}"
-    (ART / f"{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{n1(x)} {n1(y)} {n1(w)} {n1(h)}" width="{n1(w)}" height="{n1(h)}"><style>{css}</style>' + "".join(body) + "</svg>")
+    defs = "<defs>" + "".join(f'<clipPath id="{i}">{d}</clipPath>' for d, i in clips.items()) + "</defs>" if clips else ""
+    css = ".i{stroke:#EEF4FA}.a{stroke:#FF7A30}.s,.g{fill:none;stroke-linecap:round;stroke-linejoin:round}.b{stroke-linecap:butt;stroke-linejoin:miter}.f{stroke:none}.i.f{fill:#EEF4FA}.a.f{fill:#FF7A30}.k{fill:#122C4E;stroke:none}"
+    (ART / f"{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{n1(x)} {n1(y)} {n1(w)} {n1(h)}" width="{n1(w)}" height="{n1(h)}"><style>{css}</style>' + defs + "".join(body) + "</svg>")
 
 # paper (background) and grain (tiny gaps in the ink)
 g = cv2.resize(ground("BlueOrange"), (1920, 1080), interpolation=cv2.INTER_AREA)
