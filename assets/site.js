@@ -272,11 +272,11 @@ function initStage(){
       M.animate(layers[3].querySelector(".log .ok"), { clipPath:["inset(0 100% 0 0)","inset(0 0% 0 0)"] }, { duration:.8, ease:"easeInOut", delay:.2 });
     }
   }
-  if (M && M.scroll){
+  if (M && M.scroll && zoomed() === 1){
     const stop = M.scroll(p => render(p), { target: track, offset: ["start start", "end end"] });
     stageCleanup = typeof stop === "function" ? stop : null;
   } else {
-    const onScroll = () => { const r = track.getBoundingClientRect(); render(-r.top / (r.height - innerHeight)); };
+    const onScroll = () => render(trackAt(track));
     addEventListener("scroll", onScroll, {passive:true});
     stageCleanup = () => removeEventListener("scroll", onScroll);
   }
@@ -3486,8 +3486,11 @@ const even = (L, d) => { const v = L / (2 * Math.max(1, Math.round((L / d - 1) /
 
 /* stage controller */
 let exCleanup = null;
+/* how far a pinned track has scrolled, 0 to 1. On large monitors the page is zoomed (--z): offsets then count in page pixels, so it is measured on screen */
+const zoomed = () => +getComputedStyle(document.documentElement).getPropertyValue("--z") || 1;
+const trackAt = t => { const r = t.getBoundingClientRect(), k = zoomed() * t.offsetHeight / r.height; return -r.top * k / (r.height * k - innerHeight); };
 function exDraw(canvas, scene, S, time, C){
-  const dpr = Math.min(devicePixelRatio || 1, 2), cw = canvas.clientWidth, ch = canvas.clientHeight;
+  const dpr = Math.min((devicePixelRatio || 1) * zoomed(), 2.5), cw = canvas.clientWidth, ch = canvas.clientHeight;
   if (!cw || !ch) return;
   if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)){ canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr); }
   const ctx = canvas.getContext("2d");
@@ -3533,8 +3536,8 @@ function initExplainer(){
     if (!done && P > .97){ done = true; GA.event("explainer-finished/" + location.pathname.split("/").filter(Boolean).pop()); }
   };
   let stopScroll;
-  if (M && M.scroll){ const st = M.scroll(p => setP(p), { target: track, offset: ["start start", "end end"] }); stopScroll = typeof st === "function" ? st : null; }
-  else { const on = () => { const r = track.getBoundingClientRect(); setP(-r.top / (r.height - innerHeight)); }; addEventListener("scroll", on, { passive: true }); on(); stopScroll = () => removeEventListener("scroll", on); }
+  if (M && M.scroll && zoomed() === 1){ const st = M.scroll(p => setP(p), { target: track, offset: ["start start", "end end"] }); stopScroll = typeof st === "function" ? st : null; }
+  else { const on = () => setP(trackAt(track)); addEventListener("scroll", on, { passive: true }); on(); stopScroll = () => removeEventListener("scroll", on); }
   const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) loop(); }, { rootMargin: "100px" });
   io.observe(track);
   const t0 = performance.now();
@@ -3576,7 +3579,9 @@ const monthKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0
 const stop = (t, big) => `<span class="nb">${esc(t)}<span class="stop"></span></span>`;
 /* a title whose last word carries the full stop, unless it already ends in a question mark */
 const titled = t => /[?!.…]$/.test(t) ? esc(t) : esc(t.replace(/\S+$/, "")) + stop(t.match(/\S+$/)[0]);
-const wordHTML = w => `<span class="word"><span class="reveal">${esc(w)}</span><span class="stop"></span></span>`;
+/* how far the ink of each first letter starts from its box, so that big words sit exactly on the margin */
+const LSB = { A:.017, W:.004, M:-.009, T:-.01, I:-.033, L:-.037, P:-.04, H:-.046, R:-.05, O:-.05, C:-.053, S:-.06 };
+const wordHTML = w => `<span class="word" style="--lsb:${LSB[(lang === "es" ? tr(w) : w)[0]] ?? -.03}em"><span class="reveal">${esc(w)}</span><span class="stop"></span></span>`;
 const plate = (art, alt = "") => `<div class="plate" data-art="${art}"><img src="/assets/art/${art}.svg" alt="${esc(alt)}" width="640" height="640"${alt ? "" : ' aria-hidden="true"'}></div>`;
 /* Every page opens like a thumbnail: label, word, full stop, engraving. */
 const pageHead = (label, n, word, text, art, extra = "") => `
@@ -3604,7 +3609,7 @@ const otherNotes = () => [...SITE.posts].filter(p => p.notes).sort((a,b) => b.da
 const postHTML = p => { const es = (T.posts || {})[p.slug]; return `<a class="post" href="${url(`/writing/${p.slug}/`)}"><img src="/assets/art/${p.art}.svg" alt="" width="92" height="92" loading="lazy"><h3>${esc(es ? es[0] : p.title)}</h3><p>${esc(es ? es[1] : p.excerpt)}</p><span class="d">${tagHTML(p.kind)}${p.kind === "explainer" ? `${p.steps.length} steps` : fmt(p.date)}</span></a>`; };
 const exStage = (scene, title, steps) => `
       <section class="build explainer" id="ex" data-scene="${esc(scene)}" aria-label="${esc(title)}, step by step">
-        <div class="build-track" style="height:${steps.length * 90}vh">
+        <div class="build-track" style="height:calc(${steps.length * 90}vh/var(--z,1))">
           <div class="pin">
             <ol class="steps">${steps.map(([t, d], i) => `<li class="step${i ? "" : " on"}"><span class="n">${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>
             <div class="screen" aria-hidden="true">
@@ -3681,23 +3686,25 @@ const ctaHTML = () => { const [w, t, mail, cv, call] = T.talk || ["Talk", "Want 
 /* The chapters of the About page; each one takes its number from this list */
 const aboutToc = () => [["why", T.about], ["how-i-build", T.stage], ["how-i-measure", T.measure], ["stack", "Stack"], ["what-i-do", "What I can do for you"], ["how-i-work", "How I work"]].filter(c => c[1]);
 const chapterN = id => { const L = aboutToc(), n = L.findIndex(c => c[0] === id); return `<h2 class="chapter">${L[n][1]}<i>${n + 1}</i></h2>`; };
+/* the bars: the height of the base line, of one point and of the picture ("tall" matches the code beside it) */
+const measureChart = (cls, B, k, H) => { const top = v => +(B - v * k).toFixed(1); return `<svg class="${cls}" viewBox="-10 0 530 ${H}" role="img" aria-label="${T.chartAlt}">
+              <g fill="none" stroke="#EEF4FA" stroke-width="3">
+                ${[[80,78],[300,72]].map(([x,v]) => { const y0 = top(v), n = Math.round((B - y0) / 11); let o = ""; for (let i = 1; i < n; i++){ const y = y0 + (B - y0) * i / n; o += `<path d="M${x + 1.5} ${y.toFixed(1)}h77" stroke-width="${(1.8 + 2.4 * i / n).toFixed(1)}"/>`; } return o + `<rect x="${x + 1.5}" y="${y0 + 1.5}" width="77" height="${+(B - y0 - 1.5).toFixed(1)}"/>`; }).join("")}
+              </g>
+              <rect x="170" y="${top(86)}" width="80" height="${+(86 * k).toFixed(1)}" fill="#FF7A30"/><rect x="390" y="${top(90)}" width="80" height="${+(90 * k).toFixed(1)}" fill="#FF7A30"/>
+              <path d="M40 ${top(100)}V${B}H510" fill="none" stroke="#EEF4FA" stroke-width="4.5"/>
+              <g font-size="20" fill="#EEF4FA"><text x="28" y="${B + 6}" text-anchor="end">0</text><text x="28" y="${top(100) + 7}" text-anchor="end">100</text>
+              <text x="120" y="${top(78) - 10}" text-anchor="middle">78%</text><text x="340" y="${top(72) - 10}" text-anchor="middle">72%</text>
+              <text x="165" y="${B + 31}" text-anchor="middle" font-style="italic">${T.all}</text><text x="385" y="${B + 31}" text-anchor="middle" font-style="italic">${T.hop}</text></g>
+              <g font-size="26" fill="#FF7A30" text-anchor="middle"><text x="210" y="${top(86) - 10}">86%</text><text x="430" y="${top(90) - 10}">90%</text></g>
+            </svg>`; };
 const measureHTML = () => `
       <section id="how-i-measure">
         ${chapterN("how-i-measure")}
         <div class="measure">
           <div><h3>${T.chart}</h3>
-            <svg viewBox="-10 0 530 322" role="img" aria-label="${T.chartAlt}">
-              <g fill="none" stroke="#EEF4FA" stroke-width="3">
-                ${[[80,85],[300,100]].map(([x,y0]) => { let o = ""; const n = Math.round((280 - y0) / 11); for (let i = 1; i < n; i++){ const y = y0 + (280 - y0) * i / n; o += `<path d="M${x + 1.5} ${y.toFixed(1)}h77" stroke-width="${(1.8 + 2.4 * i / n).toFixed(1)}"/>`; } return o; }).join("")}
-                <rect x="81.5" y="86.5" width="77" height="193.5"/><rect x="301.5" y="101.5" width="77" height="178.5"/>
-              </g>
-              <rect x="170" y="65" width="80" height="215" fill="#FF7A30"/><rect x="390" y="55" width="80" height="225" fill="#FF7A30"/>
-              <path d="M40 30V280H510" fill="none" stroke="#EEF4FA" stroke-width="4.5"/>
-              <g font-size="20" fill="#EEF4FA"><text x="28" y="286" text-anchor="end">0</text><text x="28" y="37" text-anchor="end">100</text>
-              <text x="120" y="75" text-anchor="middle">78%</text><text x="340" y="90" text-anchor="middle">72%</text>
-              <text x="165" y="311" text-anchor="middle" font-style="italic">${T.all}</text><text x="385" y="311" text-anchor="middle" font-style="italic">${T.hop}</text></g>
-              <g font-size="26" fill="#FF7A30" text-anchor="middle"><text x="210" y="55">86%</text><text x="430" y="45">90%</text></g>
-            </svg>
+            ${measureChart("short", 280, 2.5, 322)}
+            ${measureChart("tall", 376, 3.66, 418)}
             <p class="note">${T.chartNote}</p></div>
           <div><h3>${T.code}</h3>
 <pre tabindex="0"><span class="kw">def</span> bootstrap_ci(xs, samples=2000, seed=0):
@@ -3755,7 +3762,7 @@ const V = {
     const i = SITE.projects.findIndex(p => p.slug === slug);
     if (i < 0) return V.notfound();
     const p = SITE.projects[i], prev = SITE.projects[i-1], next = SITE.projects[i+1];
-    const flow = f => `<div><h3 class="flow-title">${esc(f.title)}</h3><ol class="flow">${f.steps.map(([n,d],k) => `<li>${k ? `<span class="arrow">${ICONS.arrow}</span>` : ""}<div class="node">${esc(n)}${d ? `<small>${esc(d)}</small>` : ""}</div></li>`).join("")}</ol></div>`;
+    const flow = f => `<div><h3 class="flow-title">${esc(f.title)}</h3><ol class="flow n${f.steps.length}">${f.steps.map(([n,d],k) => `<li>${k ? `<span class="arrow">${ICONS.arrow}</span>` : ""}<div class="node">${esc(n)}${d ? `<small>${esc(d)}</small>` : ""}</div>${k < f.steps.length - 1 ? `<span class="arrow next">${ICONS.arrow}</span>` : ""}</li>`).join("")}</ol></div>`;
     const links = [
       ...(p.repos || (p.code ? [["See the code", p.code]] : [])).map(([label, href]) => `<a class="btn line" href="${esc(href)}" target="_blank" rel="noopener">${ICONS.github.replace('viewBox','width="16" height="16" viewBox')} ${esc(label)}</a>`),
       p.demo ? `<a class="btn" href="${esc(p.demo)}" target="_blank" rel="noopener">Try the live demo <span class="arr">${ICONS.ext}</span></a>` : "",
@@ -3817,7 +3824,7 @@ const V = {
           <h2>Projects</h2><div>${R.projects.map(job).join("")}</div>
           <h2>Education</h2><div>${R.education.map(job).join("")}</div>
           <h2>Honors</h2><div><ul class="plain">${R.honors.map(h => `<li>${esc(h)}</li>`).join("")}</ul></div>
-          <h2>Languages</h2><div><ul class="plain">${R.languages.map(([l,v]) => `<li><b>${esc(l)}</b>, ${esc(v)}</li>`).join("")}</ul></div>
+          <h2>${lang === "es" ? "Idiomas" : "Languages"}</h2><div><ul class="plain">${R.languages.map(([l,v]) => `<li><b>${esc(l)}</b>, ${esc(v)}</li>`).join("")}</ul></div>
         </div>
       </section>
     </div>`;

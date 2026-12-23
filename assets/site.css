@@ -432,7 +432,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
   .process{grid-template-columns:repeat(2,minmax(0,1fr))}
   .book,.measure{grid-template-columns:minmax(0,1fr);gap:40px}
 }
-@media (max-width:820px){
+@media (max-width:760px),(max-width:820px) and (max-height:499px){
   .hero,.head,.proj,.proj:nth-child(even),.clients,.offer{grid-template-columns:minmax(0,1fr)}
   .hero{min-height:0}
   .hero .plate{width:min(78%,300px);margin-top:12px}
@@ -477,6 +477,124 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
   .run-head{margin-bottom:6px}.run-score{font-size:32px}
   .screen .agent{padding:4px 0;font-size:17px}
 }
+/* TABLETS AND UP: windows from 761 px wide (phones, and phones on their side, are above) */
+@media (min-width:761px) and (min-height:500px){
+  /* on a page shorter than the window the footer stands at the bottom */
+  body{min-height:calc(100vh/var(--z,1));min-height:calc(100svh/var(--z,1));display:flex;flex-direction:column}
+  main{flex:1 0 auto;width:100%}
+  /* the first letter's ink, not its side bearing, sits on the margin; the mask leaves room for a serif that hangs out */
+  .word{margin-left:var(--lsb,-.03em)}
+  .reveal{padding-left:.06em;margin-left:-.06em}
+  .sub-note,.pnext b{text-wrap:balance}
+  footer .wrap{align-items:center}
+  footer .wrap>a{padding-block:9px;margin-block:-9px}
+  .brand{padding-block:6px}
+  /* every flow fills the column with equal boxes; the arrow sits in the gap after its box */
+  .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 42px}
+  .flow.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flow.n5{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 34px}
+  .flow li{position:relative;display:block}
+  .flow .node{height:100%;max-width:none;padding:10px 12px;font-size:20px}
+  .flow .arrow{position:absolute;left:100%;top:0;bottom:0;width:42px}
+  .flow.n5 .arrow{width:34px}
+  .clients a{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+  .clients{row-gap:0}
+  /* titles and the text beside them share a baseline */
+  .cv>h2,.cv>div{align-self:baseline}
+  .cv h2{padding-top:20px}
+  .job{align-items:baseline}
+  .job>.muted{padding-top:0}
+  .types b,.types .len{align-self:baseline}
+  .days .dn{margin-bottom:5px}
+  .days button{height:100px}
+  /* a chart as tall as the code beside it: the code's size follows the column's width */
+  .measure{--col:calc((min(100vw,var(--wrap)) - 2*var(--gut) - 56px)/2);grid-template-rows:auto auto auto;row-gap:0}
+  .measure>div{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+  .measure pre{font-size:calc(var(--col)*.03062)}
+}
+@media (min-width:961px) and (min-height:500px){
+  /* the stage's first rule lies under the header's: one line, not two */
+  .pin{top:calc(var(--head) + env(safe-area-inset-top,0px));height:calc(100vh/var(--z,1) - var(--head) - 16px);height:calc(100svh/var(--z,1) - var(--head) - env(safe-area-inset-top,0px) - 16px);max-height:1020px;padding:28px 0 47px}
+  /* the longest line of code (64 characters) ends inside the stage */
+  .screen pre.code{font-size:calc((min(100vw,var(--wrap)) - 2*var(--gut) - 48px)*.01545)}
+  /* five chapters in one row, instead of a row of three and a row of two */
+  .toc ol:has(>li:nth-child(5):last-child){display:flex;justify-content:space-between;column-gap:0;border-bottom:var(--rule) solid var(--line)}
+  .toc ol:has(>li:nth-child(5):last-child) li{border-bottom:0}
+  .toc ol:has(>li:nth-child(5):last-child) a{gap:12px;font-size:clamp(21px,2.1vw,25px);white-space:nowrap}
+  /* the last rule of the meetings is the rule above the request */
+  .types{min-height:calc(210px + 26px + var(--rule))}
+  .types button{padding:12.1px 0;flex:1 1 auto;align-content:start}
+  .types button:first-child{padding-top:0;flex-grow:0}
+  .types b{line-height:30px}.types small{line-height:27px}
+}
+/* tall windows (a tablet upright): the stage stands in the middle of the space below the header */
+@media (min-width:961px) and (max-width:1799px) and (min-height:1180px){.pin{top:calc(50vh - 400px + var(--head)/2);max-height:800px}}
+@media (min-width:1000px) and (min-height:500px){
+  footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  footer .wrap::before{grid-column:1/-1}
+  #footMail{justify-self:end}
+}
+@media (min-width:1000px) and (max-width:1079px) and (min-height:500px){footer{font-size:17px}}
+@media (min-width:761px) and (max-width:1199px) and (min-height:500px){
+  .flow,.flow.n5{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 42px;padding-right:42px}
+  .flow.n2{padding-right:0}
+  .flow.n5 .arrow{width:42px}
+  .offer{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:40px}
+  /* three links that cannot share a line stand in one column, all as wide as the widest */
+  .head .row:has(>.btn:nth-child(3)){display:grid;width:max-content}
+  .head .row:has(>.btn:nth-child(3)) .btn{justify-content:flex-start}
+}
+@media (min-width:1200px) and (min-height:500px){
+  .head .row:has(>.btn:nth-child(3)) .btn{padding:0 16px;font-size:18px;white-space:nowrap}
+}
+@media (min-width:761px) and (max-width:1100px) and (orientation:portrait){.hero{min-height:0;padding-block:56px 32px}}
+@media (min-width:761px) and (max-width:960px) and (min-height:500px){
+  .top .wrap{flex-wrap:nowrap;padding-block:8px;gap:14px}
+  .brand{flex:none;font-size:25px}
+  .nav{order:0;flex:1;margin-inline:0}
+  .nav a{padding:9px 8px;font-size:18px}
+  .nav a:first-child{margin-left:auto}
+  .nav a:last-child{padding-right:0}
+  .btn{padding:0 16px;font-size:18px}
+  .row{gap:12px}
+  .toc ol{column-gap:28px}
+  .toc a{font-size:20px;gap:12px}
+  .toc ol:has(>li:nth-child(5):last-child){display:flex;justify-content:space-between;column-gap:0;border-bottom:var(--rule) solid var(--line)}
+  .toc ol:has(>li:nth-child(5):last-child) li{border-bottom:0}
+  .toc ol:has(>li:nth-child(5):last-child) a{gap:7px;font-size:16.5px;white-space:nowrap}
+  .cv{grid-template-columns:160px minmax(0,1fr);column-gap:28px}
+  .cv h2{font-size:23px}
+  .job{grid-template-columns:minmax(0,1fr)}
+  .flow.n3{gap:14px 32px;padding-right:0}
+  .flow.n3 .arrow{width:32px}
+  footer{font-size:16.5px}
+  .cv .share{display:grid;width:max-content}
+  .cv .share .btn{justify-content:flex-start}
+  .flow .node{font-size:19px}
+  .group,.open{grid-template-columns:200px minmax(0,1fr);column-gap:32px}
+  .screen pre.code{font-size:16px}
+  /* title and note on the left, the chart or the code on the right */
+  .measure{--col:calc(100vw - 2*var(--gut) - 232px);grid-template-rows:none;row-gap:56px}
+  .measure>div{grid-row:auto;grid-template:auto 1fr/200px minmax(0,1fr);column-gap:32px}
+  .measure h3{font-size:25px;margin-bottom:12px}
+  .measure svg,.measure pre{grid-area:1/2/3/3}
+  .measure .note{margin-top:0}
+}
+/* Large monitors: the whole page grows in proportion (--z), so it keeps the look it has on a laptop */
+@supports (zoom:1.1){
+  @media (min-width:1800px) and (min-height:860px){:root{--z:1.12}}
+  @media (min-width:2200px) and (min-height:1100px){:root{--z:1.22}}
+  @media (min-width:2500px) and (min-height:1200px){:root{--z:1.33}}
+  @media (min-width:3200px) and (min-height:1700px){:root{--z:1.7}}
+  @media (min-width:1800px) and (min-height:860px){
+    body{zoom:var(--z)}
+    .hero{min-height:min(calc(100vh/var(--z) - var(--head) - 60px),820px)}
+    main{min-height:calc(70vh/var(--z))}
+    .build-track{height:calc(420vh/var(--z))}
+  }
+}
+@media (max-width:760px),(max-height:499px){.measure .tall,.flow .arrow.next{display:none}}
+@media (min-width:761px) and (min-height:500px){.measure .short,.flow .arrow:not(.next){display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms !important;animation:none !important;scroll-behavior:auto !important}
   .js [data-draw]:not(.drawn) .reveal{--p:1}
