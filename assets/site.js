@@ -158,19 +158,19 @@ const HOME = {
     work:"See my work", resume:"Resume", email:"Email me",
     avail:["C2 English","Native Spanish","UTC−3"],
     stage:"How I build", projects:"Selected projects", allProjects:"All projects", read:"Read the project",
-    measure:"How I measure", chart:"One loop against one call, on the same 100 questions", all:"all questions", hop:"need a second search",
+    measure:"How I measure", chart:"Four agents or a single call?", all:"all questions", hop:"need a second search",
     chartAlt:"Correct answers. All questions: one call 78%, agent loop 86%. Questions that need a second search: one call 72%, agent loop 90%.",
-    chartNote:"Hatched is one LLM call, solid is the agent loop. Same model, search index and prompt rules. Overall +8 points, 95% interval 0 to +17, at about six times the calls.",
-    code:"Every number comes with its interval", codeNote:"From agent-benchmark, without the type hints. It resamples the questions 2,000 times and keeps the middle 95% of the means.",
+    chartNote:"I gave both the same 100 questions, with the same model, documents and instructions. The striped bars are the single call and the orange ones are the four agents. The agents got 8 more right, but with so few questions the real difference could be anywhere from 0 to 17 (95% interval). They also make about six times as many calls.",
+    code:"How sure I am of each number", codeNote:"This is how I find out. The code draws the questions again at random, 2,000 times, and looks at how much the result moves. If it moves a lot, I say so. It comes from my agent-benchmark project, slightly shortened.",
     writing:"Recent writing", allWriting:"All writing", about:"Why AI?", aboutLink:"More about me",
     sample:"Sample data", real:"Real run", run:"Agent run", runNote:"a real benchmark question · 5 calls", runScore:"correct on 100 questions vs 78%",
     agents:[["Planner","Split the question into 2 sub-questions"],["Researcher","Where was Penn held? Tower of London"],["Researcher","When did it stop being a prison? 1952"],["Critic","Findings sufficient, no second round"],["Synthesizer","Answered 1952, correct"]], call:"1 call",
     live:"Live in production", passed:"Pipeline passed · 48 tests", restarted:"gunicorn restarted · nginx reloaded", ask:"Can I get a refund on an annual plan?",
     ans:"Yes, within 30 days of purchase<sup>1</sup>. The money goes back to the original card<sup>2</sup>.",
-    steps:[["Model the data","Schemas that keep every customer's data apart and still make sense two years from now."],
-      ["Retrieve the right context","Keyword and vector search, a reranker, and every stage measured, so the model answers from the right passages."],
-      ["Let agents split the question","A planner breaks a question into searches, so the agent finds the second fact a single search misses: 90% correct against 72% on 50 questions that need a second search."],
-      ["Ship it","Deployed on a real server, tested, and handed over with docs."]],
+    steps:[["Start with the data","First I decide how the data is stored. Each customer's data stays separate, and the tables should still make sense in two years."],
+      ["Find the right text","The model answers well only if it reads the right thing. I search by keywords and by meaning, sort the results again, and measure each part."],
+      ["Split the hard questions","Some questions need two searches. An agent splits them and looks for each fact. On 50 questions like that it got 90% right, and a single call got 72%."],
+      ["Put it online","I put it on a real server, with tests, and leave it documented so your team can carry on."]],
   },
   es: {
     label:"IA que se", word:"Mide", intro:"Hola, soy Juan Pablo, Analista en IA y Técnico Electrónico.",
@@ -178,20 +178,20 @@ const HOME = {
     work:"Ver mi trabajo", resume:"CV", email:"Escribime",
     avail:["Inglés C2","Español nativo","UTC−3"],
     stage:"Cómo construyo", projects:"Proyectos elegidos", allProjects:"Todos los proyectos", read:"Leer el proyecto",
-    measure:"Cómo mido", chart:"Un loop contra una sola llamada, en las mismas 100 preguntas", all:"todas las preguntas", hop:"piden otra búsqueda",
+    measure:"Cómo mido", chart:"¿Cuatro agentes o una sola llamada?", all:"todas las preguntas", hop:"necesitan dos búsquedas",
     chartAlt:"Respuestas correctas. Todas las preguntas: una llamada 78%, loop de agentes 86%. Preguntas que necesitan otra búsqueda: una llamada 72%, loop de agentes 90%.",
-    chartNote:"Rayado es una sola llamada al LLM y sólido es el loop de agentes. Mismo modelo, mismo índice de búsqueda y mismas reglas en el prompt. En total +8 puntos, con un intervalo del 95% de 0 a +17, y unas seis veces más llamadas.",
-    code:"Cada número viene con su intervalo", codeNote:"De agent-benchmark, sin las anotaciones de tipos. Vuelve a sortear las preguntas 2.000 veces y se queda con el 95% central de los promedios.",
+    chartNote:"Les di a los dos las mismas 100 preguntas, con el mismo modelo, los mismos documentos y las mismas instrucciones. Las barras rayadas son la llamada única y las naranjas son los cuatro agentes. Los agentes acertaron 8 más, pero con tan pocas preguntas la diferencia real puede estar entre 0 y 17 (intervalo del 95%). Además hacen unas seis veces más llamadas.",
+    code:"Qué tan seguro estoy de cada número", codeNote:"Así lo averiguo. El código vuelve a sortear las preguntas 2.000 veces y mira cuánto cambia el resultado. Si cambia mucho, lo digo. Es de mi proyecto agent-benchmark, apenas acortado.",
     writing:"Artículos recientes", allWriting:"Todos los artículos", about:"",   // the story is only on the English pages
     
     sample:"Datos de ejemplo", real:"Corrida real", run:"Corrida del agente", runNote:"una pregunta real del benchmark · 5 llamadas", runScore:"correctas en 100 preguntas contra 78%",
     agents:[["Planner","Divide la pregunta en 2 más chicas"],["Researcher","¿Dónde estuvo preso Penn? Torre de Londres"],["Researcher","¿Cuándo dejó de ser cárcel? 1952"],["Critic","Alcanza con esto, no hace falta otra ronda"],["Synthesizer","Respondió 1952, correcto"]], call:"1 llamada",
     live:"En producción", passed:"Pipeline OK · 48 tests", restarted:"gunicorn reiniciado · nginx recargado", ask:"¿Me devuelven la plata de un plan anual?",
     ans:"Sí, dentro de los 30 días de la compra<sup>1</sup>. La plata vuelve a la tarjeta original<sup>2</sup>.",
-    steps:[["Modelar los datos","Esquemas que mantienen separados los datos de cada cliente y que dentro de dos años se siguen entendiendo."],
-      ["Traer el contexto correcto","Búsqueda por palabras y por vectores, un reranker y cada etapa medida, para que el modelo responda con los pasajes correctos."],
-      ["Dejar que los agentes dividan la pregunta","Un planner parte la pregunta en búsquedas y así el agente encuentra el segundo dato que una sola búsqueda se pierde. Acertó el 90% contra el 72% en 50 preguntas que necesitan otra búsqueda."],
-      ["Ponerlo en producción","Desplegado en un servidor real, con tests, y entregado con documentación."]],
+    steps:[["Empiezo por los datos","Primero decido cómo se guardan. Los datos de cada cliente quedan separados, y las tablas se tienen que entender también dentro de dos años."],
+      ["Busco el texto justo","El modelo responde bien solo si lee lo correcto. Busco por palabras y por significado, reordeno los resultados y mido cada parte."],
+      ["Divido las preguntas difíciles","Algunas preguntas necesitan dos búsquedas. Un agente las divide y busca cada dato. En 50 preguntas así acertó el 90%, y una sola llamada el 72%."],
+      ["Lo pongo en línea","Lo subo a un servidor real, con tests, y lo dejo documentado para que tu equipo pueda seguir."]],
     summaries:{
       "research-agent":"Un servicio de RAG, un loop de cuatro agentes que investiga y un benchmark que prueba si el loop le gana a una sola llamada al LLM. En 100 preguntas de varios pasos acertó el 86% contra el 78% de una sola llamada con las mismas instrucciones, y el 90% contra el 72% en las que necesitan otra búsqueda.",
       "retrieval-ablation":"Medí cada etapa de la búsqueda de mi servicio de RAG con 1.008 preguntas etiquetadas. La mejora más grande fue corregir una línea del tokenizer. La fusión solo ayudó cuando BM25 ya estaba arreglado, y el reranker se llevaba más del 95% del tiempo de cada consulta.",
@@ -3819,19 +3819,19 @@ const V = {
 
   about: () => `
     <div class="page">
-      ${pageHead("Juan Pablo García", "", "About", "Who I am, how I build and measure AI, and what working with me is like.", "stairs")}
+      ${pageHead("Juan Pablo García", "", "About", "Why I do this, how I check that what I build works, and what it's like to work with me.", "stairs")}
       <nav class="toc" aria-label="On this page"><ol>${aboutToc().map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></nav>
       ${T.about ? `<section id="why">${chapterN("why")}<div class="about-body">${SITE.about.map(t => `<p>${inl(t)}</p>`).join("")}</div></section>` : ""}
       <section class="tour" id="how-i-build">${chapterN("how-i-build")}${buildStage()}</section>
       ${measureHTML()}
       <section id="stack">${chapterN("stack")}
-        <p class="sub-note">A full stop after a name means I've used it in client work.</p>
+        <p class="sub-note">The ones with an orange dot I've used in client work.</p>
         <div class="groups">${SITE.stack.map(g => `<div class="group"><h3>${esc(g.group)}</h3><div class="chips">${g.items.map(n => SITE.shipped.includes(n) ? `<span class="chip prod">${stop(n)}</span>` : `<span class="chip">${esc(n)}</span>`).join("")}</div></div>`).join("")}</div></section>
       <section id="what-i-do">${chapterN("what-i-do")}
-        <p class="sub-note">Scope and price are agreed after a first call.</p>
+        <p class="sub-note">We talk first. Then we agree on what I'll do and what it costs.</p>
         <div class="offers">${SITE.offers.map((o, i) => `<div class="offer"><div><h3>${esc(o.name)}</h3><p>${esc(o.text)}</p><ul>${o.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul><a class="btn line" href="${url("/book/")}" data-meet="${o.meeting}">Talk about this</a></div><canvas class="fig" data-scene="services" data-step="${i}" role="img" aria-label="${esc(SITE.servicesTour[i][1])}"></canvas></div>`).join("")}</div></section>
       <section id="how-i-work">${chapterN("how-i-work")}
-        <p class="sub-note">From the first call to the handover. For a project, you get a written plan and a price before any work begins.</p>
+        <p class="sub-note">You get a written plan and a price before I start.</p>
         <ol class="process">${SITE.process.map(([t,d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>
         <div class="open"><h3>Availability</h3>${schedule()}</div></section>
       ${ctaHTML()}
