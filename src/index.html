@@ -109,7 +109,7 @@ main{padding-bottom:96px;min-height:70vh}
 .plate{position:relative;justify-self:center;align-self:center;aspect-ratio:1}
 .plate img,.plate svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .plate svg{-webkit-mask:url(/assets/art/grain.webp) 0 0/360px;mask:url(/assets/art/grain.webp) 0 0/360px}
-.i{stroke:var(--ink)}.a{stroke:var(--accent)}.s,.g{fill:none;stroke-linecap:round;stroke-linejoin:round}.f{stroke:none}.i.f{fill:var(--ink)}.a.f{fill:var(--accent)}.k{fill:var(--bg);stroke:none}
+.i{stroke:var(--ink)}.a{stroke:var(--accent)}.s,.g{fill:none;stroke-linecap:round;stroke-linejoin:round}.b{stroke-linecap:butt;stroke-linejoin:miter}.f{stroke:none}.i.f{fill:var(--ink)}.a.f{fill:var(--accent)}.k{fill:var(--bg);stroke:none}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:24px 40px;align-items:center;min-height:min(calc(100vh - var(--head) - 60px),820px)}
@@ -7320,13 +7320,13 @@ const measureHTML = () => `
         ${chapterN("how-i-measure")}
         <div class="measure">
           <div><h3>${T.chart}</h3>
-            <svg viewBox="0 0 520 322" role="img" aria-label="${T.chartAlt}">
+            <svg viewBox="-10 0 530 322" role="img" aria-label="${T.chartAlt}">
               <g fill="none" stroke="#EEF4FA" stroke-width="3">
-                <rect x="80" y="85" width="80" height="195"/><rect x="300" y="100" width="80" height="180"/>
-                ${[[80,85],[300,100]].map(([x,y0]) => { let o = ""; const n = Math.round((280 - y0) / 11); for (let i = 1; i < n; i++){ const y = y0 + (280 - y0) * i / n; o += `<path d="M${x + 7} ${y.toFixed(1)}H${x + 73}" stroke-linecap="round" stroke-width="${(1.8 + 2.4 * i / n).toFixed(1)}"/>`; } return o; }).join("")}
+                ${[[80,85],[300,100]].map(([x,y0]) => { let o = ""; const n = Math.round((280 - y0) / 11); for (let i = 1; i < n; i++){ const y = y0 + (280 - y0) * i / n; o += `<path d="M${x + 1.5} ${y.toFixed(1)}h77" stroke-width="${(1.8 + 2.4 * i / n).toFixed(1)}"/>`; } return o; }).join("")}
+                <rect x="81.5" y="86.5" width="77" height="193.5"/><rect x="301.5" y="101.5" width="77" height="178.5"/>
               </g>
               <rect x="170" y="65" width="80" height="215" fill="#FF7A30"/><rect x="390" y="55" width="80" height="225" fill="#FF7A30"/>
-              <path d="M40 30V280H510" fill="none" stroke="#EEF4FA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M40 30V280H510" fill="none" stroke="#EEF4FA" stroke-width="4.5"/>
               <g font-size="20" fill="#EEF4FA"><text x="28" y="286" text-anchor="end">0</text><text x="28" y="37" text-anchor="end">100</text>
               <text x="120" y="75" text-anchor="middle">78%</text><text x="340" y="90" text-anchor="middle">72%</text>
               <text x="165" y="311" text-anchor="middle" font-style="italic">${T.all}</text><text x="385" y="311" text-anchor="middle" font-style="italic">${T.hop}</text></g>
