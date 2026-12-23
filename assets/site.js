@@ -326,7 +326,9 @@ function exKit(ctx, C, fsc = 1){
     }
     if (o.stroke || ruled){ ctx.strokeStyle = o.stroke || C.ink; ctx.lineWidth = Math.max(o.lw || .3, .3) * 1.35; ctx.lineJoin = "round"; ctx.stroke(); }
   };
-  K.font = (o={}) => `${o.mono && o.weight >= 600 ? 700 : 400} ${(o.size || 3.6) * fsc * (o.mono ? 1 : 1.16)}px ${o.mono ? EXF.mono : o.display ? EXF.disp : EXF.sans}`;
+  /* Letters are measured and drawn at 16 times their size and scaled down: browsers round the widths of tiny type, which pushes labels off centre. */
+  const UP = 16;
+  K.font = (o={}) => `${o.mono && o.weight >= 600 ? 700 : 400} ${(o.size || 3.6) * fsc * (o.mono ? 1 : 1.16) * UP}px ${o.mono ? EXF.mono : o.display ? EXF.disp : EXF.sans}`;
   K.areas = [];   // what lies under a label: hatching, solid accent, or bare paper
   /* Pictures are printed too: brightness in ink on the ground, warm colours in the accent. */
   const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), GR = hex(C.bg), IN = hex(C.ink), AC = hex(C.accent);
@@ -337,12 +339,16 @@ function exKit(ctx, C, fsc = 1){
       const tw = K.width(s, o), th = (o.size || 3.6) * fsc * 1.2, l = o.align === "center" ? x - tw / 2 : o.align === "right" ? x - tw : x;
       ctx.fillStyle = C.surface; ctx.fillRect(l - .7, y - th / 2, tw + 1.4, th); o = { ...o, color: o.color === C.accent ? o.color : C.ink };
     } else if (under && under[4] === "solid") o = { ...o, color: C.bg };
+    ctx.save(); ctx.translate(x, y); ctx.scale(1 / UP, 1 / UP);
     ctx.font = K.font(o); ctx.fillStyle = o.color || C.ink;
-    ctx.textAlign = o.align || "left"; ctx.textBaseline = o.base || "middle";
-    if (o.halo){ ctx.lineJoin = "round"; ctx.lineWidth = o.halo === true ? 1 : o.halo; ctx.strokeStyle = C.surface; ctx.strokeText(s, x, y); }
-    ctx.fillText(s, x, y);
+    ctx.textAlign = "left"; ctx.textBaseline = o.base || "alphabetic";
+    const m = ctx.measureText(s), dy = o.base ? 0 : (ctx.measureText("H").actualBoundingBoxAscent + ctx.measureText("x").actualBoundingBoxAscent) / 4;   // the letters themselves, not their line box, stand centred on y
+    const dx = o.align === "center" ? (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2 : o.align === "right" ? -m.actualBoundingBoxRight : 0;       // and their ink, not their advance, is centred on x
+    if (o.halo){ ctx.lineJoin = "round"; ctx.lineWidth = (o.halo === true ? 1 : o.halo) * UP; ctx.strokeStyle = C.surface; ctx.strokeText(s, dx, dy); }
+    ctx.fillText(s, dx, dy);
+    ctx.restore();
   };
-  K.width = (s,o={}) => { ctx.font = K.font(o); return ctx.measureText(s).width; };
+  K.width = (s,o={}) => { ctx.save(); ctx.font = K.font(o); const w = ctx.measureText(s).width / UP; ctx.restore(); return w; };
   K.fit = (s,x,y,maxw,o={}) => { const w = K.width(s, o); K.text(s, x, y, w > maxw ? { ...o, size: (o.size || 3.6) * maxw / w } : o); };
   K.line = (x1,y1,x2,y2,o={}) => {
     ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
@@ -3790,7 +3796,18 @@ function initDraw(){
       pl.innerHTML = t.replace(/ width="[^"]*" height="[^"]*"/, "").replace(/<style>.*?<\/style>/, "").replace("<svg", `<svg ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'}`);
     }).catch(() => pl.classList.add("done")).then(() => b.classList.add("drawn"));
   };
-  drawIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ drawIO.unobserve(e.target); show(e.target); } }), { threshold:.2 });
+  // the rest of the first screen, from top to bottom
+  if (!reduce && !scrollY) document.querySelectorAll(".page>*:not([data-draw]), body>footer").forEach(sec => {
+    if (sec.getBoundingClientRect().top >= innerHeight) return;
+    const parts = [...sec.children].flatMap(c => c.matches(".posts,.projs,.offers,.groups,.process,.book,.cv,.about-body,.steps") ? [...c.children] : c.matches(".build") ? [] : [c]);
+    parts.forEach(c => {
+      const y = c.getBoundingClientRect().top; if (y >= innerHeight) return;
+      c.style.setProperty("--d", (.9 + .9 * y / innerHeight).toFixed(2) + "s"); c.classList.add("ini");
+      setTimeout(() => c.classList.remove("ini"), 3000);
+    });
+  });
+  const settle = b => setTimeout(() => b.classList.add("settled"), 3000);
+  drawIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ drawIO.unobserve(e.target); show(e.target); settle(e.target); } }), { threshold:.2 });
   document.querySelectorAll("[data-draw]").forEach(b => drawIO.observe(b));
 }
 function route(scrollY){
