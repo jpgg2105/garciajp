@@ -12,6 +12,15 @@ Personal site of Juan Pablo García, served by GitHub Pages from the root of `ma
   It also renders the link-preview image `og.png` from `src/og.html` and writes `404.html`, `sitemap.xml` and `robots.txt`.
 - Everything in the root except `build.py`, `README.md`, `resume.pdf` and `CNAME` is generated. Edit `src/`, never the generated pages.
 
+## The look
+
+The site uses the identity of the channel, in its BlueOrange set: navy ground, cool white ink, orange accent, and no fourth colour. IM Fell for everything, Courier Prime for code. The fonts are in `assets/fonts/`.
+
+- The engravings, the paper and the favicons come from `src/brand/brand.py`. `src/brand/export.py` turns them into `assets/art/` (run it only when a drawing changes).
+- Each project has a `word` and an `art` (the drawing) in the JSON; each post has an `art`.
+- The texts of the home page, in English and Spanish, are in `HOME` near the top of the script. `/es/` is the Spanish home; the other pages are in English.
+- `/stack/` and `/services/` forward to `/about/`, where that content lives now.
+
 ## Updating the site
 
 ```
@@ -31,7 +40,7 @@ GitHub Pages publishes it in about a minute. Preview first with `python -m http.
 
 | Field | What it does |
 | --- | --- |
-| `booked` | Months that are full, as `"YYYY-MM"`. The home page shows the next three months as Booked or Available. |
+| `booked` | Months that are full, as `"YYYY-MM"`. The About page shows the next three months as Booked or Available. |
 | `calUser` | Your cal.com username. Empty: "Book a call" opens an email with the meeting and day filled in. |
 | `links.x` | Your X profile URL. Empty hides the icon. |
 | `person` | Facts used in the structured data Google reads (job title, city, schools, topics). |

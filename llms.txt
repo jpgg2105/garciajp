@@ -7,9 +7,9 @@ Profiles: https://github.com/jpgg2105 · https://www.linkedin.com/in/juan-pablo-
 
 ## Main pages
 - [Projects](https://garciajp.com/projects/): client work and personal projects, each with the problem, the system and the result
-- [How I work](https://garciajp.com/services/): adding AI to a product, building a whole product, or automating a workflow
+- [About](https://garciajp.com/about/): why I do this, how a project runs, what I build, and the stack
 - [Resume](https://garciajp.com/resume/): experience, education and skills
-- [Stack](https://garciajp.com/stack/): languages, frameworks and AI tools in use
+- [Inicio en español](https://garciajp.com/es/): the home page in Spanish
 
 ## Projects
 - [Research agent with its own benchmark](https://garciajp.com/projects/research-agent/): A RAG service, a four-agent research loop and a benchmark that tests whether the loop beats a single LLM call. On 100 multi-hop questions it got 86% right against 78% for a single call with the same instructions, and 90% against 72% on the questions that need a second search.

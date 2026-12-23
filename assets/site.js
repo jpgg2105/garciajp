@@ -5,20 +5,6 @@ const fmt = iso => new Date(iso+"T12:00:00").toLocaleDateString("en-US",{month:"
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const M = window.Motion || null;
 
-/* The tab icon follows the page's accent hue (browsers that render SVG favicons: Chrome, Edge, Firefox). */
-if (!reduce){
-  const icon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
-  let last = -1;
-  const paint = () => {
-    const h = Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hue")));
-    if (!icon || !isFinite(h) || Math.abs(h - last) < 2) return;
-    last = h;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>.a{stop-color:oklch(.82 .11 ${h})}.b{stop-color:oklch(.8 .1 ${h + 30})}@media (prefers-color-scheme:light){.a{stop-color:oklch(.55 .12 ${h})}.b{stop-color:oklch(.52 .12 ${h + 30})}}</style><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="56" y2="56"><stop offset="0" class="a"/><stop offset="1" class="b"/></linearGradient></defs><path d="M8 12 H56 L32 54 Z" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    icon.href = "data:image/svg+xml," + encodeURIComponent(svg);
-  };
-  paint(); setInterval(paint, 1500);
-}
-
 /* Real paths on garciajp.com (garciajp.com/projects/research-agent/). Hash paths when opened as a file or in a preview. */
 const HASH = location.protocol === "file:" || document.documentElement.dataset.mode === "hash";
 const url = p => HASH ? "#" + p : p;
@@ -68,7 +54,7 @@ document.addEventListener("click", e => {
   if (/^https?:/.test(href)){ try { const h = new URL(href).hostname.replace(/^www\./, ""); if (h !== new URL(SITE.domain).hostname) GA.event("out/" + h); } catch(_){} }
 }, true);
 const asset = p => HASH ? p : "/" + p;
-const TABS = [["/","Home","home"],["/projects/","Projects","projects"],["/writing/","Writing","writing"],["/resume/","Resume","resume"],["/stack/","Stack","stack"],["/services/","How I work","services"],["/book/","Contact","book"]];
+const TABS = [["/","Home","home"],["/projects/","Projects","projects"],["/writing/","Writing","writing"],["/resume/","Resume","resume"],["/about/","About","about"],["/book/","Contact","book"]];
 
 const ICONS = {
   github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
@@ -82,7 +68,12 @@ const ICONS = {
   check: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>',
 };
 
-$("#nav").innerHTML = TABS.map(([p,l,k]) => `<a href="${url(p)}" data-k="${k}">${l}</a>`).join("");
+/* Names of the tabs, and the two pages whose content moved into About */
+const TABS_ES = { home:"Inicio", projects:"Proyectos", writing:"Artículos", resume:"CV", about:"Sobre mí", book:"Contacto" };
+const MOVED = { stack:"stack", services:"how-i-work" };
+let lang = "en";
+const setNav = () => { $("#nav").innerHTML = TABS.map(([p,l,k]) => `<a href="${url(k === "home" && lang === "es" ? "/es/" : p)}" data-k="${k}">${lang === "es" ? TABS_ES[k] : l}</a>`).join(""); };
+setNav();
 {
   const nav = $("#nav"), more = () => nav.classList.toggle("more", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4);
   nav.addEventListener("scroll", more, { passive: true }); addEventListener("resize", more); requestAnimationFrame(more);
@@ -107,12 +98,12 @@ const SQL = [
 ];
 const API = [
   ["kw","POST "],["","/api/search\n"],
-  ["","{ "],["str",'"query"'],["",": "],["str",'"Can I get a refund on an annual plan?"'],["",", "],["str",'"top_k"'],["",": "],["nm","3"],[""," }\n\n"],
+  ["","{ "],["str",'"query"'],["",": "],["str",'"Can I get a refund on an annual plan?"'],["",",\n  "],["str",'"top_k"'],["",": "],["nm","3"],[""," }\n\n"],
   ["dim","200 OK · bm25 + dense · reranked\n"],
   ["","[\n"],
-  ["","  { "],["str",'"score"'],["",": "],["nm","0.92"],["",", "],["str",'"text"'],["",": "],["str",'"Annual plans are refundable within 30 days…"'],[""," },\n"],
-  ["","  { "],["str",'"score"'],["",": "],["nm","0.81"],["",", "],["str",'"text"'],["",": "],["str",'"Refunds go back to the original card…"'],[""," },\n"],
-  ["","  { "],["str",'"score"'],["",": "],["nm","0.64"],["",", "],["str",'"text"'],["",": "],["str",'"Monthly plans renew on the same day…"'],[""," }\n"],
+  ["","  { "],["str",'"score"'],["",": "],["nm","0.92"],["",", "],["str",'"text"'],["",": "],["str",'"Annual plans: refund in 30 days…"'],[""," },\n"],
+  ["","  { "],["str",'"score"'],["",": "],["nm","0.81"],["",", "],["str",'"text"'],["",": "],["str",'"Refunds go to the original card…"'],[""," },\n"],
+  ["","  { "],["str",'"score"'],["",": "],["nm","0.64"],["",", "],["str",'"text"'],["",": "],["str",'"Monthly plans renew each month…"'],[""," }\n"],
   ["","]"],
 ];
 const lenOf = toks => toks.reduce((n,t) => n + t[1].length, 0);
@@ -126,50 +117,100 @@ function typed(toks, chars, caret){
   return out + (caret ? '<span class="caret"></span>' : "");
 }
 // a real run from the benchmark (HotpotQA question h019, 31 Oct 2026)
-const AGENTS = [
-  ["Planner", "Split the question into 2 sub-questions", "1 call"],
-  ["Researcher", "Where was Penn held? Tower of London", "1 call"],
-  ["Researcher", "When did it stop being a prison? 1952", "1 call"],
-  ["Critic", "Findings sufficient, no second round", "1 call"],
-  ["Synthesizer", "Answered 1952, correct", "1 call"],
-];
-const RUN = `
+const HOME = {
+  en: {
+    label:"AI that's", word:"Measured", intro:"Hi, I'm Juan Pablo, an AI Analyst and Electronics Technician.",
+    other:'Want to read in <a href="/es/" lang="en" hreflang="es">Spanish</a>?',
+    work:"See my work", resume:"Resume", email:"Email me",
+    avail:["English C2","Spanish native","UTC−3"],
+    stage:"How I build", projects:"Selected projects", allProjects:"All projects", read:"Read the project",
+    measure:"How I measure", chart:"One loop against one call, on the same 100 questions", all:"all questions", hop:"need a second search",
+    chartAlt:"Correct answers. All questions: one call 78%, agent loop 86%. Questions that need a second search: one call 72%, agent loop 90%.",
+    chartNote:"Hatched is one LLM call, solid is the agent loop. Same model, search index and prompt rules. Overall +8 points, 95% interval 0 to +17, at about six times the calls.",
+    code:"Every number comes with its interval", codeNote:"From agent-benchmark, without the type hints. It resamples the questions 2,000 times and keeps the middle 95% of the means.",
+    writing:"Recent writing", allWriting:"All writing", about:"Why I do this", aboutLink:"More about me",
+    sample:"Sample data", real:"Real run", run:"Agent run", runNote:"a real benchmark question · 5 calls", runScore:"correct on 100 questions vs 78%",
+    agents:[["Planner","Split the question into 2 sub-questions"],["Researcher","Where was Penn held? Tower of London"],["Researcher","When did it stop being a prison? 1952"],["Critic","Findings sufficient, no second round"],["Synthesizer","Answered 1952, correct"]], call:"1 call",
+    live:"Live in production", passed:"Pipeline passed · 48 tests", restarted:"gunicorn restarted · nginx reloaded", ask:"Can I get a refund on an annual plan?",
+    ans:"Yes, within 30 days of purchase<sup>1</sup>. The money goes back to the original card<sup>2</sup>.",
+    steps:[["Model the data","Schemas that keep every customer's data apart and still make sense two years from now."],
+      ["Retrieve the right context","Keyword and vector search, a reranker, and every stage measured, so the model answers from the right passages."],
+      ["Let agents split the question","A planner breaks a question into searches, so the agent finds the second fact a single search misses: 90% correct against 72% on 50 questions that need a second search."],
+      ["Ship it","Deployed on a real server, tested, and handed over with docs."]],
+  },
+  es: {
+    label:"IA que se", word:"Mide", intro:"Hola, soy Juan Pablo, Analista en IA y Técnico en Electrónica.",
+    other:'¿Preferís leer en <a href="/" lang="es" hreflang="en">inglés</a>?',
+    work:"Ver mi trabajo", resume:"CV", email:"Escribime",
+    avail:["Inglés C2","Español nativo","UTC−3"],
+    stage:"Cómo construyo", projects:"Proyectos elegidos", allProjects:"Todos los proyectos", read:"Leer el proyecto (en inglés)",
+    measure:"Cómo mido", chart:"Un loop contra una sola llamada, en las mismas 100 preguntas", all:"todas las preguntas", hop:"piden otra búsqueda",
+    chartAlt:"Respuestas correctas. Todas las preguntas: una llamada 78%, loop de agentes 86%. Preguntas que necesitan otra búsqueda: una llamada 72%, loop de agentes 90%.",
+    chartNote:"Rayado es una sola llamada al LLM y sólido es el loop de agentes. Mismo modelo, mismo índice de búsqueda y mismas reglas en el prompt. En total +8 puntos, con un intervalo del 95% de 0 a +17, y unas seis veces más llamadas.",
+    code:"Cada número viene con su intervalo", codeNote:"De agent-benchmark, sin las anotaciones de tipos. Vuelve a sortear las preguntas 2.000 veces y se queda con el 95% central de los promedios.",
+    writing:"Artículos recientes", allWriting:"Todos los artículos", about:"Por qué hago esto", aboutLink:"Más sobre mí (en inglés)",
+    sample:"Datos de ejemplo", real:"Corrida real", run:"Corrida del agente", runNote:"una pregunta real del benchmark · 5 llamadas", runScore:"correctas en 100 preguntas contra 78%",
+    agents:[["Planner","Divide la pregunta en 2 más chicas"],["Researcher","¿Dónde estuvo preso Penn? Torre de Londres"],["Researcher","¿Cuándo dejó de ser cárcel? 1952"],["Critic","Alcanza con esto, no hace falta otra ronda"],["Synthesizer","Respondió 1952, correcto"]], call:"1 llamada",
+    live:"En producción", passed:"Pipeline OK · 48 tests", restarted:"gunicorn reiniciado · nginx recargado", ask:"¿Me devuelven la plata de un plan anual?",
+    ans:"Sí, dentro de los 30 días de la compra<sup>1</sup>. La plata vuelve a la tarjeta original<sup>2</sup>.",
+    steps:[["Modelar los datos","Esquemas que mantienen separados los datos de cada cliente y que dentro de dos años se siguen entendiendo."],
+      ["Traer el contexto correcto","Búsqueda por palabras y por vectores, un reranker y cada etapa medida, para que el modelo responda con los pasajes correctos."],
+      ["Dejar que los agentes dividan la pregunta","Un planner parte la pregunta en búsquedas y así el agente encuentra el segundo dato que una sola búsqueda se pierde. Acertó el 90% contra el 72% en 50 preguntas que necesitan otra búsqueda."],
+      ["Ponerlo en producción","Desplegado en un servidor real, con tests, y entregado con documentación."]],
+    summaries:{
+      "research-agent":"Un servicio de RAG, un loop de cuatro agentes que investiga y un benchmark que prueba si el loop le gana a una sola llamada al LLM. En 100 preguntas de varios pasos acertó el 86% contra el 78% de una sola llamada con las mismas instrucciones, y el 90% contra el 72% en las que necesitan otra búsqueda.",
+      "retrieval-ablation":"Medí cada etapa de la búsqueda de mi servicio de RAG con 1.008 preguntas etiquetadas. La mejora más grande fue corregir una línea del tokenizer. La fusión solo ayudó cuando BM25 ya estaba arreglado, y el reranker se llevaba más del 95% del tiempo de cada consulta.",
+      "agent-injection-lab":"Planté 36 inyecciones de prompt en los documentos de un asistente que usa herramientas y probé cuatro defensas, solas y combinadas. Una advertencia bajó los ataques del 42% al 6%, y una falsa actualización de políticas le ganó a todas las defensas que probé.",
+      "lora-vs-prompting":"Un modelo de 1.5B ajustado con LoRA contra un modelo más grande con ejemplos en el prompt, con los mismos datos etiquetados. Con 100 ejemplos el prompt ganó por más de 20 puntos, en parte porque solo el prompt listaba las etiquetas. Con 2.000, el modelo chico quedó a 2 puntos, dentro del ruido.",
+      "schools-analytics-dashboard":"Un dashboard en React y FastAPI, en producción, que sigue la asistencia, el rendimiento y el riesgo en cientos de escuelas.",
+      "chatbots-and-outreach":"Chatbots con LLM que responden con el contenido del cliente, y un pipeline que busca contactos y les escribe por WhatsApp." },
+    labels:{ "research-agent":"Agente investigador y benchmark","retrieval-ablation":"Ablación de la búsqueda","agent-injection-lab":"Laboratorio de prompt injection","lora-vs-prompting":"LoRA contra prompting" },
+    clients:{ "schools-analytics-dashboard":"Dashboard para cientos de escuelas","chatbots-and-outreach":"Chatbots y un pipeline de contacto" },
+    posts:{ "lora-vs-prompting":["¿Cuándo le gana LoRA a un buen prompt? Medí el punto de cruce","El mismo problema con 100, 500 y 2.000 ejemplos etiquetados. Con pocos datos gana el prompt, y con 2.000 el modelo chico empata usando 1/29 de los tokens de entrada."],
+      "what-stops-prompt-injection":["¿Qué frena de verdad una inyección de prompt? Probé cuatro defensas","Sin defensas funcionó el 42% de los ataques. Un párrafo de advertencia los bajó al 6%."],
+      "does-hybrid-search-pay-for-itself":["¿Valen la pena la búsqueda híbrida y el reranking? Medí mi pipeline de RAG","Desarmé mi servicio etapa por etapa con 1.008 preguntas. La mejora más grande fue una línea del tokenizer."] },
+    aboutText:["De chico, la ciencia me parecía magia. La química, la física y la biología eran lo más parecido que encontraba, así que pasé el colegio en olimpíadas de ciencias, hasta una medalla de bronce en la Olimpíada Internacional Junior de Ciencias. Cuanto más aprendía, más se volvía ciencia esa magia. Me seguía fascinando, pero ya tenía explicación.",
+      "Después llegaron los modelos de lenguaje, computadoras con las que podés hablar como con un amigo. Volvió esa sensación de “esto es magia” y la sigo desde entonces, con la costumbre que me dejó la ciencia de fijarme si la magia de verdad funciona.",
+      "Me gustan las cosas nuevas, aprender y sentir que el futuro llega un poco antes. Me gusta construir cosas que ayuden a otros y que me enseñen algo en el camino. Y me gusta conocer gente a la que le importan las mismas cosas, gente a la que pueda ayudar y gente de la que pueda aprender."],
+    talk:["Hablemos","¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.","Escribime","Ver mi CV","Agendar una llamada"],
+  },
+};
+let T = HOME.en;
+const RUN = () => `
   <div class="run">
-    <div class="run-head"><div><h4>Agent run</h4><span class="muted" style="font-size:14px">a real benchmark question · 5 calls</span></div><div class="run-score num">86%<small>correct on 100 questions vs 78%</small></div></div>
-    ${AGENTS.map(([n,t,s,f]) => `<div class="agent" data-row><b>${n}</b><span class="t">${t}${f ? '<span class="flag">Revised</span>' : ""}</span><span class="muted num" style="font-size:14px">${s}</span></div>`).join("")}
+    <div class="run-head"><div><h4>${T.run}</h4><span class="muted">${T.runNote}</span></div><div class="run-score">86%<small>${T.runScore}</small></div></div>
+    ${T.agents.map(([n,t]) => `<div class="agent" data-row><b>${n}</b><span class="t">${t}</span><span class="c">${T.call}</span></div>`).join("")}
   </div>`;
-const SHIP = `
+const SHIP = () => `
   <div class="ship">
     <div class="ship-url">${ICONS.check} help.yourcompany.com/ask</div>
-    <div class="log"><span class="dim">$</span> git push origin main<br><span class="dim">Pipeline passed · 48 tests</span><br><span class="dim">gunicorn restarted · nginx reloaded</span><br><span class="ok">Live in production</span></div>
-    <div class="mini-app"><div class="ask"><span>Can I get a refund on an annual plan?</span>${ICONS.arrow.replace('viewBox','width="14" height="14" viewBox')}</div>
-      <p class="ans">Yes, within 30 days of purchase<sup>1</sup>. The money goes back to the original card<sup>2</sup>.</p></div>
+    <div class="log"><span class="dim">$</span> git push origin main<br><span class="dim">${T.passed}</span><br><span class="dim">${T.restarted}</span><br><span class="ok">${T.live}</span></div>
+    <div class="mini-app"><div class="ask"><span>${T.ask}</span>${ICONS.arrow.replace('viewBox','width="16" height="16" viewBox')}</div>
+      <p class="ans">${T.ans}</p></div>
   </div>`;
-const STEPS = [
-  { t:"Model the data", d:"Schemas that keep every customer's data apart and still make sense two years from now.", file:"schema.sql" },
-  { t:"Retrieve the right context", d:"Keyword and vector search, a reranker, and every stage measured, so the model answers from the right passages.", file:"POST /api/search" },
-  { t:"Let agents split the question", d:"A planner breaks a question into searches, so the agent finds the second fact a single search misses: 90% correct against 72% on 50 questions that need a second search.", file:"Agent run", real: true },
-  { t:"Ship it", d:"Deployed on a real server, tested, and handed over with docs.", file:"production" },
-];
+const FILES = ["schema.sql", "POST /api/search", null, "production"];
+const stepsOf = () => T.steps.map(([t, d], i) => ({ t, d, file: FILES[i] || T.run, real: i === 2 }));
+let STEPS = stepsOf();
 
 function buildStage(){
-  const card = i => `<div class="card"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">${STEPS[i].file}</span></div><div class="in">${
-    i===0 ? `<pre class="code">${typed(SQL, 1e4)}</pre>` : i===1 ? `<pre class="code">${typed(API, 1e4)}</pre>` : i===2 ? RUN : SHIP}</div></div>`;
+  STEPS = stepsOf();
+  const card = i => `<div class="card"><div class="bar"><span class="file">${STEPS[i].file}</span></div><div class="in">${
+    i===0 ? `<pre class="code">${typed(SQL, 1e4)}</pre>` : i===1 ? `<pre class="code">${typed(API, 1e4)}</pre>` : i===2 ? RUN() : SHIP()}</div></div>`;
   return `
   <section class="build" aria-label="How I build an AI feature, from database to production">
     <div class="build-track" id="track">
       <div class="pin">
         <ol class="steps" id="steps">${STEPS.map((s,i) => `<li class="step${i?"":" on"}"><span class="n">${i+1}</span><h3>${s.t}</h3><p>${s.d}</p></li>`).join("")}</ol>
         <div class="screen" aria-hidden="true">
-          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="file" id="file">${STEPS[0].file}</span><span class="sample" id="sampleTag">Sample data</span></div>
+          <div class="bar"><span class="file" id="file">${STEPS[0].file}</span><span class="sample" id="sampleTag">${T.sample}</span></div>
           <div class="layer on" data-l="0"><pre class="code" id="sql"></pre></div>
           <div class="layer" data-l="1"><pre class="code" id="api"></pre></div>
-          <div class="layer" data-l="2">${RUN}</div>
-          <div class="layer" data-l="3">${SHIP}</div>
+          <div class="layer" data-l="2">${RUN()}</div>
+          <div class="layer" data-l="3">${SHIP()}</div>
         </div>
         <div class="deck">
           <div class="deck-track" id="deck">${STEPS.map((s,i) => `<div class="still${i?"":" cur"}" data-i="${i}"><h3>${s.t}</h3><p>${s.d}</p>${card(i)}</div>`).join("")}</div>
-          <div class="deck-nav"><div class="pips" id="pips">${STEPS.map((s,i) => `<button type="button" data-pip="${i}" aria-label="Step ${i+1}: ${s.t}" aria-current="${i===0}"><i></i></button>`).join("")}</div><span class="counter num" id="counter">1 / 4 · Sample data</span></div>
+          <div class="deck-nav"><div class="pips" id="pips">${STEPS.map((s,i) => `<button type="button" data-pip="${i}" aria-label="Step ${i+1}: ${s.t}" aria-current="${i===0}"><i></i></button>`).join("")}</div><span class="counter num" id="counter">1 / 4 · ${T.sample}</span></div>
         </div>
         <div class="progress"><i id="bar"></i></div>
       </div>
@@ -201,15 +242,14 @@ function initStage(){
     steps.forEach((s,i) => s.classList.toggle("on", i === idx));
     layers.forEach((l,i) => l.classList.toggle("on", i === idx));
     fileEl.textContent = STEPS[idx].file;
-    const tag = $("#sampleTag"); if (tag) tag.textContent = STEPS[idx].real ? "Real run" : "Sample data";
+    const tag = $("#sampleTag"); if (tag) tag.textContent = STEPS[idx].real ? T.real : T.sample;
     if (idx === 2 && !rowsShown){
       rowsShown = true;
-      if (M) M.animate(layers[2].querySelectorAll("[data-row]"), { opacity:[0,1], y:[14,0], scale:[.98,1] }, { delay: M.stagger(.12), type:"spring", duration:.5, bounce:.15 });
+      if (M) M.animate(layers[2].querySelectorAll("[data-row]"), { opacity:[0,1] }, { delay: M.stagger(.18), duration:.5, ease:"easeInOut" });
     }
     if (idx < 2) rowsShown = false;
     if (idx === 3 && M){
-      M.animate(layers[3].querySelector(".mini-app"), { scale:[.94,1], opacity:[.4,1] }, { type:"spring", duration:.6, bounce:.2 });
-      M.animate(layers[3].querySelector(".log .ok"), { clipPath:["inset(0 100% 0 0)","inset(0 0% 0 0)"] }, { duration:.6, ease:[.77,0,.175,1], delay:.15 });
+      M.animate(layers[3].querySelector(".log .ok"), { clipPath:["inset(0 100% 0 0)","inset(0 0% 0 0)"] }, { duration:.8, ease:"easeInOut", delay:.2 });
     }
   }
   if (M && M.scroll){
@@ -233,8 +273,8 @@ function initDeck(){
     if (i === cur) return; cur = i;
     cards.forEach((c,k) => c.classList.toggle("cur", k === i));
     pips.forEach((p,k) => p.setAttribute("aria-current", k === i));
-    counter.textContent = `${i+1} / ${cards.length} · ${STEPS[i].real ? "Real run" : "Sample data"}`;
-    if (M && !reduce && i === 2) M.animate(cards[2].querySelectorAll("[data-row]"), { opacity:[0,1], y:[10,0] }, { delay: M.stagger(.08), type:"spring", duration:.45, bounce:.12 });
+    counter.textContent = `${i+1} / ${cards.length} · ${STEPS[i].real ? T.real : T.sample}`;
+    if (M && !reduce && i === 2) M.animate(cards[2].querySelectorAll("[data-row]"), { opacity:[0,1] }, { delay: M.stagger(.12), duration:.4, ease:"easeInOut" });
   };
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .6) set(+e.target.dataset.i); }), { root: deck, threshold: [.6] });
   cards.forEach(c => io.observe(c));
@@ -250,15 +290,17 @@ function initDeck(){
 /* Each scene draws into a 120 x 100 unit space. S runs from 0 to the number of steps:
    the integer part is the step, the fraction is how far through that step the reader is. */
 const EXF = {
-  sans: '"Funnel Sans", Inter, Helvetica, Arial, sans-serif',
-  disp: '"Funnel Display", "Inter Display", Helvetica, Arial, sans-serif',
-  mono: '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace',
+  sans: '"Fell DW", Georgia, serif',
+  disp: '"Fell Double", Georgia, serif',
+  mono: '"Courier Prime", ui-monospace, Menlo, Consolas, monospace',
 };
 function exRng(seed){ return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
+/* The scenes use the identity's three colours: accent for what is being explained, ink for the rest,
+   and quieter ink (muted, strong, line) for what is inactive. White is what goes on top of the accent. */
 function exColors(){
   const s = getComputedStyle(document.documentElement), g = n => s.getPropertyValue(n).trim();
-  return { ink:g("--ink"), muted:g("--muted"), line:g("--line"), strong:g("--line-strong"), surface:g("--surface"), raised:g("--raised"),
-           bg:g("--bg"), accent:g("--accent"), fill:g("--accent-fill"), ok:g("--ok"), warn:g("--warn"), white:"#FFFFFF" };
+  return { ink:g("--ink"), muted:g("--muted"), line:g("--line"), strong:g("--line-strong"), surface:g("--bg"), raised:g("--bg"),
+           bg:g("--bg"), accent:g("--accent"), fill:g("--accent"), ok:g("--ink"), warn:g("--accent"), white:g("--bg") };
 }
 function exKit(ctx, C, fsc = 1){
   const K = { C, ctx };
@@ -268,15 +310,33 @@ function exKit(ctx, C, fsc = 1){
   K.io = t => { t = K.clamp(t); return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; };
   K.lerp = (a,b,t) => a + (b - a) * t;
   K.alpha = a => { ctx.globalAlpha = K.clamp(a); };
+  /* Tone is engraved: a quiet fill becomes ruled lines that thicken downwards, inside an outline. */
   K.rect = (x,y,w,h,r=2,o={}) => {
     if (!(w > 0 && h > 0)) return;
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(x, y, w, h, Math.min(r, w/2, h/2)); else ctx.rect(x, y, w, h);
-    if (o.fill){ ctx.fillStyle = o.fill; ctx.fill(); }
-    if (o.stroke){ ctx.strokeStyle = o.stroke; ctx.lineWidth = o.lw || .3; ctx.stroke(); }
+    const path = () => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, Math.min(r * .5, w/2, h/2)); else ctx.rect(x, y, w, h); };
+    const tone = o.fill === C.strong || o.fill === C.muted || o.fill === C.line, ruled = tone && w > 2.6 && h > 2;
+    if (o.fill && o.fill !== "transparent" && ctx.globalAlpha > .05) K.areas.push([x, y, w, h, ruled ? "hatch" : (o.fill === C.accent || o.fill === C.ink) && ctx.globalAlpha > .45 ? "solid" : ""]);
+    path();
+    if (o.fill){ ctx.fillStyle = ruled ? C.surface : o.fill; ctx.fill(); }
+    if (ruled && ctx.globalAlpha > .05){
+      ctx.save(); ctx.clip(); ctx.strokeStyle = C.ink;
+      const n = Math.max(2, Math.round(h / 1.15));
+      for (let i = 1; i < n; i++){ const v = y + h * i / n; ctx.lineWidth = .16 + .22 * i / n; ctx.beginPath(); ctx.moveTo(x, v); ctx.lineTo(x + w, v); ctx.stroke(); }
+      ctx.restore(); path();
+    }
+    if (o.stroke || ruled){ ctx.strokeStyle = o.stroke || C.ink; ctx.lineWidth = Math.max(o.lw || .3, .3) * 1.35; ctx.lineJoin = "round"; ctx.stroke(); }
   };
-  K.font = (o={}) => `${o.weight || 500} ${(o.size || 3.6) * fsc}px ${o.mono ? EXF.mono : o.display ? EXF.disp : EXF.sans}`;
+  K.font = (o={}) => `${o.mono && o.weight >= 600 ? 700 : 400} ${(o.size || 3.6) * fsc * (o.mono ? 1 : 1.16)}px ${o.mono ? EXF.mono : o.display ? EXF.disp : EXF.sans}`;
+  K.areas = [];   // what lies under a label: hatching, solid accent, or bare paper
+  /* Pictures are printed too: brightness in ink on the ground, warm colours in the accent. */
+  const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), GR = hex(C.bg), IN = hex(C.ink), AC = hex(C.accent);
+  K.print = (r, g, b) => { const L = K.clamp((.3 * r + .59 * g + .11 * b) / 255), w = K.clamp((r - b - 60) / 80); return `rgb(${GR.map((v, i) => Math.round(K.lerp(K.lerp(v, IN[i], L), AC[i], w)))})`; };
   K.text = (s,x,y,o={}) => {
+    const under = K.areas.findLast(([a,b,w,h]) => x >= a && x <= a + w && y >= b && y <= b + h);
+    if (under && under[4] === "hatch"){
+      const tw = K.width(s, o), th = (o.size || 3.6) * fsc * 1.2, l = o.align === "center" ? x - tw / 2 : o.align === "right" ? x - tw : x;
+      ctx.fillStyle = C.surface; ctx.fillRect(l - .7, y - th / 2, tw + 1.4, th); o = { ...o, color: o.color === C.accent ? o.color : C.ink };
+    } else if (under && under[4] === "solid") o = { ...o, color: C.bg };
     ctx.font = K.font(o); ctx.fillStyle = o.color || C.ink;
     ctx.textAlign = o.align || "left"; ctx.textBaseline = o.base || "middle";
     if (o.halo){ ctx.lineJoin = "round"; ctx.lineWidth = o.halo === true ? 1 : o.halo; ctx.strokeStyle = C.surface; ctx.strokeText(s, x, y); }
@@ -286,7 +346,7 @@ function exKit(ctx, C, fsc = 1){
   K.fit = (s,x,y,maxw,o={}) => { const w = K.width(s, o); K.text(s, x, y, w > maxw ? { ...o, size: (o.size || 3.6) * maxw / w } : o); };
   K.line = (x1,y1,x2,y2,o={}) => {
     ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
-    ctx.strokeStyle = o.color || C.strong; ctx.lineWidth = o.lw || .35; ctx.setLineDash(o.dash || []); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = o.color || C.strong; ctx.lineWidth = (o.lw || .35) * 1.35; ctx.lineCap = "round"; ctx.setLineDash(o.dash || []); ctx.stroke(); ctx.setLineDash([]); ctx.lineCap = "butt";
   };
   K.arrow = (x1,y1,x2,y2,o={}) => {
     const p = o.p == null ? 1 : K.clamp(o.p); if (p <= 0) return;
@@ -962,7 +1022,7 @@ const SCENES = {
       const c = w / GW;
       for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++){
         const p = pic(x, y), n = noise[y * GW + x], m = v => Math.round(v * (1 - lvl) + n * lvl);
-        K.alpha(al); ctx.fillStyle = `rgb(${m(p[0])},${m(p[1])},${m(p[2])})`; ctx.fillRect(x0 + x * c, y0 + y * c, c + .05, c + .05);
+        K.alpha(al); ctx.fillStyle = K.print(m(p[0]), m(p[1]), m(p[2])); ctx.fillRect(x0 + x * c, y0 + y * c, c + .05, c + .05);
       }
       K.alpha(al); K.rect(x0, y0, w, GH * c, .6, { stroke: C.strong, lw: .3 });
     };
@@ -988,13 +1048,13 @@ const SCENES = {
       const pn = K.seg(S, 1.45, 1.6) * l;
       if (pn > 0){
         const c = 24 / GW;
-        for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++){ const n = noise[y * GW + x] + (exRng(x * 31 + y)() - .5) * 40; K.alpha(pn); ctx.fillStyle = `rgb(${n|0},${n|0},${n|0})`; ctx.fillRect(77 + x * c, 19 + y * c, c + .05, c + .05); }
+        for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++){ const n = noise[y * GW + x] + (exRng(x * 31 + y)() - .5) * 40; K.alpha(pn); ctx.fillStyle = K.print(n, n, n); ctx.fillRect(77 + x * c, 19 + y * c, c + .05, c + .05); }
         K.text("predicted noise", 89, 40.5, { size: 2.5, align: "center", color: C.muted });
       }
       const tn = K.seg(S, 1.55, 1.7) * l;
       if (tn > 0){
         const c = 24 / GW;
-        for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++){ const n = noise[y * GW + x]; K.alpha(tn); ctx.fillStyle = `rgb(${n|0},${n|0},${n|0})`; ctx.fillRect(77 + x * c, 50 + y * c, c + .05, c + .05); }
+        for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++){ const n = noise[y * GW + x]; K.alpha(tn); ctx.fillStyle = K.print(n, n, n); ctx.fillRect(77 + x * c, 50 + y * c, c + .05, c + .05); }
         K.text("noise actually added", 89, 71.5, { size: 2.5, align: "center", color: C.muted });
         K.alpha(tn * K.seg(S, 1.65, 1.8)); K.text("loss: how far apart they are", 89, 79, { size: 2.7, align: "center", color: C.warn, weight: 600 });
       }
@@ -1326,9 +1386,9 @@ const SCENES = {
         const ty = 70 - .8 * 48;
         // v3's accuracy, well below the line: outside the noise of 200 cases
         const cx0 = X0 + gw / 2, h3 = .71 * 48 * K.ease(K.seg(S, 4.05, 4.3));
-        K.alpha(ga); K.rect(cx0 + 11, 70 - h3, 8, h3, .8, { fill: C.warn });
-        K.alpha(ga * K.seg(S, 4.25, 4.35)); K.text("71%", cx0 + 15, 66.5, { size: 2.3, mono: true, align: "center", color: C.bg, weight: 700 });
-        K.alpha(ga); K.rect(X0 + 22, 22, 3, 3, .5, { fill: C.warn }); K.text("v3", X0 + 26.5, 23.5, { size: 2.6 });
+        K.alpha(ga); K.rect(cx0 + 11, 70 - h3, 8, h3, .8, { fill: C.surface, stroke: C.warn, lw: .7 });
+        K.alpha(ga * K.seg(S, 4.25, 4.35)); K.text("71%", cx0 + 15, 66.5, { size: 2.3, mono: true, align: "center", color: C.warn, weight: 700 });
+        K.alpha(ga); K.rect(X0 + 22, 22, 3, 3, .5, { fill: C.surface, stroke: C.warn, lw: .7 }); K.text("v3", X0 + 26.5, 23.5, { size: 2.6 });
         K.line(X0, ty, cx0 + 21, ty, { color: C.warn, dash: [1.2, .8], lw: .45 });
         K.line(X0 + 24, 18, X0 + 29, 18, { color: C.warn, dash: [1.2, .8], lw: .45 }); K.text("minimum accuracy 80%", X0 + 30.5, 18, { size: 2.6, color: C.warn });
         const steps = [["commit", C.strong], ["run evals", C.strong], ["v3: 71%", C.warn], ["deploy", C.line]];
@@ -3369,32 +3429,42 @@ function initExplainer(){
 
 /* ===================== views ===================== */
 const monthKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+const stop = (t, big) => `<span class="nb">${esc(t)}<span class="stop"></span></span>`;
+/* a title whose last word carries the full stop, unless it already ends in a question mark */
+const titled = t => /[?!.…]$/.test(t) ? esc(t) : esc(t.replace(/\S+$/, "")) + stop(t.match(/\S+$/)[0]);
+const wordHTML = w => `<span class="word"><span class="reveal">${esc(w)}</span><span class="stop"></span></span>`;
+const plate = (art, alt = "") => `<div class="plate" data-art="${art}"><img src="/assets/art/${art}.svg" alt="${esc(alt)}" width="640" height="640"${alt ? "" : ' aria-hidden="true"'}></div>`;
+/* Every page opens like a thumbnail: label, word, full stop, engraving. */
+const pageHead = (label, n, word, text, art, extra = "") => `
+      <section class="head" data-draw><div><h1><span class="label">${esc(label)}${n ? `<i>${esc(n)}</i>` : ""}</span>${wordHTML(word)}</h1><p>${text}</p>${extra}</div>${plate(art)}</section>`;
+const monthName = d => d.toLocaleDateString("en-US",{month:"long"});
 function schedule(){
   const d = new Date(); d.setDate(1);
   const out = [];
-  for (let i = 0; i < 3; i++){ out.push({ key: monthKey(d), name: d.toLocaleDateString("en-US",{month:"long"}) }); d.setMonth(d.getMonth()+1); }
+  for (let i = 0; i < 3; i++){ out.push({ key: monthKey(d), name: monthName(d) }); d.setMonth(d.getMonth()+1); }
   return `<div class="sched" aria-label="Availability">${out.map(m => SITE.booked.includes(m.key)
     ? `<div class="full"><b>${m.name}</b><span>Booked</span></div>`
     : `<a href="${url("/book/")}"><b>${m.name}</b><span>Available</span></a>`).join("")}</div>`;
 }
-const projRow = (p, i = 0) => `
-  <a class="prow" href="${url(`/projects/${p.slug}/`)}">
-    <div><h3 class="shift" style="--i:${i}">${esc(p.title)}</h3><span class="meta">${esc(p.client)} · ${esc(p.when)}</span></div>
-    <p>${esc(p.summary)}</p>
-    <span class="go">${ICONS.arrow}</span>
+const ART_ALT = { dag:"An engraved graph of agents, with the path a question takes marked", tokens:"Engraved rows of tokens, one of them marked", margin:"Two groups of points on either side of an engraved boundary",
+  sorting:"Engraved bars that rise with more data, one marked", convolve:"An engraved grid of schools with a window over part of it", sun:"Engraved rays going out from one centre", bell:"An engraved normal distribution with its mean marked" };
+const projRow = (p, i) => `
+  <a class="proj" data-draw href="${url(`/projects/${p.slug}/`)}">
+    <div><h3><span class="label">${esc((T.labels || {})[p.slug] || p.label)}<i>${i + 1}</i></span>${wordHTML(p.word)}</h3><p>${esc((T.summaries || {})[p.slug] || p.summary)}</p>${lang === "en" ? `<p class="meta">${esc(p.client)} · ${esc(p.when)}</p>` : ""}<span class="more-link">${T.read}</span></div>
+    ${plate(p.art, ART_ALT[p.art])}
   </a>`;
 const tagHTML = k => `<span class="tag ${k}">${esc(SITE.labels[k].replace(/s$/,""))}</span>`;
 const rankOf = p => { const i = (SITE.writingOrder || []).indexOf(p.slug); return i < 0 ? 999 : i; };
 const sorted = () => [...SITE.posts].filter(p => !p.notes).sort((a,b) => rankOf(a) - rankOf(b) || b.date.localeCompare(a.date));
 const otherNotes = () => [...SITE.posts].filter(p => p.notes).sort((a,b) => b.date.localeCompare(a.date));
-const postHTML = p => `<a class="post" href="${url(`/writing/${p.slug}/`)}"><span class="d num">${p.kind === "explainer" ? `${p.steps.length} steps` : fmt(p.date)}</span><h3>${esc(p.title)}</h3>${tagHTML(p.kind)}<p>${esc(p.excerpt)}</p></a>`;
+const postHTML = p => { const es = (T.posts || {})[p.slug]; return `<a class="post" href="${url(`/writing/${p.slug}/`)}"><img src="/assets/art/${p.art}.svg" alt="" width="92" height="92" loading="lazy"><h3>${esc(es ? es[0] : p.title)}</h3><p>${esc(es ? es[1] : p.excerpt)}</p><span class="d">${es ? `<span class="tag">En inglés</span>` : tagHTML(p.kind)}${p.kind === "explainer" ? `${p.steps.length} steps` : es ? "" : fmt(p.date)}</span></a>`; };
 const exStage = (scene, title, steps) => `
       <section class="build explainer" id="ex" data-scene="${esc(scene)}" aria-label="${esc(title)}, step by step">
         <div class="build-track" style="height:${steps.length * 90}vh">
           <div class="pin">
             <ol class="steps">${steps.map(([t, d], i) => `<li class="step${i ? "" : " on"}"><span class="n">${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>
             <div class="screen" aria-hidden="true">
-              <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">${esc(title)}</span><span class="sample">Illustration</span></div>
+              <div class="bar"><span class="file">${esc(title)}</span><span class="sample">Illustration</span></div>
               <canvas></canvas>
             </div>
             <div class="ex-stills">${steps.map(([t, d]) => `<div class="ex-still"><h3>${esc(t)}</h3><p>${esc(d)}</p><canvas aria-hidden="true"></canvas></div>`).join("")}</div>
@@ -3406,11 +3476,12 @@ const explainerHTML = p => {
   const n = p.steps.length;
   return `
     <div class="page">
-      <section class="proj-head">
-        <a class="crumb" href="${url("/writing/")}">${ICONS.arrow} All writing</a>
-        <div class="ex-meta">${tagHTML(p.kind)}<span>${n} steps${reduce ? "" : " · scroll to play"}</span></div>
-        <h1>${esc(p.title)}</h1>
-        <p class="lede">${inl(p.intro)}</p>
+      <section class="head" data-draw>
+        <div><a class="crumb" href="${url("/writing/")}">${ICONS.arrow} All writing</a>
+        <div class="ex-meta">${tagHTML(p.kind)}<span>${n} steps${reduce ? "" : ", scroll to play"}</span></div>
+        <h1 class="long">${titled(p.title)}</h1>
+        <p class="lede">${inl(p.intro)}</p></div>
+        ${plate(p.art)}
       </section>
       ${exStage(p.scene, p.title, p.steps)}
       <section class="cv">
@@ -3442,7 +3513,7 @@ const articleBlock = b => typeof b === "string" ? `<p>${inl(b)}</p>`
   : `<p class="q">${inl(b.q)}</p>`;
 const moreHTML = p => {
   const list = (NEXT[p.scene] || []).map(sc => SITE.posts.find(x => x.scene === sc)).filter(Boolean);
-  return list.length ? `<section class="more"><div class="sh"><h2>${p.notes ? "More notes" : "Keep reading"}</h2><a href="${url("/writing/")}">All writing</a></div><div class="posts">${list.map(postHTML).join("")}</div></section>` : "";
+  return list.length ? `<section><h2 class="chapter">${p.notes ? "More notes" : "Keep reading"}</h2><div class="posts">${list.map(postHTML).join("")}</div><a class="all" href="${url("/writing/")}">All writing</a></section>` : "";
 };
 const shareHTML = p => {
   const link = `${SITE.domain.replace(/\/$/, "")}/writing/${p.slug}/`, u = encodeURIComponent(link);
@@ -3454,39 +3525,83 @@ const shareHTML = p => {
     </div>
     <p class="share-note">Teaching this to a class or a new teammate? Send them the link.</p>`;
 };
-const socials = () => ["github","linkedin","x"].filter(k => SITE.links[k]).map(k => `<a href="${esc(SITE.links[k])}" target="_blank" rel="noopener" aria-label="${{github:"GitHub",linkedin:"LinkedIn",x:"X (Twitter)"}[k]}">${ICONS[k]}</a>`).join("");
-const ctaHTML = () => `
-  <section class="cta">
-    <h2>Want to work together?</h2>
-    <div class="row" style="justify-content:space-between;gap:20px">
-      <div class="row" style="flex:1 1 320px"><a class="btn" href="mailto:${esc(SITE.email)}">Email me <span class="arr">${ICONS.arrow}</span></a><a class="btn line" href="${url("/resume/")}">Read my resume</a><a class="btn line" href="${url("/book/")}">Schedule a call</a></div>
-      <div class="socials">${socials()}</div>
-    </div>
-  </section>`;
+const socials = () => ["github","linkedin","x"].filter(k => SITE.links[k]).map(k => `<a href="${esc(SITE.links[k])}" target="_blank" rel="noopener">${{github:"GitHub",linkedin:"LinkedIn",x:"X"}[k]}</a>`).join("");
+const ctaHTML = () => { const [w, t, mail, cv, call] = T.talk || ["Talk", "Want to work together? Write to me and tell me what you're building.", "Email me", "Read my resume", "Schedule a call"]; return `
+  <section class="cta" data-draw style="--stop:1.2s">
+    <h2>${wordHTML(w)}</h2>
+    <p>${t}</p>
+    <div class="row"><a class="btn" href="mailto:${esc(SITE.email)}">${mail}</a><a class="btn line" href="${url("/resume/")}">${cv}</a><a class="btn line" href="${url("/book/")}">${call}</a></div>
+    <div class="socials">${socials()}</div>
+  </section>`; };
+
+const measureHTML = () => `
+      <section>
+        <h2 class="chapter">${T.measure}</h2>
+        <div class="measure">
+          <div><h3>${T.chart}</h3>
+            <svg viewBox="0 0 520 322" role="img" aria-label="${T.chartAlt}">
+              <g fill="none" stroke="#EEF4FA" stroke-width="3">
+                <rect x="80" y="85" width="80" height="195"/><rect x="300" y="100" width="80" height="180"/>
+                ${[[80,85],[300,100]].map(([x,y0]) => { let o = ""; const n = Math.round((280 - y0) / 11); for (let i = 1; i < n; i++){ const y = y0 + (280 - y0) * i / n; o += `<path d="M${x + 7} ${y.toFixed(1)}H${x + 73}" stroke-linecap="round" stroke-width="${(1.8 + 2.4 * i / n).toFixed(1)}"/>`; } return o; }).join("")}
+              </g>
+              <rect x="170" y="65" width="80" height="215" fill="#FF7A30"/><rect x="390" y="55" width="80" height="225" fill="#FF7A30"/>
+              <path d="M40 30V280H510" fill="none" stroke="#EEF4FA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g font-size="20" fill="#EEF4FA"><text x="28" y="286" text-anchor="end">0</text><text x="28" y="37" text-anchor="end">100</text>
+              <text x="120" y="75" text-anchor="middle">78%</text><text x="340" y="90" text-anchor="middle">72%</text>
+              <text x="165" y="311" text-anchor="middle" font-style="italic">${T.all}</text><text x="385" y="311" text-anchor="middle" font-style="italic">${T.hop}</text></g>
+              <g font-size="26" fill="#FF7A30" text-anchor="middle"><text x="210" y="55">86%</text><text x="430" y="45">90%</text></g>
+            </svg>
+            <p class="note">${T.chartNote}</p></div>
+          <div><h3>${T.code}</h3>
+<pre tabindex="0"><span class="kw">def</span> bootstrap_ci(xs, samples=2000, seed=0):
+    <span class="dim">"""Percentile bootstrap 95% CI
+    of the mean. Deterministic for a
+    given seed."""</span>
+    <span class="kw">if</span> len(xs) &lt; 2:
+        m = _mean(xs)
+        <span class="kw">return</span> [m, m]
+    rng = random.Random(seed)
+    n = len(xs)
+<span class="on">    means = sorted(</span>
+        _mean([xs[rng.randrange(n)]
+               <span class="kw">for</span> _ <span class="kw">in</span> range(n)])
+        <span class="kw">for</span> _ <span class="kw">in</span> range(samples))
+    <span class="kw">return</span> [round(_pct(means, 0.025), 4),
+            round(_pct(means, 0.975), 4)]</pre>
+            <p class="note">${T.codeNote}</p></div>
+        </div>
+      </section>`;
 
 const V = {
   home: () => `
     <div class="page">
-      <section class="hero">
-        <h1>I build RAG and agent systems, <em>and measure whether they work.</em></h1>
-        <p class="sub">Hi, I'm Juan Pablo. I've built products end to end as the <b>only AI developer</b>, from the database to deployment.</p>
-        <div class="row"><a class="btn" href="${url("/projects/")}">See my work <span class="arr">${ICONS.arrow}</span></a><a class="btn line" href="${url("/resume/")}">Resume</a><a class="btn line" href="mailto:${esc(SITE.email)}">Email me</a></div>
-        <ul class="avail" aria-label="Availability"><li><b>Available now, full-time remote</b></li><li>UTC−3, overlaps US working hours</li><li>English C2 · Spanish native</li></ul>
+      <section class="hero" data-draw>
+        <div>
+          <h1><span class="label">${T.label}</span>${wordHTML(T.word)}</h1>
+          <p class="lede">${T.intro}</p>
+          <p class="lang">${HASH ? T.other.replace('href="', 'href="#') : T.other}</p>
+          <div class="row"><a class="btn" href="${url("/projects/")}">${T.work}</a><a class="btn line" href="${url("/resume/")}">${T.resume}</a><a class="btn line" href="mailto:${esc(SITE.email)}">${T.email}</a></div>
+          <ul class="avail">${T.avail.map((a, i) => `<li>${a}</li>`).join("")}</ul>
+        </div>
+        ${plate("bell", ART_ALT.bell)}
       </section>
-      ${buildStage()}
+      <section class="tour"><h2 class="chapter">${T.stage}</h2>${buildStage()}</section>
       <section>
-        <div class="sh"><h2>Selected projects</h2><a href="${url("/projects/")}">All projects</a></div>
-        <div class="plist">${SITE.projects.filter(p => !p.hideOnHome).slice(0,3).map(projRow).join("")}</div>
+        <h2 class="chapter">${T.projects}</h2>
+        <div class="projs">${SITE.projects.filter(p => !p.hideOnHome && p.client === "Personal project").map(projRow).join("")}</div>
+        <div class="clients">${SITE.projects.filter(p => p.client !== "Personal project").map(p => `<a href="${url(`/projects/${p.slug}/`)}"><h3>${esc((T.clients || {})[p.slug] || p.title)}</h3><p>${esc((T.summaries || {})[p.slug] || p.summary)}</p></a>`).join("")}</div>
+        <a class="all" href="${url("/projects/")}">${T.allProjects}</a>
       </section>
-      ${SITE.posts.length ? `<section><div class="sh"><h2>Recent writing</h2><a href="${url("/writing/")}">All writing</a></div><div class="posts">${(SITE.featured || []).map(s => SITE.posts.find(p => p.slug === s && !p.notes)).filter(Boolean).concat(sorted()).filter((p, i, a) => a.indexOf(p) === i).slice(0,3).map(postHTML).join("")}</div></section>` : ""}
-      ${SITE.about ? `<section class="about"><div class="sh"><h2>Why I do this</h2></div><div class="about-body">${SITE.about.map(t => `<p>${inl(t)}</p>`).join("")}</div></section>` : ""}
+      ${measureHTML()}
+      <section><h2 class="chapter">${T.writing}</h2><div class="posts">${(SITE.featured || []).map(s => SITE.posts.find(p => p.slug === s && !p.notes)).filter(Boolean).slice(0,3).map(postHTML).join("")}</div><a class="all" href="${url("/writing/")}">${T.allWriting}</a></section>
+      <section><h2 class="chapter">${T.about}</h2><div class="about-body">${(T.aboutText || SITE.about).map(t => `<p>${inl(t)}</p>`).join("")}</div><a class="all" href="${url("/about/")}">${T.aboutLink}</a></section>
       ${ctaHTML()}
     </div>`,
 
   projects: () => `
     <div class="page">
-      <section><div class="sh"><h1 class="title">Projects</h1><p>Client work and personal projects. Each page covers the problem, how the system works and what changed.</p></div>
-        <div class="plist">${SITE.projects.map(projRow).join("")}</div></section>
+      ${pageHead("Client work and personal", SITE.projects.length, "Projects", "Each page covers the problem, how the system works and what changed.", "graph")}
+      <section><h2 class="chapter">Everything here</h2><div class="projs">${SITE.projects.map(projRow).join("")}</div></section>
       ${ctaHTML()}
     </div>`,
 
@@ -3501,14 +3616,14 @@ const V = {
     ].join("");
     return `
     <div class="page">
-      <section class="proj-head">
+      <section class="head" data-draw><div>
         <a class="crumb" href="${url("/projects/")}">${ICONS.arrow} All projects</a>
-        <h1 class="shift">${esc(p.title)}</h1>
+        <h1><span class="label">${esc(p.title)}<i>${i + 1}</i></span>${wordHTML(p.word)}</h1>
         <p class="lede">${esc(p.summary)}</p>
         <div class="facts"><span><b>${esc(p.client)}</b></span><span>${esc(p.role)}</span><span class="num">${esc(p.when)}</span>${!p.code && p.codeNote ? `<span>${esc(p.codeNote)}</span>` : ""}</div>
         ${links ? `<div class="row">${links}</div>` : ""}
-      </section>
-      ${p.tour ? `<div class="tour-head"><h2>See it work</h2><span>${p.tour.steps.length} steps${reduce ? "" : " · scroll to play"}</span></div>${exStage(p.tour.scene, p.title, p.tour.steps)}` : ""}
+      </div>${plate(p.art, ART_ALT[p.art])}</section>
+      ${p.tour ? `<section class="tour"><h2 class="chapter">See it work</h2>${exStage(p.tour.scene, p.title, p.tour.steps)}</section>` : ""}
       <section class="cv">
         <h2>Problem</h2><div><p class="lede">${esc(p.problem)}</p></div>
         <h2>Solution</h2><div><p style="max-width:62ch">${esc(p.solution)}</p></div>
@@ -3524,21 +3639,20 @@ const V = {
     </div>`;
   },
 
-  services: () => `
+  about: () => `
     <div class="page">
-      <section>
-        <div class="sh"><h1 class="title">How I work</h1><p>What I build and how a project runs, from the first call to the handover. For a project, you get a written plan and a price before any work begins.</p></div>
-        <div style="margin:0 0 40px">${schedule()}</div>
-      </section>
-      <div class="tour-head"><h2>What each service looks like</h2><span>${SITE.servicesTour.length} steps${reduce ? "" : " · scroll to play"}</span></div>
-      ${exStage("services", "How I work", SITE.servicesTour)}
-      <section>
-        <div class="offers">${SITE.offers.map((o, i) => `<div class="offer"><div><h3 class="shift" style="--i:${i}">${esc(o.name)}</h3><p>${esc(o.text)}</p><ul>${o.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div><div class="terms"><span>Scope and price agreed after a first call</span><a class="btn line" href="${url("/book/")}" data-meet="${o.meeting}">Talk about this <span class="arr">${ICONS.arrow}</span></a></div></div>`).join("")}</div>
-      </section>
-      <section>
-        <div class="sh"><h2>How a project runs</h2></div>
-        <ol class="process">${SITE.process.map(([t,d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>
-      </section>
+      ${pageHead("Juan Pablo García", "", "About", "Why I do this, how I work and what I work with.", "stairs", `<div class="row"><a class="btn" href="#why">My story</a><a class="btn line" href="#how-i-work">How I work</a><a class="btn line" href="#stack">Stack</a></div>`)}
+      <section id="why"><h2 class="chapter">Why I do this</h2><div class="about-body">${SITE.about.map(t => `<p>${inl(t)}</p>`).join("")}</div></section>
+      <section id="how-i-work"><h2 class="chapter">How I work</h2>
+        <p class="sub-note">From the first call to the handover. For a project, you get a written plan and a price before any work begins.</p>
+        <ol class="process">${SITE.process.map(([t,d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol></section>
+      <section class="tour"><h2 class="chapter">What it looks like</h2>${exStage("services", "How I work", SITE.servicesTour)}</section>
+      <section><h2 class="chapter">What I build</h2>
+        <div class="offers">${SITE.offers.map(o => `<div class="offer"><div><h3>${esc(o.name)}</h3><p>${esc(o.text)}</p><ul>${o.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div><div class="terms"><span>Scope and price agreed after a first call</span><a class="btn line" href="${url("/book/")}" data-meet="${o.meeting}">Talk about this</a></div></div>`).join("")}</div></section>
+      <section><h2 class="chapter">Availability</h2><div style="display:grid;justify-content:center">${schedule()}</div></section>
+      <section id="stack"><h2 class="chapter">Stack</h2>
+        <p class="sub-note">A full stop after a name means I've used it in client work.</p>
+        <div class="groups">${SITE.stack.map(g => `<div class="group"><h3>${esc(g.group)}</h3><div class="chips">${g.items.map(n => SITE.shipped.includes(n) ? `<span class="chip prod">${stop(n)}</span>` : `<span class="chip">${esc(n)}</span>`).join("")}</div></div>`).join("")}</div></section>
       ${ctaHTML()}
     </div>`,
 
@@ -3547,11 +3661,9 @@ const V = {
     const job = j => `<div class="job"><span class="muted num">${esc(j.when)}</span><div><h3>${esc(j.role)}</h3><span class="at">${esc(j.at)}</span>${j.points ? `<ul>${j.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></div>`;
     return `
     <div class="page">
+      ${pageHead(R.title.split(" · ")[0], new Date().getFullYear(), "Resume", esc(R.summary), "ellipse", SITE.resumePdf ? `<div class="row"><a class="btn" href="${asset(SITE.resumePdf)}" target="_blank" rel="noopener">Open the PDF <span class="arr">${ICONS.ext}</span></a></div>` : "")}
       <section>
-        <div class="sh"><div style="display:grid;gap:8px"><h1 class="title">Resume</h1><span class="muted">${esc(R.title)}</span></div>
-          ${SITE.resumePdf ? `<a class="btn" href="${asset(SITE.resumePdf)}" target="_blank" rel="noopener">Open the PDF <span class="arr">${ICONS.ext}</span></a>` : ""}</div>
         <div class="cv">
-          <h2>Summary</h2><div><p class="lede">${esc(R.summary)}</p></div>
           <h2>Experience</h2><div>${R.jobs.map(job).join("")}</div>
           <h2>Projects</h2><div>${R.projects.map(job).join("")}</div>
           <h2>Education</h2><div>${R.education.map(job).join("")}</div>
@@ -3562,14 +3674,6 @@ const V = {
     </div>`;
   },
 
-  stack: () => `
-    <div class="page">
-      <section>
-        <div class="sh"><h1 class="title">Stack</h1><span class="legend"><span class="chip prod">Name</span> used in client work</span></div>
-        <div class="groups">${SITE.stack.map(g => `<div class="group"><h3>${esc(g.group)}</h3><div class="chips">${g.items.map(n => `<span class="chip${SITE.shipped.includes(n)?" prod":""}">${esc(n)}</span>`).join("")}</div></div>`).join("")}</div>
-      </section>
-    </div>`,
-
   writing: () => {
     const main = sorted(), notes = otherNotes();
     const counts = { all: main.length };
@@ -3578,12 +3682,12 @@ const V = {
     const btns = tab => opts.map(([k,l]) => `<button type="button" ${tab ? `data-f="${k}" aria-pressed="${filter===k}"` : 'tabindex="-1" aria-hidden="true"'}>${l}<span class="num">${counts[k]||0}</span></button>`).join("");
     return `
     <div class="page">
+      ${pageHead("Explainers and articles", main.length, "Writing", "How AI systems work, drawn step by step with their sources, and what I found when I measured them.", "attention")}
       <section>
-        <div class="sh"><h1 class="title">Writing</h1>
-          ${opts.length > 2 ? `<div class="seg" id="seg" role="group" aria-label="Filter by label"><div class="seg-row">${btns(true)}</div><div class="over" id="segOver"><div class="seg-row">${btns(false)}</div></div></div>` : `<p>Animated, step-by-step explainers of how AI systems work, each with its sources.</p>`}</div>
+          ${opts.length > 2 ? `<div class="seg" id="seg" role="group" aria-label="Filter by label"><div class="seg-row">${btns(true)}</div></div>` : ""}
         <div class="posts" id="posts">${listHTML()}</div>
       </section>
-      ${notes.length ? `<section><div class="sh"><h2>Other notes</h2><p>General problem-solving methods and a talk summary, outside the main AI set.</p></div><div class="posts">${notes.map(postHTML).join("")}</div></section>` : ""}
+      ${notes.length ? `<section><h2 class="chapter">Other notes</h2><p class="sub-note">General problem-solving methods and a talk summary, outside the main AI set.</p><div class="posts">${notes.map(postHTML).join("")}</div></section>` : ""}
     </div>`;
   },
 
@@ -3592,14 +3696,17 @@ const V = {
     if (!p) return V.notfound();
     if (p.kind === "explainer") return explainerHTML(p);
     return `
-    <div class="page"><article class="reader">
+    <div class="page">
+      <section class="head" data-draw><div>
       <a class="crumb" href="${url("/writing/")}">${ICONS.arrow} All writing</a>
-      <div class="row">${tagHTML(p.kind)}<span class="muted num">${fmt(p.date)} · ${p.read} min read</span></div>
-      <h1>${esc(p.title)}</h1>
-      ${p.guest ? `<p class="muted" style="font-size:18px">A conversation with ${esc(p.guest)}</p>` : ""}
+      <div class="ex-meta">${tagHTML(p.kind)}<span>${fmt(p.date)}, ${p.read} min read</span></div>
+      <h1 class="long">${titled(p.title)}</h1><p class="lede">${esc(p.excerpt)}</p></div>${plate(p.art)}</section>
+      <article class="reader">
+      ${p.guest ? `<p class="muted">A conversation with ${esc(p.guest)}</p>` : ""}
       <div class="body">${p.body.map(articleBlock).join("")}</div>
-      <div class="cv" style="margin-top:12px"><h2>Share</h2><div>${shareHTML(p)}</div></div>
-    </article>${ctaHTML()}</div>`;
+      </article>
+      <section><h2 class="chapter">Share</h2><div style="display:grid;justify-items:center;text-align:center">${shareHTML(p)}</div></section>
+    ${ctaHTML()}</div>`;
   },
 
   book: () => {
@@ -3617,11 +3724,11 @@ const V = {
     const tz = new Date().getTimezoneOffset() === 180 ? "" : (Intl.DateTimeFormat().resolvedOptions().timeZone || "").replace(/_/g," ");
     return `
     <div class="page">
+      ${pageHead("Fifteen minutes, or", "60", "Talk", `Pick a meeting and a day. ${SITE.calUser ? "You choose the exact time on the next screen." : "I'll reply with times that work for both of us."} I'm in ${esc(SITE.location)}${tz ? `, you're in ${esc(tz)}` : ""}.`, "bayes")}
       <section>
-        <div class="sh"><h1 class="title">Let's talk</h1><p>Pick a meeting and a day. ${SITE.calUser ? "You choose the exact time on the next screen." : "I'll reply with times that work for both of us."} I'm in ${esc(SITE.location)}${tz ? `, you're in ${esc(tz)}` : ""}.</p></div>
         <div class="book">
-          <div><h3>Meeting</h3><div class="types">${SITE.meetings.map((x,i) => `<button type="button" data-m="${i}" aria-pressed="${i===meet}"><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><span class="len num">${x.mins} min</span></button>`).join("")}</div></div>
-          <div><h3>Day</h3>
+          <div><h2>Meeting</h2><div class="types">${SITE.meetings.map((x,i) => `<button type="button" data-m="${i}" aria-pressed="${i===meet}"><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><span class="len num">${x.mins} min</span></button>`).join("")}</div></div>
+          <div><h2>Day</h2>
             <div class="days">${days.map(x => `<button type="button" data-d="${iso(x)}" aria-pressed="${iso(x)===day}" aria-label="${x.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}"><small>${x.toLocaleDateString("en-US",{weekday:"short"})}</small><span class="dn num">${x.getDate()}</span><small>${x.toLocaleDateString("en-US",{month:"short"})}</small></button>`).join("")}</div>
             <div class="confirm" id="confirm"><div><b>${esc(m.name)}, ${m.mins} minutes</b><br><span class="muted">${pretty}</span></div>${action}</div>
             <div class="copyrow">Or write to <code id="em">${esc(SITE.email)}</code><button type="button" id="copyEm">Copy</button></div>
@@ -3632,11 +3739,7 @@ const V = {
   },
 
   notfound: () => `
-    <div class="page"><section class="proj-head">
-      <h1 class="title">This page doesn't exist</h1>
-      <p class="lede">The link may be old or mistyped.</p>
-      <div class="row"><a class="btn" href="${url("/")}">Go to the home page <span class="arr">${ICONS.arrow}</span></a><a class="btn line" href="${url("/projects/")}">See my projects</a></div>
-    </section></div>`,
+    <div class="page">${pageHead("Page", "404", "Lost", "This page doesn't exist. The link may be old or mistyped.", "diffusion", `<div class="row"><a class="btn" href="${url("/")}">Go to the home page</a><a class="btn line" href="${url("/projects/")}">See my projects</a></div>`)}</div>`,
 };
 
 /* ===================== state + router ===================== */
@@ -3651,15 +3754,10 @@ function listHTML(){
   const list = sorted().filter(p => filter === "all" || p.kind === filter);
   return list.map(postHTML).join("") || `<p class="muted" style="padding:24px 0">Nothing with this label yet.</p>`;
 }
-function placeSeg(animate){
-  const seg = $("#seg"), over = $("#segOver"); if (!seg) return;
-  const btn = seg.querySelector(`.seg-row [data-f="${filter}"]`); if (!btn) return;
-  const sb = over.getBoundingClientRect(), bb = btn.getBoundingClientRect();
-  if (!animate) over.style.transition = "none";
-  over.style.clipPath = `inset(0 ${sb.right - bb.right}px 0 ${bb.left - sb.left}px round 9px)`;
-  if (!animate){ void over.offsetWidth; over.style.transition = ""; }
+function rerender(html){   // only the chosen parts change; the drawing at the top stays
+  const t = document.createElement("template"); t.innerHTML = html;
+  view.querySelector(".book").replaceWith(t.content.querySelector(".book"));
 }
-function rerender(html){ view.querySelector(".page").outerHTML = html; }
 
 function currentPath(){
   if (HASH){ const h = location.hash; return h.startsWith("#/") ? decodeURIComponent(h.slice(1)) : "/"; }
@@ -3667,6 +3765,8 @@ function currentPath(){
 }
 function resolve(path){
   const s = path.split("/").filter(Boolean);
+  if (s.length === 1 && MOVED[s[0]]) return { key:"about", html:V.about(), title:`About · ${SITE.name}`, to:MOVED[s[0]] };
+  if (s.length === 1 && s[0] === "es") return { key:"home", html:V.home(), title:`${SITE.name} · Desarrollador de IA en Argentina, RAG y agentes` };
   if (!s.length) return { key:"home", html:V.home(), title:`${SITE.name} · AI Developer, RAG and Multi-Agent Systems` };
   if (s.length === 2 && s[0] === "projects"){ const p = SITE.projects.find(x => x.slug === s[1]); return { key:"projects", html:V.project(s[1]), title: p ? `${p.title} · ${SITE.name}` : `Not found · ${SITE.name}` }; }
   if (s.length === 2 && s[0] === "writing"){ const p = SITE.posts.find(x => x.slug === s[1]); return { key:"writing", html:V.post(s[1]), title: p ? `${p.title} · ${SITE.name}` : `Not found · ${SITE.name}` }; }
@@ -3674,15 +3774,38 @@ function resolve(path){
   if (s.length === 1 && tab && V[s[0]]) return { key:s[0], html:V[s[0]](), title:`${tab[1]} · ${SITE.name}` };
   return { key:"", html:V.notfound(), title:`Not found · ${SITE.name}` };
 }
+/* A page is drawn as it comes into view. The engraving is an ordinary image until then; its SVG is then put in
+   the page so each stroke can be cut in turn. If that fails, the image simply shows. */
+const ART = {};
+const getArt = n => ART[n] || (ART[n] = fetch(`/assets/art/${n}.svg`).then(r => { if (!r.ok) throw 0; return r.text(); }));
+let drawIO = null;
+function initDraw(){
+  if (window.__PRERENDER__) return;
+  if (drawIO) drawIO.disconnect();
+  const show = b => {
+    const pl = b.querySelector(".plate"), name = pl && pl.dataset.art;
+    if (!pl || reduce){ if (pl) pl.classList.add("done"); b.classList.add("drawn"); return; }
+    getArt(name).then(t => {
+      const alt = pl.querySelector("img").alt;
+      pl.innerHTML = t.replace(/ width="[^"]*" height="[^"]*"/, "").replace(/<style>.*?<\/style>/, "").replace("<svg", `<svg ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'}`);
+    }).catch(() => pl.classList.add("done")).then(() => b.classList.add("drawn"));
+  };
+  drawIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ drawIO.unobserve(e.target); show(e.target); } }), { threshold:.2 });
+  document.querySelectorAll("[data-draw]").forEach(b => drawIO.observe(b));
+}
 function route(scrollY){
-  const r = resolve(currentPath());
+  lang = /^\/es\/?$/.test(currentPath()) ? "es" : "en"; T = HOME[lang];
+  document.documentElement.lang = lang; setNav();
+  const r = resolve(route.path = currentPath());
   const paint = () => {
     view.innerHTML = r.html;
     document.querySelectorAll("#nav a").forEach(a => a.dataset.k === r.key ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
     window.scrollTo(0, scrollY || 0);
+    const to = r.to || (!HASH && !scrollY && location.hash.slice(1)), el = to && document.getElementById(to);
+    if (el) requestAnimationFrame(() => el.scrollIntoView());
     const active = $("#nav [aria-current]"); if (active) active.scrollIntoView({ block:"nearest", inline:"center" });
     document.title = r.title;
-    initStage(); initExplainer(); placeSeg(false);
+    initDraw(); initStage(); initExplainer();
     GA.view();
   };
   if (document.startViewTransition && !reduce && route.ran) document.startViewTransition(paint); else paint();
@@ -3696,31 +3819,32 @@ document.addEventListener("click", e => {
   const href = a.getAttribute("href");
   if (!href.startsWith("/") || href.startsWith("//") || /\.[a-z0-9]+$/i.test(href)) return;
   e.preventDefault();
-  if (href === location.pathname) { window.scrollTo({ top:0, behavior: reduce ? "auto" : "smooth" }); return; }
+  if (href === location.pathname && !location.hash) { window.scrollTo({ top:0, behavior: reduce ? "auto" : "smooth" }); return; }
   history.replaceState({ y: scrollY }, "");
   history.pushState({ y: 0 }, "", href);
   route(0);
 });
-addEventListener("popstate", e => route((e.state && e.state.y) || 0));
+addEventListener("popstate", e => {
+  if (route.path === currentPath() && !HASH) return;   // a jump inside the page, the browser scrolls by itself
+  route((e.state && e.state.y) || 0);
+});
 addEventListener("hashchange", () => { if (HASH && location.hash.startsWith("#/")) route(0); });
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-addEventListener("resize", () => placeSeg(false));
 
 view.addEventListener("click", e => {
   const f = e.target.closest("[data-f]");
   if (f){
     filter = f.dataset.f; try { localStorage.setItem("filter", filter); } catch(_){}
     document.querySelectorAll("#seg [data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filter));
-    placeSeg(true);
     const posts = $("#posts"); posts.innerHTML = listHTML();
-    if (M && !reduce && SITE.posts.length) M.animate(posts.children, { opacity:[0,1], y:[8,0] }, { delay: M.stagger(.04), duration:.3, ease:[.23,1,.32,1] });
+    if (M && !reduce && SITE.posts.length) M.animate(posts.children, { opacity:[0,1] }, { duration:.35, ease:"easeInOut" });
     return;
   }
   const mt = e.target.closest("[data-meet]"); if (mt){ meet = +mt.dataset.meet; return; }
   const mb = e.target.closest("[data-m]");
-  if (mb){ meet = +mb.dataset.m; rerender(V.book()); bump(); return; }
+  if (mb){ meet = +mb.dataset.m; rerender(V.book()); return; }
   const db = e.target.closest("[data-d]");
-  if (db){ day = db.dataset.d; rerender(V.book()); bump(); return; }
+  if (db){ day = db.dataset.d; rerender(V.book()); return; }
   const sh = e.target.closest("[data-share]");
   if (sh){
     const link = sh.dataset.share, label = sh.querySelector("span");
@@ -3736,9 +3860,4 @@ view.addEventListener("click", e => {
     try { navigator.clipboard.writeText(SITE.email).then(ok, sel); } catch(_) { sel(); }
   }
 });
-function bump(){
-  const c = $("#confirm"); if (!c || !M || reduce) return;
-  M.animate(c, { scale:[.985,1] }, { type:"spring", duration:.35, bounce:.3 });
-}
-
 route(0);

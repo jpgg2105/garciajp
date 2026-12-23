@@ -22,70 +22,59 @@
 <meta name="msvalidate.01" content="DEC2476C7613BDF59BE67C7E9087EA30">
 <script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "url": "https://garciajp.com/projects/", "name": "Projects", "author": {"@type": "Person", "@id": "https://garciajp.com/#person", "name": "Juan Pablo García", "url": "https://garciajp.com/", "image": "https://garciajp.com/og.png", "jobTitle": "AI Developer", "description": "Juan Pablo García, AI developer in Argentina. I build RAG and agent systems and measure whether they work.", "email": "mailto:jpgarcia2154@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "San Juan", "addressCountry": "AR"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Pennsylvania"}, {"@type": "CollegeOrUniversity", "name": "Universidad de Palermo"}], "worksFor": {"@type": "Organization", "name": "Nodos Hub"}, "knowsAbout": ["Retrieval-augmented generation", "Multi-agent systems", "LLM evaluation", "Python", "FastAPI", "React", "PostgreSQL", "Vector search"], "knowsLanguage": ["es", "en"], "sameAs": ["https://github.com/jpgg2105", "https://www.linkedin.com/in/juan-pablo-garcia-guerrero", "https://x.com/garciajpgg21"]}, "hasPart": [{"@type": "CreativeWork", "name": "Research agent with its own benchmark", "url": "https://garciajp.com/projects/research-agent/"}, {"@type": "CreativeWork", "name": "Retrieval ablation of my RAG pipeline", "url": "https://garciajp.com/projects/retrieval-ablation/"}, {"@type": "CreativeWork", "name": "Prompt injection lab", "url": "https://garciajp.com/projects/agent-injection-lab/"}, {"@type": "CreativeWork", "name": "LoRA vs prompting: how much data fine-tuning needs", "url": "https://garciajp.com/projects/lora-vs-prompting/"}, {"@type": "CreativeWork", "name": "Analytics dashboard for hundreds of schools", "url": "https://garciajp.com/projects/schools-analytics-dashboard/"}, {"@type": "CreativeWork", "name": "Chatbots and an outreach pipeline", "url": "https://garciajp.com/projects/chatbots-and-outreach/"}]}]}</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#122C4E">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>
-/* The accent hue drifts on a 90 s cycle. Start each page where the shared clock says it is,
-   so every visit opens on a different color and moving between pages doesn't reset it. */
-document.documentElement.style.animationDelay = -(Date.now() % 90000) / 1000 + "s";
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700&family=Instrument+Sans:wght@500&family=Funnel+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=5a4d1e46ac">
+<link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/assets/site.css?v=b676ac025e">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="/" data-nav>Juan Pablo García</a>
-    <nav class="nav" id="nav" aria-label="Main"><a href="/" data-k="home">Home</a><a href="/projects/" data-k="projects" aria-current="page">Projects</a><a href="/writing/" data-k="writing">Writing</a><a href="/resume/" data-k="resume">Resume</a><a href="/stack/" data-k="stack">Stack</a><a href="/services/" data-k="services">How I work</a><a href="/book/" data-k="book">Contact</a></nav>
+    <a class="brand" href="/" data-nav>Juan Pablo García<span class="stop"></span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/" data-k="home">Home</a><a href="/projects/" data-k="projects" aria-current="page">Projects</a><a href="/writing/" data-k="writing">Writing</a><a href="/resume/" data-k="resume">Resume</a><a href="/about/" data-k="about">About</a><a href="/book/" data-k="book">Contact</a></nav>
   </div>
 </header>
 
 <main class="wrap" id="view" tabindex="-1">
     <div class="page">
-      <section><div class="sh"><h1 class="title">Projects</h1><p>Client work and personal projects. Each page covers the problem, how the system works and what changed.</p></div>
-        <div class="plist">
-  <a class="prow" href="/projects/research-agent/">
-    <div><h3 class="shift" style="--i:0">Research agent with its own benchmark</h3><span class="meta">Personal project · 2026</span></div>
-    <p>A RAG service, a four-agent research loop and a benchmark that tests whether the loop beats a single LLM call. On 100 multi-hop questions it got 86% right against 78% for a single call with the same instructions, and 90% against 72% on the questions that need a second search.</p>
-    <span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+      
+      <section class="head" data-draw=""><div><h1><span class="label">Client work and personal<i>6</i></span><span class="word"><span class="reveal">Projects</span><span class="stop"></span></span></h1><p>Each page covers the problem, how the system works and what changed.</p></div><div class="plate" data-art="graph"><img src="/assets/art/graph.svg" alt="" width="640" height="640" aria-hidden="true"></div></section>
+      <section><h2 class="chapter">Everything here</h2><div class="projs">
+  <a class="proj" data-draw="" href="/projects/research-agent/">
+    <div><h3><span class="label">Research agent and benchmark<i>1</i></span><span class="word"><span class="reveal">Agents</span><span class="stop"></span></span></h3><p>A RAG service, a four-agent research loop and a benchmark that tests whether the loop beats a single LLM call. On 100 multi-hop questions it got 86% right against 78% for a single call with the same instructions, and 90% against 72% on the questions that need a second search.</p><p class="meta">Personal project · 2026</p><span class="more-link">Read the project</span></div>
+    <div class="plate" data-art="dag"><img src="/assets/art/dag.svg" alt="An engraved graph of agents, with the path a question takes marked" width="640" height="640"></div>
   </a>
-  <a class="prow" href="/projects/retrieval-ablation/">
-    <div><h3 class="shift" style="--i:1">Retrieval ablation of my RAG pipeline</h3><span class="meta">Personal project · 2026</span></div>
-    <p>Each stage of my RAG service's retrieval measured on 1,008 labeled questions. The biggest gain was a one-line tokenizer fix; fusion only helped once BM25 was fixed, and the reranker took over 95% of query time.</p>
-    <span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+  <a class="proj" data-draw="" href="/projects/retrieval-ablation/">
+    <div><h3><span class="label">Retrieval ablation<i>2</i></span><span class="word"><span class="reveal">Recall</span><span class="stop"></span></span></h3><p>Each stage of my RAG service's retrieval measured on 1,008 labeled questions. The biggest gain was a one-line tokenizer fix; fusion only helped once BM25 was fixed, and the reranker took over 95% of query time.</p><p class="meta">Personal project · 2026</p><span class="more-link">Read the project</span></div>
+    <div class="plate" data-art="tokens"><img src="/assets/art/tokens.svg" alt="Engraved rows of tokens, one of them marked" width="640" height="640"></div>
   </a>
-  <a class="prow" href="/projects/agent-injection-lab/">
-    <div><h3 class="shift" style="--i:2">Prompt injection lab</h3><span class="meta">Personal project · 2026</span></div>
-    <p>36 prompt injections planted in a tool-using assistant's documents, against four defenses, alone and combined. A warning cut attacks from 42% to 6%; one fake policy update beat every defense I tested.</p>
-    <span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+  <a class="proj" data-draw="" href="/projects/agent-injection-lab/">
+    <div><h3><span class="label">Prompt injection lab<i>3</i></span><span class="word"><span class="reveal">Injection</span><span class="stop"></span></span></h3><p>36 prompt injections planted in a tool-using assistant's documents, against four defenses, alone and combined. A warning cut attacks from 42% to 6%; one fake policy update beat every defense I tested.</p><p class="meta">Personal project · 2026</p><span class="more-link">Read the project</span></div>
+    <div class="plate" data-art="margin"><img src="/assets/art/margin.svg" alt="Two groups of points on either side of an engraved boundary" width="640" height="640"></div>
   </a>
-  <a class="prow" href="/projects/lora-vs-prompting/">
-    <div><h3 class="shift" style="--i:3">LoRA vs prompting: how much data fine-tuning needs</h3><span class="meta">Personal project · 2026</span></div>
-    <p>A 1.5B model fine-tuned with LoRA against a larger model prompted with examples, on the same labeled data. The prompt won by over 20 points at 100 examples, partly because only the prompt listed the labels; at 2,000 the small model was 2 points behind, within noise.</p>
-    <span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+  <a class="proj" data-draw="" href="/projects/lora-vs-prompting/">
+    <div><h3><span class="label">LoRA vs prompting<i>4</i></span><span class="word"><span class="reveal">LoRA</span><span class="stop"></span></span></h3><p>A 1.5B model fine-tuned with LoRA against a larger model prompted with examples, on the same labeled data. The prompt won by over 20 points at 100 examples, partly because only the prompt listed the labels; at 2,000 the small model was 2 points behind, within noise.</p><p class="meta">Personal project · 2026</p><span class="more-link">Read the project</span></div>
+    <div class="plate" data-art="sorting"><img src="/assets/art/sorting.svg" alt="Engraved bars that rise with more data, one marked" width="640" height="640"></div>
   </a>
-  <a class="prow" href="/projects/schools-analytics-dashboard/">
-    <div><h3 class="shift" style="--i:4">Analytics dashboard for hundreds of schools</h3><span class="meta">Nodos Hub · 2025 to now</span></div>
-    <p>A React and FastAPI dashboard in production, following attendance, performance and risk across hundreds of schools.</p>
-    <span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+  <a class="proj" data-draw="" href="/projects/schools-analytics-dashboard/">
+    <div><h3><span class="label">Analytics dashboard<i>5</i></span><span class="word"><span class="reveal">Schools</span><span class="stop"></span></span></h3><p>A React and FastAPI dashboard in production, following attendance, performance and risk across hundreds of schools.</p><p class="meta">Nodos Hub · 2025 to now</p><span class="more-link">Read the project</span></div>
+    <div class="plate" data-art="convolve"><img src="/assets/art/convolve.svg" alt="An engraved grid of schools with a window over part of it" width="640" height="640"></div>
   </a>
-  <a class="prow" href="/projects/chatbots-and-outreach/">
-    <div><h3 class="shift" style="--i:5">Chatbots and an outreach pipeline</h3><span class="meta">Nodos Hub · 2025</span></div>
-    <p>LLM chatbots that answer from client content, and a pipeline that finds leads and contacts them on WhatsApp.</p>
-    <span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span>
+  <a class="proj" data-draw="" href="/projects/chatbots-and-outreach/">
+    <div><h3><span class="label">Chatbots and outreach<i>6</i></span><span class="word"><span class="reveal">Outreach</span><span class="stop"></span></span></h3><p>LLM chatbots that answer from client content, and a pipeline that finds leads and contacts them on WhatsApp.</p><p class="meta">Nodos Hub · 2025</p><span class="more-link">Read the project</span></div>
+    <div class="plate" data-art="sun"><img src="/assets/art/sun.svg" alt="Engraved rays going out from one centre" width="640" height="640"></div>
   </a></div></section>
       
-  <section class="cta">
-    <h2>Want to work together?</h2>
-    <div class="row" style="justify-content:space-between;gap:20px">
-      <div class="row" style="flex:1 1 320px"><a class="btn" href="mailto:jpgarcia2154@gmail.com">Email me <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a><a class="btn line" href="/resume/">Read my resume</a><a class="btn line" href="/book/">Schedule a call</a></div>
-      <div class="socials"><a href="https://github.com/jpgg2105" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"></path></svg></a><a href="https://www.linkedin.com/in/juan-pablo-garcia-guerrero" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"></path></svg></a><a href="https://x.com/garciajpgg21" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"></path></svg></a></div>
-    </div>
+  <section class="cta" data-draw="" style="--stop:1.2s">
+    <h2><span class="word"><span class="reveal">Talk</span><span class="stop"></span></span></h2>
+    <p>Want to work together? Write to me and tell me what you're building.</p>
+    <div class="row"><a class="btn" href="mailto:jpgarcia2154@gmail.com">Email me</a><a class="btn line" href="/resume/">Read my resume</a><a class="btn line" href="/book/">Schedule a call</a></div>
+    <div class="socials"><a href="https://github.com/jpgg2105" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/juan-pablo-garcia-guerrero" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/garciajpgg21" target="_blank" rel="noopener">X</a></div>
   </section>
     </div></main>
 <footer><div class="wrap"><span id="foot">© 2026 Juan Pablo García · San Juan, Argentina (UTC−3)</span><a id="footMail" href="mailto:jpgarcia2154@gmail.com">jpgarcia2154@gmail.com</a></div></footer>
@@ -93,9 +82,9 @@ document.documentElement.style.animationDelay = -(Date.now() % 90000) / 1000 + "
 <!-- ===================== CONTENT =====================
      Everything on the site comes from this JSON. Edit it, then run `python build.py`.
      See README.md for what each field does. -->
-<script src="/assets/content.js?v=fbb9d1df27"></script>
+<script src="/assets/content.js?v=6cf6ac101b"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=14fffdcf2c"></script>
+<script src="/assets/site.js?v=36724cc49e"></script>
 </body>
 </html>

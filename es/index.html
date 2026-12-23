@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juan Pablo García · Desarrollador de IA en Argentina, RAG y agentes</title>
+<link rel="alternate" hreflang="en" href="https://garciajp.com/">
+<link rel="alternate" hreflang="es" href="https://garciajp.com/es/">
+<meta name="description" content="Juan Pablo García, desarrollador de IA en Argentina. Construyo sistemas de RAG y agentes, y mido si funcionan.">
+<link rel="canonical" href="https://garciajp.com/es/">
+<link rel="alternate" type="application/rss+xml" title="Juan Pablo García · Writing" href="/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juan Pablo García">
+<meta property="og:url" content="https://garciajp.com/es/">
+<meta property="og:title" content="Juan Pablo García · Desarrollador de IA en Argentina, RAG y agentes">
+<meta property="og:description" content="Juan Pablo García, desarrollador de IA en Argentina. Construyo sistemas de RAG y agentes, y mido si funcionan.">
+<meta property="og:image" content="https://garciajp.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Juan Pablo García, AI developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://garciajp.com/og.png">
+<meta name="author" content="Juan Pablo García">
+<meta name="msvalidate.01" content="DEC2476C7613BDF59BE67C7E9087EA30">
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "url": "https://garciajp.com/es/", "name": "Juan Pablo García", "inLanguage": "es", "mainEntity": {"@type": "Person", "@id": "https://garciajp.com/#person", "name": "Juan Pablo García", "url": "https://garciajp.com/", "image": "https://garciajp.com/og.png", "jobTitle": "AI Developer", "description": "Juan Pablo García, AI developer in Argentina. I build RAG and agent systems and measure whether they work.", "email": "mailto:jpgarcia2154@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "San Juan", "addressCountry": "AR"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Pennsylvania"}, {"@type": "CollegeOrUniversity", "name": "Universidad de Palermo"}], "worksFor": {"@type": "Organization", "name": "Nodos Hub"}, "knowsAbout": ["Retrieval-augmented generation", "Multi-agent systems", "LLM evaluation", "Python", "FastAPI", "React", "PostgreSQL", "Vector search"], "knowsLanguage": ["es", "en"], "sameAs": ["https://github.com/jpgg2105", "https://www.linkedin.com/in/juan-pablo-garcia-guerrero", "https://x.com/garciajpgg21"]}}]}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#122C4E">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/assets/site.css?v=b676ac025e">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-nav>Juan Pablo García<span class="stop"></span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/es/" data-k="home" aria-current="page">Inicio</a><a href="/projects/" data-k="projects">Proyectos</a><a href="/writing/" data-k="writing">Artículos</a><a href="/resume/" data-k="resume">CV</a><a href="/about/" data-k="about">Sobre mí</a><a href="/book/" data-k="book">Contacto</a></nav>
+  </div>
+</header>
+
+<main class="wrap" id="view" tabindex="-1">
+    <div class="page">
+      <section class="hero" data-draw="">
+        <div>
+          <h1><span class="label">IA que se</span><span class="word"><span class="reveal">Mide</span><span class="stop"></span></span></h1>
+          <p class="lede">Hola, soy Juan Pablo, Analista en IA y Técnico en Electrónica.</p>
+          <p class="lang">¿Preferís leer en <a href="/" lang="es" hreflang="en">inglés</a>?</p>
+          <div class="row"><a class="btn" href="/projects/">Ver mi trabajo</a><a class="btn line" href="/resume/">CV</a><a class="btn line" href="mailto:jpgarcia2154@gmail.com">Escribime</a></div>
+          <ul class="avail"><li>Inglés C2</li><li>Español nativo</li><li>UTC−3</li></ul>
+        </div>
+        <div class="plate" data-art="bell"><img src="/assets/art/bell.svg" alt="An engraved normal distribution with its mean marked" width="640" height="640"></div>
+      </section>
+      <section class="tour"><h2 class="chapter">Cómo construyo</h2>
+  <section class="build" aria-label="How I build an AI feature, from database to production">
+    <div class="build-track" id="track">
+      <div class="pin">
+        <ol class="steps" id="steps"><li class="step on"><span class="n">1</span><h3>Modelar los datos</h3><p>Esquemas que mantienen separados los datos de cada cliente y que dentro de dos años se siguen entendiendo.</p></li><li class="step"><span class="n">2</span><h3>Traer el contexto correcto</h3><p>Búsqueda por palabras y por vectores, un reranker y cada etapa medida, para que el modelo responda con los pasajes correctos.</p></li><li class="step"><span class="n">3</span><h3>Dejar que los agentes dividan la pregunta</h3><p>Un planner parte la pregunta en búsquedas y así el agente encuentra el segundo dato que una sola búsqueda se pierde. Acertó el 90% contra el 72% en 50 preguntas que necesitan otra búsqueda.</p></li><li class="step"><span class="n">4</span><h3>Ponerlo en producción</h3><p>Desplegado en un servidor real, con tests, y entregado con documentación.</p></li></ol>
+        <div class="screen" aria-hidden="true">
+          <div class="bar"><span class="file" id="file">schema.sql</span><span class="sample" id="sampleTag">Datos de ejemplo</span></div>
+          <div class="layer on" data-l="0"><pre class="code" id="sql"><span class="caret"></span></pre></div>
+          <div class="layer" data-l="1"><pre class="code" id="api"></pre></div>
+          <div class="layer" data-l="2">
+  <div class="run">
+    <div class="run-head"><div><h4>Corrida del agente</h4><span class="muted">una pregunta real del benchmark · 5 llamadas</span></div><div class="run-score">86%<small>correctas en 100 preguntas contra 78%</small></div></div>
+    <div class="agent" data-row=""><b>Planner</b><span class="t">Divide la pregunta en 2 más chicas</span><span class="c">1 llamada</span></div><div class="agent" data-row=""><b>Researcher</b><span class="t">¿Dónde estuvo preso Penn? Torre de Londres</span><span class="c">1 llamada</span></div><div class="agent" data-row=""><b>Researcher</b><span class="t">¿Cuándo dejó de ser cárcel? 1952</span><span class="c">1 llamada</span></div><div class="agent" data-row=""><b>Critic</b><span class="t">Alcanza con esto, no hace falta otra ronda</span><span class="c">1 llamada</span></div><div class="agent" data-row=""><b>Synthesizer</b><span class="t">Respondió 1952, correcto</span><span class="c">1 llamada</span></div>
+  </div></div>
+          <div class="layer" data-l="3">
+  <div class="ship">
+    <div class="ship-url"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"></path></svg> help.yourcompany.com/ask</div>
+    <div class="log"><span class="dim">$</span> git push origin main<br><span class="dim">Pipeline OK · 48 tests</span><br><span class="dim">gunicorn reiniciado · nginx recargado</span><br><span class="ok">En producción</span></div>
+    <div class="mini-app"><div class="ask"><span>¿Me devuelven la plata de un plan anual?</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></div>
+      <p class="ans">Sí, dentro de los 30 días de la compra<sup>1</sup>. La plata vuelve a la tarjeta original<sup>2</sup>.</p></div>
+  </div></div>
+        </div>
+        <div class="deck">
+          <div class="deck-track" id="deck"><div class="still cur" data-i="0"><h3>Modelar los datos</h3><p>Esquemas que mantienen separados los datos de cada cliente y que dentro de dos años se siguen entendiendo.</p><div class="card"><div class="bar"><span class="file">schema.sql</span></div><div class="in"><pre class="code"><span class="kw">create table </span>documents (
+  id          <span class="kw">uuid primary key</span>,
+  tenant_id   <span class="kw">uuid not null references </span>tenants,
+  title       <span class="kw">text not null</span>,
+  body        <span class="kw">text not null</span>,
+  updated_at  <span class="kw">timestamptz default </span>now()
+);
+
+<span class="kw">create index on </span>documents (tenant_id);</pre></div></div></div><div class="still" data-i="1"><h3>Traer el contexto correcto</h3><p>Búsqueda por palabras y por vectores, un reranker y cada etapa medida, para que el modelo responda con los pasajes correctos.</p><div class="card"><div class="bar"><span class="file">POST /api/search</span></div><div class="in"><pre class="code"><span class="kw">POST </span>/api/search
+{ <span class="str">"query"</span>: <span class="str">"Can I get a refund on an annual plan?"</span>,
+  <span class="str">"top_k"</span>: <span class="nm">3</span> }
+
+<span class="dim">200 OK · bm25 + dense · reranked
+</span>[
+  { <span class="str">"score"</span>: <span class="nm">0.92</span>, <span class="str">"text"</span>: <span class="str">"Annual plans: refund in 30 days…"</span> },
+  { <span class="str">"score"</span>: <span class="nm">0.81</span>, <span class="str">"text"</span>: <span class="str">"Refunds go to the original card…"</span> },
+  { <span class="str">"score"</span>: <span class="nm">0.64</span>, <span class="str">"text"</span>: <span class="str">"Monthly plans renew each month…"</span> }
+]</pre></div></div></div><div class="still" data-i="2"><h3>Dejar que los agentes dividan la pregunta</h3><p>Un planner parte la pregunta en búsquedas y así el agente encuentra el segundo dato que una sola búsqueda se pierde. Acertó el 90% contra el 72% en 50 preguntas que necesitan otra búsqueda.</p><div class="card"><div class="bar"><span class="file">Corrida del agente</span></div><div class="in">
+  <div class="run">
+    <div class="run-head"><div><h4>Corrida del agente</h4><span class="muted">una pregunta real del benchmark · 5 llamadas</span></div><div class="run-score">86%<small>correctas en 100 preguntas contra 78%</small></div></div>
+    <div class="agent" data-row=""><b>Planner</b><span class="t">Divide la pregunta en 2 más chicas</span><span class="c">1 llamada</span></div><div class="agent" data-row=""><b>Researcher</b><span class="t">¿Dónde estuvo preso Penn? Torre de Londres</span><span class="c">1 llamada</span></div><div class="agent" data-row=""><b>Researcher</b><span class="t">¿Cuándo dejó de ser cárcel? 1952</span><span class="c">1 llamada</span></div><div class="agent" data-row=""><b>Critic</b><span class="t">Alcanza con esto, no hace falta otra ronda</span><span class="c">1 llamada</span></div><div class="agent" data-row=""><b>Synthesizer</b><span class="t">Respondió 1952, correcto</span><span class="c">1 llamada</span></div>
+  </div></div></div></div><div class="still" data-i="3"><h3>Ponerlo en producción</h3><p>Desplegado en un servidor real, con tests, y entregado con documentación.</p><div class="card"><div class="bar"><span class="file">production</span></div><div class="in">
+  <div class="ship">
+    <div class="ship-url"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"></path></svg> help.yourcompany.com/ask</div>
+    <div class="log"><span class="dim">$</span> git push origin main<br><span class="dim">Pipeline OK · 48 tests</span><br><span class="dim">gunicorn reiniciado · nginx recargado</span><br><span class="ok">En producción</span></div>
+    <div class="mini-app"><div class="ask"><span>¿Me devuelven la plata de un plan anual?</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></div>
+      <p class="ans">Sí, dentro de los 30 días de la compra<sup>1</sup>. La plata vuelve a la tarjeta original<sup>2</sup>.</p></div>
+  </div></div></div></div></div>
+          <div class="deck-nav"><div class="pips" id="pips"><button type="button" data-pip="0" aria-label="Step 1: Modelar los datos" aria-current="true"><i></i></button><button type="button" data-pip="1" aria-label="Step 2: Traer el contexto correcto" aria-current="false"><i></i></button><button type="button" data-pip="2" aria-label="Step 3: Dejar que los agentes dividan la pregunta" aria-current="false"><i></i></button><button type="button" data-pip="3" aria-label="Step 4: Ponerlo en producción" aria-current="false"><i></i></button></div><span class="counter num" id="counter">1 / 4 · Datos de ejemplo</span></div>
+        </div>
+        <div class="progress"><i id="bar" style="transform: scaleX(0);"></i></div>
+      </div>
+    </div>
+  </section></section>
+      <section>
+        <h2 class="chapter">Proyectos elegidos</h2>
+        <div class="projs">
+  <a class="proj" data-draw="" href="/projects/research-agent/">
+    <div><h3><span class="label">Agente investigador y benchmark<i>1</i></span><span class="word"><span class="reveal">Agents</span><span class="stop"></span></span></h3><p>Un servicio de RAG, un loop de cuatro agentes que investiga y un benchmark que prueba si el loop le gana a una sola llamada al LLM. En 100 preguntas de varios pasos acertó el 86% contra el 78% de una sola llamada con las mismas instrucciones, y el 90% contra el 72% en las que necesitan otra búsqueda.</p><span class="more-link">Leer el proyecto (en inglés)</span></div>
+    <div class="plate" data-art="dag"><img src="/assets/art/dag.svg" alt="An engraved graph of agents, with the path a question takes marked" width="640" height="640"></div>
+  </a>
+  <a class="proj" data-draw="" href="/projects/retrieval-ablation/">
+    <div><h3><span class="label">Ablación de la búsqueda<i>2</i></span><span class="word"><span class="reveal">Recall</span><span class="stop"></span></span></h3><p>Medí cada etapa de la búsqueda de mi servicio de RAG con 1.008 preguntas etiquetadas. La mejora más grande fue corregir una línea del tokenizer. La fusión solo ayudó cuando BM25 ya estaba arreglado, y el reranker se llevaba más del 95% del tiempo de cada consulta.</p><span class="more-link">Leer el proyecto (en inglés)</span></div>
+    <div class="plate" data-art="tokens"><img src="/assets/art/tokens.svg" alt="Engraved rows of tokens, one of them marked" width="640" height="640"></div>
+  </a>
+  <a class="proj" data-draw="" href="/projects/agent-injection-lab/">
+    <div><h3><span class="label">Laboratorio de prompt injection<i>3</i></span><span class="word"><span class="reveal">Injection</span><span class="stop"></span></span></h3><p>Planté 36 inyecciones de prompt en los documentos de un asistente que usa herramientas y probé cuatro defensas, solas y combinadas. Una advertencia bajó los ataques del 42% al 6%, y una falsa actualización de políticas le ganó a todas las defensas que probé.</p><span class="more-link">Leer el proyecto (en inglés)</span></div>
+    <div class="plate" data-art="margin"><img src="/assets/art/margin.svg" alt="Two groups of points on either side of an engraved boundary" width="640" height="640"></div>
+  </a>
+  <a class="proj" data-draw="" href="/projects/lora-vs-prompting/">
+    <div><h3><span class="label">LoRA contra prompting<i>4</i></span><span class="word"><span class="reveal">LoRA</span><span class="stop"></span></span></h3><p>Un modelo de 1.5B ajustado con LoRA contra un modelo más grande con ejemplos en el prompt, con los mismos datos etiquetados. Con 100 ejemplos el prompt ganó por más de 20 puntos, en parte porque solo el prompt listaba las etiquetas. Con 2.000, el modelo chico quedó a 2 puntos, dentro del ruido.</p><span class="more-link">Leer el proyecto (en inglés)</span></div>
+    <div class="plate" data-art="sorting"><img src="/assets/art/sorting.svg" alt="Engraved bars that rise with more data, one marked" width="640" height="640"></div>
+  </a></div>
+        <div class="clients"><a href="/projects/schools-analytics-dashboard/"><h3>Dashboard para cientos de escuelas</h3><p>Un dashboard en React y FastAPI, en producción, que sigue la asistencia, el rendimiento y el riesgo en cientos de escuelas.</p></a><a href="/projects/chatbots-and-outreach/"><h3>Chatbots y un pipeline de contacto</h3><p>Chatbots con LLM que responden con el contenido del cliente, y un pipeline que busca contactos y les escribe por WhatsApp.</p></a></div>
+        <a class="all" href="/projects/">Todos los proyectos</a>
+      </section>
+      
+      <section>
+        <h2 class="chapter">Cómo mido</h2>
+        <div class="measure">
+          <div><h3>Un loop contra una sola llamada, en las mismas 100 preguntas</h3>
+            <svg viewBox="0 0 520 322" role="img" aria-label="Respuestas correctas. Todas las preguntas: una llamada 78%, loop de agentes 86%. Preguntas que necesitan otra búsqueda: una llamada 72%, loop de agentes 90%.">
+              <g fill="none" stroke="#EEF4FA" stroke-width="3">
+                <rect x="80" y="85" width="80" height="195"></rect><rect x="300" y="100" width="80" height="180"></rect>
+                <path d="M87 95.8H153" stroke-linecap="round" stroke-width="1.9"></path><path d="M87 106.7H153" stroke-linecap="round" stroke-width="2.1"></path><path d="M87 117.5H153" stroke-linecap="round" stroke-width="2.2"></path><path d="M87 128.3H153" stroke-linecap="round" stroke-width="2.3"></path><path d="M87 139.2H153" stroke-linecap="round" stroke-width="2.5"></path><path d="M87 150.0H153" stroke-linecap="round" stroke-width="2.6"></path><path d="M87 160.8H153" stroke-linecap="round" stroke-width="2.7"></path><path d="M87 171.7H153" stroke-linecap="round" stroke-width="2.9"></path><path d="M87 182.5H153" stroke-linecap="round" stroke-width="3.0"></path><path d="M87 193.3H153" stroke-linecap="round" stroke-width="3.1"></path><path d="M87 204.2H153" stroke-linecap="round" stroke-width="3.3"></path><path d="M87 215.0H153" stroke-linecap="round" stroke-width="3.4"></path><path d="M87 225.8H153" stroke-linecap="round" stroke-width="3.5"></path><path d="M87 236.7H153" stroke-linecap="round" stroke-width="3.7"></path><path d="M87 247.5H153" stroke-linecap="round" stroke-width="3.8"></path><path d="M87 258.3H153" stroke-linecap="round" stroke-width="3.9"></path><path d="M87 269.2H153" stroke-linecap="round" stroke-width="4.1"></path><path d="M307 111.3H373" stroke-linecap="round" stroke-width="1.9"></path><path d="M307 122.5H373" stroke-linecap="round" stroke-width="2.1"></path><path d="M307 133.8H373" stroke-linecap="round" stroke-width="2.3"></path><path d="M307 145.0H373" stroke-linecap="round" stroke-width="2.4"></path><path d="M307 156.3H373" stroke-linecap="round" stroke-width="2.5"></path><path d="M307 167.5H373" stroke-linecap="round" stroke-width="2.7"></path><path d="M307 178.8H373" stroke-linecap="round" stroke-width="2.9"></path><path d="M307 190.0H373" stroke-linecap="round" stroke-width="3.0"></path><path d="M307 201.3H373" stroke-linecap="round" stroke-width="3.1"></path><path d="M307 212.5H373" stroke-linecap="round" stroke-width="3.3"></path><path d="M307 223.8H373" stroke-linecap="round" stroke-width="3.5"></path><path d="M307 235.0H373" stroke-linecap="round" stroke-width="3.6"></path><path d="M307 246.3H373" stroke-linecap="round" stroke-width="3.8"></path><path d="M307 257.5H373" stroke-linecap="round" stroke-width="3.9"></path><path d="M307 268.8H373" stroke-linecap="round" stroke-width="4.0"></path>
+              </g>
+              <rect x="170" y="65" width="80" height="215" fill="#FF7A30"></rect><rect x="390" y="55" width="80" height="225" fill="#FF7A30"></rect>
+              <path d="M40 30V280H510" fill="none" stroke="#EEF4FA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <g font-size="20" fill="#EEF4FA"><text x="28" y="286" text-anchor="end">0</text><text x="28" y="37" text-anchor="end">100</text>
+              <text x="120" y="75" text-anchor="middle">78%</text><text x="340" y="90" text-anchor="middle">72%</text>
+              <text x="165" y="311" text-anchor="middle" font-style="italic">todas las preguntas</text><text x="385" y="311" text-anchor="middle" font-style="italic">piden otra búsqueda</text></g>
+              <g font-size="26" fill="#FF7A30" text-anchor="middle"><text x="210" y="55">86%</text><text x="430" y="45">90%</text></g>
+            </svg>
+            <p class="note">Rayado es una sola llamada al LLM y sólido es el loop de agentes. Mismo modelo, mismo índice de búsqueda y mismas reglas en el prompt. En total +8 puntos, con un intervalo del 95% de 0 a +17, y unas seis veces más llamadas.</p></div>
+          <div><h3>Cada número viene con su intervalo</h3>
+<pre tabindex="0"><span class="kw">def</span> bootstrap_ci(xs, samples=2000, seed=0):
+    <span class="dim">"""Percentile bootstrap 95% CI
+    of the mean. Deterministic for a
+    given seed."""</span>
+    <span class="kw">if</span> len(xs) &lt; 2:
+        m = _mean(xs)
+        <span class="kw">return</span> [m, m]
+    rng = random.Random(seed)
+    n = len(xs)
+<span class="on">    means = sorted(</span>
+        _mean([xs[rng.randrange(n)]
+               <span class="kw">for</span> _ <span class="kw">in</span> range(n)])
+        <span class="kw">for</span> _ <span class="kw">in</span> range(samples))
+    <span class="kw">return</span> [round(_pct(means, 0.025), 4),
+            round(_pct(means, 0.975), 4)]</pre>
+            <p class="note">De agent-benchmark, sin las anotaciones de tipos. Vuelve a sortear las preguntas 2.000 veces y se queda con el 95% central de los promedios.</p></div>
+        </div>
+      </section>
+      <section><h2 class="chapter">Artículos recientes</h2><div class="posts"><a class="post" href="/writing/lora-vs-prompting/"><img src="/assets/art/sorting.svg" alt="" width="92" height="92" loading="lazy"><h3>¿Cuándo le gana LoRA a un buen prompt? Medí el punto de cruce</h3><p>El mismo problema con 100, 500 y 2.000 ejemplos etiquetados. Con pocos datos gana el prompt, y con 2.000 el modelo chico empata usando 1/29 de los tokens de entrada.</p><span class="d"><span class="tag">En inglés</span></span></a><a class="post" href="/writing/what-stops-prompt-injection/"><img src="/assets/art/margin.svg" alt="" width="92" height="92" loading="lazy"><h3>¿Qué frena de verdad una inyección de prompt? Probé cuatro defensas</h3><p>Sin defensas funcionó el 42% de los ataques. Un párrafo de advertencia los bajó al 6%.</p><span class="d"><span class="tag">En inglés</span></span></a><a class="post" href="/writing/does-hybrid-search-pay-for-itself/"><img src="/assets/art/tokens.svg" alt="" width="92" height="92" loading="lazy"><h3>¿Valen la pena la búsqueda híbrida y el reranking? Medí mi pipeline de RAG</h3><p>Desarmé mi servicio etapa por etapa con 1.008 preguntas. La mejora más grande fue una línea del tokenizer.</p><span class="d"><span class="tag">En inglés</span></span></a></div><a class="all" href="/writing/">Todos los artículos</a></section>
+      <section><h2 class="chapter">Por qué hago esto</h2><div class="about-body"><p>De chico, la ciencia me parecía magia. La química, la física y la biología eran lo más parecido que encontraba, así que pasé el colegio en olimpíadas de ciencias, hasta una medalla de bronce en la Olimpíada Internacional Junior de Ciencias. Cuanto más aprendía, más se volvía ciencia esa magia. Me seguía fascinando, pero ya tenía explicación.</p><p>Después llegaron los modelos de lenguaje, computadoras con las que podés hablar como con un amigo. Volvió esa sensación de “esto es magia” y la sigo desde entonces, con la costumbre que me dejó la ciencia de fijarme si la magia de verdad funciona.</p><p>Me gustan las cosas nuevas, aprender y sentir que el futuro llega un poco antes. Me gusta construir cosas que ayuden a otros y que me enseñen algo en el camino. Y me gusta conocer gente a la que le importan las mismas cosas, gente a la que pueda ayudar y gente de la que pueda aprender.</p></div><a class="all" href="/about/">Más sobre mí (en inglés)</a></section>
+      
+  <section class="cta" data-draw="" style="--stop:1.2s">
+    <h2><span class="word"><span class="reveal">Hablemos</span><span class="stop"></span></span></h2>
+    <p>¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.</p>
+    <div class="row"><a class="btn" href="mailto:jpgarcia2154@gmail.com">Escribime</a><a class="btn line" href="/resume/">Ver mi CV</a><a class="btn line" href="/book/">Agendar una llamada</a></div>
+    <div class="socials"><a href="https://github.com/jpgg2105" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/juan-pablo-garcia-guerrero" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/garciajpgg21" target="_blank" rel="noopener">X</a></div>
+  </section>
+    </div></main>
+<footer><div class="wrap"><span id="foot">© 2026 Juan Pablo García · San Juan, Argentina (UTC−3)</span><a id="footMail" href="mailto:jpgarcia2154@gmail.com">jpgarcia2154@gmail.com</a></div></footer>
+
+<!-- ===================== CONTENT =====================
+     Everything on the site comes from this JSON. Edit it, then run `python build.py`.
+     See README.md for what each field does. -->
+<script src="/assets/content.js?v=6cf6ac101b"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="/assets/site.js?v=36724cc49e"></script>
+</body>
+</html>

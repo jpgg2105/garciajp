@@ -1,5 +1,7 @@
 /
+/about/
 /book/
+/es/
 /projects/
 /projects/agent-injection-lab/
 /projects/chatbots-and-outreach/
@@ -8,8 +10,6 @@
 /projects/retrieval-ablation/
 /projects/schools-analytics-dashboard/
 /resume/
-/services/
-/stack/
 /writing/
 /writing/does-an-agent-beat-a-single-llm-call/
 /writing/does-hybrid-search-pay-for-itself/

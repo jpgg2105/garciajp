@@ -87,6 +87,9 @@ person = {
 person = {k: v for k, v in person.items() if v}
 author = {"@id": f"{domain}/#person"}
 
+# Addresses whose content moved: they forward to the new place, so old links keep working.
+moved = {"/stack/": "/about/#stack", "/services/": "/about/#how-i-work"}
+
 # path -> (title, description, structured data)
 pages = {
     "/": (home_title, default_desc, [
@@ -97,14 +100,14 @@ pages = {
         {"@type": "CollectionPage", "url": f"{domain}/projects/", "name": "Projects", "author": person,
          "hasPart": [{"@type": "CreativeWork", "name": p["title"], "url": f"{domain}/projects/{p['slug']}/"} for p in site["projects"]]},
     ]),
-    "/services/": (f"How I work · {name}", "What I build, from AI features to whole products and automated workflows, and how a project runs.", [
-        {"@type": "WebPage", "url": f"{domain}/services/", "name": "How I work", "author": person},
-    ]),
     "/resume/": (f"Resume · {name}", site["resume"]["summary"], [
         {"@type": "ProfilePage", "url": f"{domain}/resume/", "name": "Resume", "mainEntity": person},
     ]),
-    "/stack/": (f"Stack · {name}", "The languages, frameworks and AI tools I work with.", [
-        {"@type": "WebPage", "url": f"{domain}/stack/", "name": "Stack", "author": person},
+    "/about/": (f"About · {name}", "Why I work with AI, how a project with me runs, and the languages, frameworks and AI tools I use.", [
+        {"@type": "AboutPage", "url": f"{domain}/about/", "name": "About", "mainEntity": person},
+    ]),
+    "/es/": (f"{name} · Desarrollador de IA en Argentina, RAG y agentes", "Juan Pablo García, desarrollador de IA en Argentina. Construyo sistemas de RAG y agentes, y mido si funcionan.", [
+        {"@type": "ProfilePage", "url": f"{domain}/es/", "name": name, "inLanguage": "es", "mainEntity": person},
     ]),
     "/writing/": (f"Writing · {name}", "Articles, interviews and notes on building with AI.", [
         {"@type": "Blog", "url": f"{domain}/writing/", "name": f"{name} · Writing", "author": person},
@@ -154,6 +157,10 @@ def head_for(path, title, desc, ld, noindex=False):
                       f'<script type="application/ld+json" id="ld">{graph}</script>', 1)
     if path.startswith("/writing/") and path != "/writing/":
         out = out.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
+    if path in ("/", "/es/"):
+        out = out.replace("</title>", f'</title>\n<link rel="alternate" hreflang="en" href="{domain}/">\n<link rel="alternate" hreflang="es" href="{domain}/es/">', 1)
+    if path == "/es/":
+        out = out.replace('<html lang="en">', '<html lang="es">', 1)
     if noindex:
         out = out.replace('<meta name="color-scheme"', '<meta name="robots" content="noindex">\n<meta name="color-scheme"', 1)
     return out
@@ -179,6 +186,12 @@ for path, (title, desc, ld) in pages.items():
     f = target(path)
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(head_for(path, title, desc, ld), encoding="utf-8")
+for path, to in moved.items():
+    f = target(path)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{html.escape(name)}</title>'
+                 f'<link rel="canonical" href="{domain}{to.split("#")[0]}"><meta http-equiv="refresh" content="0;url={to}">'
+                 f'<style>html{{background:#122C4E;color:#EEF4FA}}</style></head><body><a href="{to}" style="color:inherit">This page moved</a></body></html>\n', encoding="utf-8")
 (OUT / "404.html").write_text(head_for("/404.html", f"Not found · {name}", default_desc, [], noindex=True), encoding="utf-8")
 (OUT / ".nojekyll").write_text("", encoding="utf-8")
 today = date.today().isoformat()
@@ -218,9 +231,9 @@ llms = [f"# {name}", "", f"> {site['resume']['summary']}", "",
         "Profiles: " + " · ".join(u for u in site["links"].values() if u), "",
         "## Main pages",
         _line("Projects", "/projects/", "client work and personal projects, each with the problem, the system and the result"),
-        _line("How I work", "/services/", "adding AI to a product, building a whole product, or automating a workflow"),
+        _line("About", "/about/", "why I do this, how a project runs, what I build, and the stack"),
         _line("Resume", "/resume/", "experience, education and skills"),
-        _line("Stack", "/stack/", "languages, frameworks and AI tools in use"),
+        _line("Inicio en español", "/es/", "the home page in Spanish"),
         "", "## Projects"]
 llms += [_line(p["title"], f"/projects/{p['slug']}/", p["summary"]) for p in site["projects"]]
 llms += ["", "## Explainers (animated, step by step, with references)"]
@@ -235,29 +248,21 @@ if other:
 
 
 # 2. pre-render: run each page in a headless browser and keep the HTML it produces
-OG_CARD = """([scene, S, title, n, excerpt]) => {
+OG_CARD = """async ([scene, S, title, n]) => {
   document.body.innerHTML = '';
-  document.body.style.cssText = 'margin:0;background:#000;overflow:hidden';
+  document.body.style.cssText = 'margin:0;overflow:hidden;background:#122C4E';
   const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
   const c = document.createElement('div');
-  c.style.cssText = 'position:fixed;inset:0;width:1200px;height:630px;box-sizing:border-box;padding:64px 0 60px 72px;display:grid;grid-template-columns:520px 1fr;gap:40px;font-family:var(--f-body);color:#ECEDF1;background:#000';
+  c.style.cssText = 'position:fixed;inset:0;width:1200px;height:630px;box-sizing:border-box;padding:56px 0 56px 68px;display:grid;grid-template-columns:500px 1fr;gap:28px;color:#EEF4FA';
   c.innerHTML = `
     <div style="display:flex;flex-direction:column;justify-content:space-between;min-width:0">
-      <div style="display:flex;align-items:center;gap:14px;font:500 22px var(--f-body);color:#9EA2AD"><svg width="40" height="40" viewBox="0 0 64 64"><defs><linearGradient id="og-g" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="56" y2="56"><stop offset="0" stop-color="#7DD3A0"/><stop offset="1" stop-color="#7AB8E8"/></linearGradient></defs><path d="M8 12 H56 L32 54 Z" fill="none" stroke="url(#og-g)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>garciajp.com</div>
-      <div>
-        <div style="font:500 20px var(--f-body);color:#7FD6CB;margin-bottom:18px">Animated explainer · ${n} steps</div>
-        <h1 style="margin:0;font:600 ${title.length > 48 ? 50 : title.length > 30 ? 58 : 66}px/1.04 var(--f-display);letter-spacing:-.03em;color:#F1FBFA">${esc(title)}</h1>
-      </div>
-      <div style="font:500 22px var(--f-body);color:#ECEDF1">Juan Pablo García <span style="color:#9EA2AD">· AI developer</span></div>
+      <div style="font:34px/1.2 var(--f-word)">Explainer <i style="color:#FF7A30;margin-left:.2em">${n} steps</i></div>
+      <h1 style="font:${title.length > 48 ? 58 : title.length > 30 ? 68 : 80}px/1.04 var(--f-word)">${titled(title)}</h1>
+      <div style="font:italic 28px var(--f-body);color:#A3B1C2">garciajp.com</div>
     </div>
-    <div style="position:relative">
-      <div style="position:absolute;left:0;top:-4px;width:700px;height:640px;background:#0F3338;border-radius:36px 0 0 36px"></div>
-      <div style="position:absolute;left:44px;top:62px;width:500px;background:#000;border:1px solid #24575C;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -24px rgba(0,0,0,.7)">
-        <div style="height:40px;border-bottom:1px solid #2A2C33;display:flex;align-items:center;gap:8px;padding:0 16px"><i style="width:10px;height:10px;border-radius:50%;background:#3A3D46"></i><i style="width:10px;height:10px;border-radius:50%;background:#3A3D46"></i><i style="width:10px;height:10px;border-radius:50%;background:#3A3D46"></i></div>
-        <canvas id="ogc" style="display:block;width:500px;height:417px;background:#000"></canvas>
-      </div>
-    </div>`;
+    <canvas id="ogc" style="display:block;width:584px;height:518px"></canvas>`;
   document.body.appendChild(c);
+  await document.fonts.load('20px "Courier Prime"'); await document.fonts.load('700 20px "Courier Prime"');
   exDraw(document.getElementById('ogc'), scene, S, 1.7, exColors());
 }"""
 
@@ -285,6 +290,7 @@ def prerender():
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
             page = browser.new_page(viewport={"width": 1440, "height": 900})
+            page.add_init_script("window.__PRERENDER__ = true")   # keep the plain images: the page draws them when it opens
             for path, f in jobs:
                 page.goto(base + path, wait_until="load")
                 page.wait_for_selector("#view .page", timeout=15000)
@@ -310,7 +316,7 @@ def prerender():
                 for p in explainers:
                     n = len(p["steps"])
                     S = p.get("ogFrame", min(n - .1, 2.85))
-                    card.evaluate(OG_CARD, [p["scene"], S, p["title"], n, p.get("excerpt", "")])
+                    card.evaluate(OG_CARD, [p["scene"], S, p["title"], n])
                     card.wait_for_timeout(120)
                     card.screenshot(path=str(OUT / "writing" / p["slug"] / "og.png"))
             browser.close()
