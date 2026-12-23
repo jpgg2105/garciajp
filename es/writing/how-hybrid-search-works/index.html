@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo funcionan la búsqueda híbrida y el reranking, medidos en mi pipeline de RAG · Juan Pablo García</title>
+<link rel="alternate" hreflang="en" href="https://garciajp.com/writing/how-hybrid-search-works/">
+<link rel="alternate" hreflang="es" href="https://garciajp.com/es/writing/how-hybrid-search-works/">
+<meta name="description" content="BM25, vectores densos, Reciprocal Rank Fusion y un cross-encoder, de a una etapa, con lo que sumó cada una en 1.008 preguntas etiquetadas.">
+<link rel="canonical" href="https://garciajp.com/es/writing/how-hybrid-search-works/">
+<link rel="alternate" type="application/rss+xml" title="Juan Pablo García · Writing" href="/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Juan Pablo García">
+<meta property="og:url" content="https://garciajp.com/es/writing/how-hybrid-search-works/">
+<meta property="og:title" content="Cómo funcionan la búsqueda híbrida y el reranking, medidos en mi pipeline de RAG · Juan Pablo García">
+<meta property="og:description" content="BM25, vectores densos, Reciprocal Rank Fusion y un cross-encoder, de a una etapa, con lo que sumó cada una en 1.008 preguntas etiquetadas.">
+<meta property="og:image" content="https://garciajp.com/writing/how-hybrid-search-works/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How hybrid search and reranking work, measured on my RAG pipeline, an animated explainer by Juan Pablo García">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://garciajp.com/writing/how-hybrid-search-works/og.png">
+<meta name="author" content="Juan Pablo García">
+<meta name="msvalidate.01" content="DEC2476C7613BDF59BE67C7E9087EA30">
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "url": "https://garciajp.com/es/writing/how-hybrid-search-works/", "headline": "Cómo funcionan la búsqueda híbrida y el reranking, medidos en mi pipeline de RAG", "description": "BM25, vectores densos, Reciprocal Rank Fusion y un cross-encoder, de a una etapa, con lo que sumó cada una en 1.008 preguntas etiquetadas.", "datePublished": "2026-11-01", "author": {"@type": "Person", "@id": "https://garciajp.com/#person", "name": "Juan Pablo García", "url": "https://garciajp.com/", "image": "https://garciajp.com/og.png", "jobTitle": "Desarrollador de IA", "description": "Juan Pablo García, desarrollador de IA en Argentina. Construyo sistemas de RAG y agentes, y mido si funcionan.", "email": "mailto:jpgarcia2154@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "San Juan", "addressCountry": "AR"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Pennsylvania"}, {"@type": "CollegeOrUniversity", "name": "Universidad de Palermo"}], "worksFor": {"@type": "Organization", "name": "Nodos Hub"}, "knowsAbout": ["Retrieval-augmented generation", "Sistemas multiagente", "Evaluación de LLM", "Python", "FastAPI", "React", "PostgreSQL", "Vector search"], "knowsLanguage": ["es", "en"], "sameAs": ["https://github.com/jpgg2105", "https://www.linkedin.com/in/juan-pablo-garcia-guerrero", "https://x.com/garciajpgg21", "https://www.youtube.com/@JuanGarciaAI"]}, "genre": "Explicaciones", "citation": [{"@type": "CreativeWork", "name": "García (2026). retrieval-ablation: results, per-query data and code.", "url": "https://github.com/jpgg2105/retrieval-ablation/blob/main/RESULTS.md"}, {"@type": "CreativeWork", "name": "Robertson & Zaragoza (2009). The Probabilistic Relevance Framework: BM25 and Beyond. Foundations and Trends in IR."}, {"@type": "CreativeWork", "name": "Cormack, Clarke & Buettcher (2009). Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods. SIGIR."}, {"@type": "CreativeWork", "name": "Reimers & Gurevych (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. EMNLP.", "url": "https://arxiv.org/abs/1908.10084"}, {"@type": "CreativeWork", "name": "Nogueira & Cho (2019). Passage Re-ranking with BERT.", "url": "https://arxiv.org/abs/1901.04085"}, {"@type": "CreativeWork", "name": "Thakur et al. (2021). BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models. NeurIPS Datasets and Benchmarks.", "url": "https://arxiv.org/abs/2104.08663"}], "inLanguage": "es"}]}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#122C4E">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/assets/site.css?v=b52f5be21d">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-nav>Juan Pablo García<span class="stop"></span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/es/" data-k="home">Inicio</a><a href="/es/projects/" data-k="projects">Proyectos</a><a href="/es/writing/" data-k="writing" aria-current="page">Artículos</a><a href="/es/resume/" data-k="resume">CV</a><a href="/es/about/" data-k="about">Sobre mí</a><a href="/es/book/" data-k="book">Contacto</a></nav>
+  </div>
+</header>
+
+<main class="wrap" id="view" tabindex="-1">
+    <div class="page">
+      <section class="head" data-draw="">
+        <div><a class="crumb" href="/es/writing/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg> Todos los artículos</a>
+        <div class="ex-meta"><span class="tag explainer">Explicacione</span><span>5 pasos, avanzá con el scroll</span></div>
+        <h1 class="long">Cómo funcionan la búsqueda híbrida y el reranking, medidos en mi pipeline de <span class="nb">RAG<span class="stop"></span></span></h1>
+        <p class="lede">La mayoría de las guías de RAG recomienda lo mismo, búsqueda por palabras y por vectores, combinadas y después reordenadas. Desarmé mi propio servicio y medí cada etapa. Avanzá con el scroll para ver cómo funciona cada pieza y qué sumó de verdad.</p></div>
+        <div class="plate" data-art="bayes"><img src="/assets/art/bayes.svg" alt="" width="640" height="640" aria-hidden="true"></div>
+      </section>
+      
+      <section class="build explainer" id="ex" data-scene="retrieval" aria-label="Cómo funcionan la búsqueda híbrida y el reranking, medidos en mi pipeline de RAG, step by step">
+        <div class="build-track" style="height:450vh">
+          <div class="pin">
+            <ol class="steps"><li class="step on"><span class="n">1</span><h3>El pipeline de manual</h3><p>BM25 puntúa los chunks por las palabras que comparten con la pregunta, y la búsqueda densa por significado, con embeddings. Reciprocal Rank Fusion combina las dos listas y un cross-encoder reordena los candidatos. Reconstruí el pipeline de mi servicio con su configuración de producción y medí cada etapa con 60 preguntas sobre la documentación de FastAPI y dos benchmarks públicos.</p></li><li class="step"><span class="n">2</span><h3>El tokenizer decide qué puede encontrar BM25</h3><p>Mi servicio separaba el texto por espacios, así que la puntuación quedaba pegada a las palabras y “HTTPException,” nunca coincidía con “HTTPException”. Separar por caracteres de palabra subió el recall@5 de BM25 del 55% al 78%, y en las preguntas con un término exacto encontró la respuesta 30 de 30 veces, más que la búsqueda densa.</p></li><li class="step"><span class="n">3</span><h3>La fusión ayuda solo si las dos listas son buenas</h3><p>RRF le da a cada chunk 1 / (60 + su posición) por cada lista en la que aparece, así que uno bien ubicado en las dos sube. Con el tokenizer roto, la lista de palabras más que nada bajaba buenos resultados densos. La híbrida nunca fue significativamente mejor que la densa sola, y en FiQA fue 3 puntos peor.</p></li><li class="step"><span class="n">4</span><h3>El reranker reordena, y tiene su precio</h3><p>Un cross-encoder lee la pregunta y cada candidato juntos, que es más preciso que comparar embeddings y mucho más lento. Subió el nDCG@10 12 puntos en FastAPI pero el recall@10 apenas unos 2. Pone primero el chunk correcto, y rara vez encuentra uno nuevo. Se llevó más del 95% del tiempo de consulta en CPU, en proporción a los candidatos, y 10 candidatos rindieron igual que 20.</p></li><li class="step"><span class="n">5</span><h3>Los chunks tienen que entrar en el modelo</h3><p>MiniLM lee como máximo 256 tokens, y el 90% de los chunks de 512 eran más largos, así que la búsqueda densa nunca vio su segunda mitad. Con el reranker, los chunks de 256 tokens llegaron al 92% de recall@5 contra entre 85 y 87% con 512, mientras que la búsqueda por palabras prefirió chunks más largos. Con sesenta preguntas esa diferencia no puede ser significativa.</p></li></ol>
+            <div class="screen" aria-hidden="true">
+              <div class="bar"><span class="file">Cómo funcionan la búsqueda híbrida y el reranking, medidos en mi pipeline de RAG</span><span class="sample">Ilustración</span></div>
+              <canvas width="612" height="538"></canvas>
+            </div>
+            <div class="ex-stills"><div class="ex-still"><h3>El pipeline de manual</h3><p>BM25 puntúa los chunks por las palabras que comparten con la pregunta, y la búsqueda densa por significado, con embeddings. Reciprocal Rank Fusion combina las dos listas y un cross-encoder reordena los candidatos. Reconstruí el pipeline de mi servicio con su configuración de producción y medí cada etapa con 60 preguntas sobre la documentación de FastAPI y dos benchmarks públicos.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>El tokenizer decide qué puede encontrar BM25</h3><p>Mi servicio separaba el texto por espacios, así que la puntuación quedaba pegada a las palabras y “HTTPException,” nunca coincidía con “HTTPException”. Separar por caracteres de palabra subió el recall@5 de BM25 del 55% al 78%, y en las preguntas con un término exacto encontró la respuesta 30 de 30 veces, más que la búsqueda densa.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>La fusión ayuda solo si las dos listas son buenas</h3><p>RRF le da a cada chunk 1 / (60 + su posición) por cada lista en la que aparece, así que uno bien ubicado en las dos sube. Con el tokenizer roto, la lista de palabras más que nada bajaba buenos resultados densos. La híbrida nunca fue significativamente mejor que la densa sola, y en FiQA fue 3 puntos peor.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>El reranker reordena, y tiene su precio</h3><p>Un cross-encoder lee la pregunta y cada candidato juntos, que es más preciso que comparar embeddings y mucho más lento. Subió el nDCG@10 12 puntos en FastAPI pero el recall@10 apenas unos 2. Pone primero el chunk correcto, y rara vez encuentra uno nuevo. Se llevó más del 95% del tiempo de consulta en CPU, en proporción a los candidatos, y 10 candidatos rindieron igual que 20.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Los chunks tienen que entrar en el modelo</h3><p>MiniLM lee como máximo 256 tokens, y el 90% de los chunks de 512 eran más largos, así que la búsqueda densa nunca vio su segunda mitad. Con el reranker, los chunks de 256 tokens llegaron al 92% de recall@5 contra entre 85 y 87% con 512, mientras que la búsqueda por palabras prefirió chunks más largos. Con sesenta preguntas esa diferencia no puede ser significativa.</p><canvas aria-hidden="true"></canvas></div></div>
+            <div class="progress"><i style="transform: scaleX(0);"></i></div>
+          </div>
+        </div>
+      </section>
+      <section class="cv">
+        <h2>En pocas palabras</h2><div><ul class="plain"><li>Revisá el tokenizer antes de ajustar cualquier otra cosa. Fue la mejora más grande que medí, con un cambio de una línea.</li><li>Si importa la latencia, la búsqueda densa más un reranker quedó a menos de 2 puntos del pipeline híbrido completo en todos los conjuntos de datos.</li><li>Reordená menos candidatos. Con 10 en lugar de 20, el tiempo de reranking bajó a la mitad sin una pérdida significativa.</li><li>Ajustá el tamaño de los chunks a lo que lee el modelo de embeddings, y después confirmalo con tus documentos.</li><li>La corrección del tokenizer, los 10 candidatos y el índice BM25 que se arma una sola vez ya están en ai-document-analyst. El puntaje de cada consulta está en retrieval-ablation, y el detalle completo en el artículo “¿Valen la pena la búsqueda híbrida y el reranking?”.</li></ul></div>
+        <h2>Referencias</h2><div><ol class="refs"><li><a href="https://github.com/jpgg2105/retrieval-ablation/blob/main/RESULTS.md" target="_blank" rel="noopener">García (2026). retrieval-ablation: results, per-query data and code.</a></li><li>Robertson &amp; Zaragoza (2009). The Probabilistic Relevance Framework: BM25 and Beyond. Foundations and Trends in IR.</li><li>Cormack, Clarke &amp; Buettcher (2009). Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods. SIGIR.</li><li><a href="https://arxiv.org/abs/1908.10084" target="_blank" rel="noopener">Reimers &amp; Gurevych (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. EMNLP.</a></li><li><a href="https://arxiv.org/abs/1901.04085" target="_blank" rel="noopener">Nogueira &amp; Cho (2019). Passage Re-ranking with BERT.</a></li><li><a href="https://arxiv.org/abs/2104.08663" target="_blank" rel="noopener">Thakur et al. (2021). BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models. NeurIPS Datasets and Benchmarks.</a></li></ol></div>
+        
+        <h2>Compartir</h2><div><div class="share">
+      <a class="btn line" href="https://x.com/intent/post?text=C%C3%B3mo%20funcionan%20la%20b%C3%BAsqueda%20h%C3%ADbrida%20y%20el%20reranking%2C%20medidos%20en%20mi%20pipeline%20de%20RAG%3A%20an%20animated%2C%20step-by-step%20explainer&amp;url=https%3A%2F%2Fgarciajp.com%2Fwriting%2Fhow-hybrid-search-works%2F" target="_blank" rel="noopener" data-ev="share/x/how-hybrid-search-works"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"></path></svg> Publicar en X</a>
+      <a class="btn line" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgarciajp.com%2Fwriting%2Fhow-hybrid-search-works%2F" target="_blank" rel="noopener" data-ev="share/linkedin/how-hybrid-search-works"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"></path></svg> Compartir en LinkedIn</a>
+      <button class="btn line" type="button" data-share="https://garciajp.com/writing/how-hybrid-search-works/" data-title="Cómo funcionan la búsqueda híbrida y el reranking, medidos en mi pipeline de RAG"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 9.4a3 3 0 0 0 4.3 0l2.2-2.2a3 3 0 0 0-4.3-4.3l-.9.9"></path><path d="M9.4 6.6a3 3 0 0 0-4.3 0L2.9 8.8a3 3 0 0 0 4.3 4.3l.9-.9"></path></svg> <span>Copiar link</span></button>
+    </div>
+    <p class="share-note">¿Se lo vas a explicar a una clase o a alguien nuevo del equipo? Mandale el link.</p></div>
+      </section>
+      
+      
+  <section class="cta" data-draw="" style="--stop:1.2s">
+    <h2><span class="word"><span class="reveal">Hablemos</span><span class="stop"></span></span></h2>
+    <p>¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.</p>
+    <div class="row"><a class="btn" href="mailto:jpgarcia2154@gmail.com">Escribime</a><a class="btn line" href="/es/resume/">Ver mi CV</a><a class="btn line" href="/es/book/">Agendar una llamada</a></div>
+    <div class="socials"><a href="https://github.com/jpgg2105" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/juan-pablo-garcia-guerrero" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/garciajpgg21" target="_blank" rel="noopener">X</a><a href="https://www.youtube.com/@JuanGarciaAI" target="_blank" rel="noopener">YouTube</a></div>
+  </section>
+    </div></main>
+<footer><div class="wrap"><span id="foot">© 2026 Juan Pablo García · San Juan, Argentina (UTC−3)</span><a id="footLang" hreflang="en" lang="en" href="/writing/how-hybrid-search-works/">Read in English</a><a id="footMail" href="mailto:jpgarcia2154@gmail.com">jpgarcia2154@gmail.com</a></div></footer>
+
+<!-- ===================== CONTENT =====================
+     Everything on the site comes from this JSON. Edit it, then run `python build.py`.
+     See README.md for what each field does. -->
+<script src="/assets/es.js?v=02ab2ae749"></script><script src="/assets/content.js?v=a84113edca"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="/assets/site.js?v=9b16c06b97"></script>
+</body>
+</html>

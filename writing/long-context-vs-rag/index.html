@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Long context or RAG? What models actually use · Juan Pablo García</title>
+<link rel="alternate" hreflang="en" href="https://garciajp.com/writing/long-context-vs-rag/">
+<link rel="alternate" hreflang="es" href="https://garciajp.com/es/writing/long-context-vs-rag/">
 <meta name="description" content="Million-token windows didn&#x27;t make retrieval obsolete. Where models lose track of long prompts, what each approach costs, and how to choose.">
 <link rel="canonical" href="https://garciajp.com/writing/long-context-vs-rag/">
 <link rel="alternate" type="application/rss+xml" title="Juan Pablo García · Writing" href="/feed.xml">
@@ -20,7 +22,7 @@
 <meta name="twitter:image" content="https://garciajp.com/writing/long-context-vs-rag/og.png">
 <meta name="author" content="Juan Pablo García">
 <meta name="msvalidate.01" content="DEC2476C7613BDF59BE67C7E9087EA30">
-<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "url": "https://garciajp.com/writing/long-context-vs-rag/", "headline": "Long context or RAG? What models actually use", "description": "Million-token windows didn't make retrieval obsolete. Where models lose track of long prompts, what each approach costs, and how to choose.", "datePublished": "2026-10-31", "author": {"@type": "Person", "@id": "https://garciajp.com/#person", "name": "Juan Pablo García", "url": "https://garciajp.com/", "image": "https://garciajp.com/og.png", "jobTitle": "AI Developer", "description": "Juan Pablo García, AI developer in Argentina. I build RAG and agent systems and measure whether they work.", "email": "mailto:jpgarcia2154@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "San Juan", "addressCountry": "AR"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Pennsylvania"}, {"@type": "CollegeOrUniversity", "name": "Universidad de Palermo"}], "worksFor": {"@type": "Organization", "name": "Nodos Hub"}, "knowsAbout": ["Retrieval-augmented generation", "Multi-agent systems", "LLM evaluation", "Python", "FastAPI", "React", "PostgreSQL", "Vector search"], "knowsLanguage": ["es", "en"], "sameAs": ["https://github.com/jpgg2105", "https://www.linkedin.com/in/juan-pablo-garcia-guerrero", "https://x.com/garciajpgg21"]}, "genre": "Explainers", "citation": [{"@type": "CreativeWork", "name": "Liu et al. (2024). Lost in the Middle: How Language Models Use Long Contexts. TACL.", "url": "https://arxiv.org/abs/2307.03172"}, {"@type": "CreativeWork", "name": "Hsieh et al. (2024). RULER: What's the Real Context Size of Your Long-Context Language Models? COLM.", "url": "https://arxiv.org/abs/2404.06654"}, {"@type": "CreativeWork", "name": "Kamradt (2023). Needle In A Haystack: pressure testing LLMs.", "url": "https://github.com/gkamradt/LLMTest_NeedleInAHaystack"}, {"@type": "CreativeWork", "name": "Modarressi et al. (2025). NoLiMa: Long-Context Evaluation Beyond Literal Matching.", "url": "https://arxiv.org/abs/2502.05167"}, {"@type": "CreativeWork", "name": "Xu et al. (2024). Retrieval meets Long Context Large Language Models. ICLR.", "url": "https://arxiv.org/abs/2310.03025"}, {"@type": "CreativeWork", "name": "Li et al. (2024). Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach.", "url": "https://arxiv.org/abs/2407.16833"}]}]}</script>
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "url": "https://garciajp.com/writing/long-context-vs-rag/", "headline": "Long context or RAG? What models actually use", "description": "Million-token windows didn't make retrieval obsolete. Where models lose track of long prompts, what each approach costs, and how to choose.", "datePublished": "2026-10-31", "author": {"@type": "Person", "@id": "https://garciajp.com/#person", "name": "Juan Pablo García", "url": "https://garciajp.com/", "image": "https://garciajp.com/og.png", "jobTitle": "AI Developer", "description": "Juan Pablo García, AI developer in Argentina. I build RAG and agent systems and measure whether they work.", "email": "mailto:jpgarcia2154@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "San Juan", "addressCountry": "AR"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Pennsylvania"}, {"@type": "CollegeOrUniversity", "name": "Universidad de Palermo"}], "worksFor": {"@type": "Organization", "name": "Nodos Hub"}, "knowsAbout": ["Retrieval-augmented generation", "Multi-agent systems", "LLM evaluation", "Python", "FastAPI", "React", "PostgreSQL", "Vector search"], "knowsLanguage": ["es", "en"], "sameAs": ["https://github.com/jpgg2105", "https://www.linkedin.com/in/juan-pablo-garcia-guerrero", "https://x.com/garciajpgg21", "https://www.youtube.com/@JuanGarciaAI"]}, "genre": "Explainers", "citation": [{"@type": "CreativeWork", "name": "Liu et al. (2024). Lost in the Middle: How Language Models Use Long Contexts. TACL.", "url": "https://arxiv.org/abs/2307.03172"}, {"@type": "CreativeWork", "name": "Hsieh et al. (2024). RULER: What's the Real Context Size of Your Long-Context Language Models? COLM.", "url": "https://arxiv.org/abs/2404.06654"}, {"@type": "CreativeWork", "name": "Kamradt (2023). Needle In A Haystack: pressure testing LLMs.", "url": "https://github.com/gkamradt/LLMTest_NeedleInAHaystack"}, {"@type": "CreativeWork", "name": "Modarressi et al. (2025). NoLiMa: Long-Context Evaluation Beyond Literal Matching.", "url": "https://arxiv.org/abs/2502.05167"}, {"@type": "CreativeWork", "name": "Xu et al. (2024). Retrieval meets Long Context Large Language Models. ICLR.", "url": "https://arxiv.org/abs/2310.03025"}, {"@type": "CreativeWork", "name": "Li et al. (2024). Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach.", "url": "https://arxiv.org/abs/2407.16833"}]}]}</script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#122C4E">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
@@ -29,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="/assets/site.css?v=68552337c6">
+<link rel="stylesheet" href="/assets/site.css?v=b52f5be21d">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -80,17 +82,17 @@
     <h2><span class="word"><span class="reveal">Talk</span><span class="stop"></span></span></h2>
     <p>Want to work together? Write to me and tell me what you're building.</p>
     <div class="row"><a class="btn" href="mailto:jpgarcia2154@gmail.com">Email me</a><a class="btn line" href="/resume/">Read my resume</a><a class="btn line" href="/book/">Schedule a call</a></div>
-    <div class="socials"><a href="https://github.com/jpgg2105" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/juan-pablo-garcia-guerrero" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/garciajpgg21" target="_blank" rel="noopener">X</a></div>
+    <div class="socials"><a href="https://github.com/jpgg2105" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/juan-pablo-garcia-guerrero" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/garciajpgg21" target="_blank" rel="noopener">X</a><a href="https://www.youtube.com/@JuanGarciaAI" target="_blank" rel="noopener">YouTube</a></div>
   </section>
     </div></main>
-<footer><div class="wrap"><span id="foot">© 2026 Juan Pablo García · San Juan, Argentina (UTC−3)</span><a id="footMail" href="mailto:jpgarcia2154@gmail.com">jpgarcia2154@gmail.com</a></div></footer>
+<footer><div class="wrap"><span id="foot">© 2026 Juan Pablo García · San Juan, Argentina (UTC−3)</span><a id="footLang" hreflang="es" lang="es" href="/es/writing/long-context-vs-rag/">Leer en Español</a><a id="footMail" href="mailto:jpgarcia2154@gmail.com">jpgarcia2154@gmail.com</a></div></footer>
 
 <!-- ===================== CONTENT =====================
      Everything on the site comes from this JSON. Edit it, then run `python build.py`.
      See README.md for what each field does. -->
-<script src="/assets/content.js?v=6cf6ac101b"></script>
+<script src="/assets/content.js?v=a84113edca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=4569e3882a"></script>
+<script src="/assets/site.js?v=9b16c06b97"></script>
 </body>
 </html>

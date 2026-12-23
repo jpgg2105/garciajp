@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo funciona RLHF · Juan Pablo García</title>
+<link rel="alternate" hreflang="en" href="https://garciajp.com/writing/how-rlhf-works/">
+<link rel="alternate" hreflang="es" href="https://garciajp.com/es/writing/how-rlhf-works/">
+<meta name="description" content="El aprendizaje por refuerzo con opiniones humanas etapa por etapa, con demostraciones, comparaciones, un modelo de recompensa, PPO con una correa KL y el hackeo de la recompensa.">
+<link rel="canonical" href="https://garciajp.com/es/writing/how-rlhf-works/">
+<link rel="alternate" type="application/rss+xml" title="Juan Pablo García · Writing" href="/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Juan Pablo García">
+<meta property="og:url" content="https://garciajp.com/es/writing/how-rlhf-works/">
+<meta property="og:title" content="Cómo funciona RLHF · Juan Pablo García">
+<meta property="og:description" content="El aprendizaje por refuerzo con opiniones humanas etapa por etapa, con demostraciones, comparaciones, un modelo de recompensa, PPO con una correa KL y el hackeo de la recompensa.">
+<meta property="og:image" content="https://garciajp.com/writing/how-rlhf-works/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How RLHF works, an animated explainer by Juan Pablo García">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://garciajp.com/writing/how-rlhf-works/og.png">
+<meta name="author" content="Juan Pablo García">
+<meta name="msvalidate.01" content="DEC2476C7613BDF59BE67C7E9087EA30">
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "url": "https://garciajp.com/es/writing/how-rlhf-works/", "headline": "Cómo funciona RLHF", "description": "El aprendizaje por refuerzo con opiniones humanas etapa por etapa, con demostraciones, comparaciones, un modelo de recompensa, PPO con una correa KL y el hackeo de la recompensa.", "datePublished": "2026-10-27", "author": {"@type": "Person", "@id": "https://garciajp.com/#person", "name": "Juan Pablo García", "url": "https://garciajp.com/", "image": "https://garciajp.com/og.png", "jobTitle": "Desarrollador de IA", "description": "Juan Pablo García, desarrollador de IA en Argentina. Construyo sistemas de RAG y agentes, y mido si funcionan.", "email": "mailto:jpgarcia2154@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "San Juan", "addressCountry": "AR"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Pennsylvania"}, {"@type": "CollegeOrUniversity", "name": "Universidad de Palermo"}], "worksFor": {"@type": "Organization", "name": "Nodos Hub"}, "knowsAbout": ["Retrieval-augmented generation", "Sistemas multiagente", "Evaluación de LLM", "Python", "FastAPI", "React", "PostgreSQL", "Vector search"], "knowsLanguage": ["es", "en"], "sameAs": ["https://github.com/jpgg2105", "https://www.linkedin.com/in/juan-pablo-garcia-guerrero", "https://x.com/garciajpgg21", "https://www.youtube.com/@JuanGarciaAI"]}, "genre": "Explicaciones", "citation": [{"@type": "CreativeWork", "name": "Christiano et al. (2017). Deep Reinforcement Learning from Human Preferences. NeurIPS.", "url": "https://arxiv.org/abs/1706.03741"}, {"@type": "CreativeWork", "name": "Stiennon et al. (2020). Learning to Summarize from Human Feedback. NeurIPS.", "url": "https://arxiv.org/abs/2009.01325"}, {"@type": "CreativeWork", "name": "Ouyang et al. (2022). Training Language Models to Follow Instructions with Human Feedback. NeurIPS.", "url": "https://arxiv.org/abs/2203.02155"}, {"@type": "CreativeWork", "name": "Schulman et al. (2017). Proximal Policy Optimization Algorithms.", "url": "https://arxiv.org/abs/1707.06347"}, {"@type": "CreativeWork", "name": "Bradley & Terry (1952). Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons. Biometrika 39.", "url": "https://doi.org/10.2307/2334029"}, {"@type": "CreativeWork", "name": "Gao, Schulman & Hilton (2023). Scaling Laws for Reward Model Overoptimization. ICML.", "url": "https://arxiv.org/abs/2210.10760"}, {"@type": "CreativeWork", "name": "Bai et al. (2022). Constitutional AI: Harmlessness from AI Feedback.", "url": "https://arxiv.org/abs/2212.08073"}], "inLanguage": "es"}]}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#122C4E">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/assets/site.css?v=b52f5be21d">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-nav>Juan Pablo García<span class="stop"></span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/es/" data-k="home">Inicio</a><a href="/es/projects/" data-k="projects">Proyectos</a><a href="/es/writing/" data-k="writing" aria-current="page">Artículos</a><a href="/es/resume/" data-k="resume">CV</a><a href="/es/about/" data-k="about">Sobre mí</a><a href="/es/book/" data-k="book">Contacto</a></nav>
+  </div>
+</header>
+
+<main class="wrap" id="view" tabindex="-1">
+    <div class="page">
+      <section class="head" data-draw="">
+        <div><a class="crumb" href="/es/writing/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg> Todos los artículos</a>
+        <div class="ex-meta"><span class="tag explainer">Explicacione</span><span>5 pasos, avanzá con el scroll</span></div>
+        <h1 class="long">Cómo funciona <span class="nb">RLHF<span class="stop"></span></span></h1>
+        <p class="lede">Un modelo de lenguaje recién entrenado predice texto. No sigue instrucciones ni sabe qué respuestas prefiere la gente. El aprendizaje por refuerzo con opiniones humanas (RLHF) cierra esa distancia en tres etapas, y así se alinearon InstructGPT y los primeros modelos de ChatGPT.</p></div>
+        <div class="plate" data-art="descent"><img src="/assets/art/descent.svg" alt="" width="640" height="640" aria-hidden="true"></div>
+      </section>
+      
+      <section class="build explainer" id="ex" data-scene="rlhf" aria-label="Cómo funciona RLHF, step by step">
+        <div class="build-track" style="height:450vh">
+          <div class="pin">
+            <ol class="steps"><li class="step on"><span class="n">1</span><h3>Empezar con fine-tuning supervisado</h3><p>Ajustar el modelo con demostraciones escritas por personas, un prompt y una respuesta ideal, le enseña a seguir instrucciones. Este modelo SFT es el punto de partida y, más adelante, la referencia.</p></li><li class="step"><span class="n">2</span><h3>Juntar comparaciones humanas</h3><p>Para cada prompt el modelo escribe varias respuestas y una persona las ordena. Comparar dos respuestas es más fácil y más parejo que puntuar una en una escala absoluta.</p></li><li class="step"><span class="n">3</span><h3>Entrenar un modelo de recompensa</h3><p>Un modelo que parte del SFT, muchas veces más chico que la política, recibe una salida de un solo número y aprende a puntuar más alto las respuestas preferidas. El modelo de Bradley–Terry convierte la diferencia de puntaje en una probabilidad, P(A ≻ B) = σ(r(A) − r(B)), y el entrenamiento minimiza su −log.</p></li><li class="step"><span class="n">4</span><h3>Optimizar con PPO y una correa KL</h3><p>La política genera respuestas, el modelo de recompensa congelado las puntúa y PPO actualiza la política. Una penalidad KL contra el modelo SFT congelado la mantiene cerca del texto que el modelo de recompensa sabe juzgar. PPO también entrena un modelo de valor, así que cuatro modelos comparten las GPUs.</p></li><li class="step"><span class="n">5</span><h3>Parar antes de hackear la recompensa</h3><p>El modelo de recompensa es solo una aproximación. Si lo optimizás demasiado, la política encuentra sus puntos ciegos, y el puntaje sigue subiendo mientras la calidad real baja (Gao et al., 2023). Los equipos ajustan β, paran antes y actualizan el modelo de recompensa con comparaciones nuevas.</p></li></ol>
+            <div class="screen" aria-hidden="true">
+              <div class="bar"><span class="file">Cómo funciona RLHF</span><span class="sample">Ilustración</span></div>
+              <canvas width="612" height="538"></canvas>
+            </div>
+            <div class="ex-stills"><div class="ex-still"><h3>Empezar con fine-tuning supervisado</h3><p>Ajustar el modelo con demostraciones escritas por personas, un prompt y una respuesta ideal, le enseña a seguir instrucciones. Este modelo SFT es el punto de partida y, más adelante, la referencia.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Juntar comparaciones humanas</h3><p>Para cada prompt el modelo escribe varias respuestas y una persona las ordena. Comparar dos respuestas es más fácil y más parejo que puntuar una en una escala absoluta.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Entrenar un modelo de recompensa</h3><p>Un modelo que parte del SFT, muchas veces más chico que la política, recibe una salida de un solo número y aprende a puntuar más alto las respuestas preferidas. El modelo de Bradley–Terry convierte la diferencia de puntaje en una probabilidad, P(A ≻ B) = σ(r(A) − r(B)), y el entrenamiento minimiza su −log.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Optimizar con PPO y una correa KL</h3><p>La política genera respuestas, el modelo de recompensa congelado las puntúa y PPO actualiza la política. Una penalidad KL contra el modelo SFT congelado la mantiene cerca del texto que el modelo de recompensa sabe juzgar. PPO también entrena un modelo de valor, así que cuatro modelos comparten las GPUs.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Parar antes de hackear la recompensa</h3><p>El modelo de recompensa es solo una aproximación. Si lo optimizás demasiado, la política encuentra sus puntos ciegos, y el puntaje sigue subiendo mientras la calidad real baja (Gao et al., 2023). Los equipos ajustan β, paran antes y actualizan el modelo de recompensa con comparaciones nuevas.</p><canvas aria-hidden="true"></canvas></div></div>
+            <div class="progress"><i style="transform: scaleX(0);"></i></div>
+          </div>
+        </div>
+      </section>
+      <section class="cv">
+        <h2>En pocas palabras</h2><div><ul class="plain"><li>Las personas prefirieron el InstructGPT de 1.300 millones de parámetros antes que el GPT-3 de 175.000 millones, un modelo más de 100 veces más grande (Ouyang et al., 2022).</li><li>RLHF es barato al lado del preentrenamiento. El modelo PPO de 175B de InstructGPT llevó unos 60 petaflop/s-días, contra unos 3.640 de GPT-3. Lo caro son las buenas etiquetas humanas.</li><li>RLAIF reemplaza algunas etiquetas humanas por los juicios de un modelo guiado por principios escritos, como en Constitutional AI (Bai et al., 2022).</li><li>Los puntajes de recompensa y las curvas de la animación son ilustrativos, y la cuenta de Bradley–Terry es exacta.</li></ul></div>
+        <h2>Referencias</h2><div><ol class="refs"><li><a href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener">Christiano et al. (2017). Deep Reinforcement Learning from Human Preferences. NeurIPS.</a></li><li><a href="https://arxiv.org/abs/2009.01325" target="_blank" rel="noopener">Stiennon et al. (2020). Learning to Summarize from Human Feedback. NeurIPS.</a></li><li><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">Ouyang et al. (2022). Training Language Models to Follow Instructions with Human Feedback. NeurIPS.</a></li><li><a href="https://arxiv.org/abs/1707.06347" target="_blank" rel="noopener">Schulman et al. (2017). Proximal Policy Optimization Algorithms.</a></li><li><a href="https://doi.org/10.2307/2334029" target="_blank" rel="noopener">Bradley &amp; Terry (1952). Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons. Biometrika 39.</a></li><li><a href="https://arxiv.org/abs/2210.10760" target="_blank" rel="noopener">Gao, Schulman &amp; Hilton (2023). Scaling Laws for Reward Model Overoptimization. ICML.</a></li><li><a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener">Bai et al. (2022). Constitutional AI: Harmlessness from AI Feedback.</a></li></ol></div>
+        
+        <h2>Compartir</h2><div><div class="share">
+      <a class="btn line" href="https://x.com/intent/post?text=C%C3%B3mo%20funciona%20RLHF%3A%20an%20animated%2C%20step-by-step%20explainer&amp;url=https%3A%2F%2Fgarciajp.com%2Fwriting%2Fhow-rlhf-works%2F" target="_blank" rel="noopener" data-ev="share/x/how-rlhf-works"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"></path></svg> Publicar en X</a>
+      <a class="btn line" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgarciajp.com%2Fwriting%2Fhow-rlhf-works%2F" target="_blank" rel="noopener" data-ev="share/linkedin/how-rlhf-works"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"></path></svg> Compartir en LinkedIn</a>
+      <button class="btn line" type="button" data-share="https://garciajp.com/writing/how-rlhf-works/" data-title="Cómo funciona RLHF"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 9.4a3 3 0 0 0 4.3 0l2.2-2.2a3 3 0 0 0-4.3-4.3l-.9.9"></path><path d="M9.4 6.6a3 3 0 0 0-4.3 0L2.9 8.8a3 3 0 0 0 4.3 4.3l.9-.9"></path></svg> <span>Copiar link</span></button>
+    </div>
+    <p class="share-note">¿Se lo vas a explicar a una clase o a alguien nuevo del equipo? Mandale el link.</p></div>
+      </section>
+      <section><h2 class="chapter">Seguí leyendo</h2><div class="posts"><a class="post" href="/es/writing/how-dpo-works/"><img src="/assets/art/margin.svg" alt="" width="92" height="92" loading="lazy"><h3>Cómo funciona DPO y cuándo usarlo en lugar de RLHF</h3><p>Direct Preference Optimization convierte el modelo de recompensa y el loop de RLHF en una sola pérdida sobre pares de preferencias. La matemática, lo que se gana y se pierde, y cuándo elegirlo.</p><span class="d"><span class="tag explainer">Explicacione</span>5 pasos</span></a><a class="post" href="/es/writing/how-lora-fine-tuning-works/"><img src="/assets/art/ellipse.svg" alt="" width="92" height="92" loading="lazy"><h3>Cómo funciona el fine-tuning con LoRA</h3><p>Por qué LoRA entrena una fracción de un uno por ciento de los pesos e igual adapta un modelo.</p><span class="d"><span class="tag explainer">Explicacione</span>5 pasos</span></a><a class="post" href="/es/writing/how-to-evaluate-llm-apps/"><img src="/assets/art/overfit.svg" alt="" width="92" height="92" loading="lazy"><h3>Cómo evaluar una app con LLM</h3><p>Casos de prueba, puntajes, comparación de versiones y un control antes de publicar, para medir la calidad en vez de adivinarla.</p><span class="d"><span class="tag explainer">Explicacione</span>5 pasos</span></a></div><a class="all" href="/es/writing/">Todos los artículos</a></section>
+      
+  <section class="cta" data-draw="" style="--stop:1.2s">
+    <h2><span class="word"><span class="reveal">Hablemos</span><span class="stop"></span></span></h2>
+    <p>¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.</p>
+    <div class="row"><a class="btn" href="mailto:jpgarcia2154@gmail.com">Escribime</a><a class="btn line" href="/es/resume/">Ver mi CV</a><a class="btn line" href="/es/book/">Agendar una llamada</a></div>
+    <div class="socials"><a href="https://github.com/jpgg2105" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/juan-pablo-garcia-guerrero" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/garciajpgg21" target="_blank" rel="noopener">X</a><a href="https://www.youtube.com/@JuanGarciaAI" target="_blank" rel="noopener">YouTube</a></div>
+  </section>
+    </div></main>
+<footer><div class="wrap"><span id="foot">© 2026 Juan Pablo García · San Juan, Argentina (UTC−3)</span><a id="footLang" hreflang="en" lang="en" href="/writing/how-rlhf-works/">Read in English</a><a id="footMail" href="mailto:jpgarcia2154@gmail.com">jpgarcia2154@gmail.com</a></div></footer>
+
+<!-- ===================== CONTENT =====================
+     Everything on the site comes from this JSON. Edit it, then run `python build.py`.
+     See README.md for what each field does. -->
+<script src="/assets/es.js?v=02ab2ae749"></script><script src="/assets/content.js?v=a84113edca"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="/assets/site.js?v=9b16c06b97"></script>
+</body>
+</html>

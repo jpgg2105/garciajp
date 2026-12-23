@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Cuándo le gana LoRA a un buen prompt? Medí el punto de cruce · Juan Pablo García</title>
+<link rel="alternate" hreflang="en" href="https://garciajp.com/writing/lora-vs-prompting/">
+<link rel="alternate" hreflang="es" href="https://garciajp.com/es/writing/lora-vs-prompting/">
+<meta name="description" content="Un modelo de 1.5B ajustado con LoRA contra uno más grande con ejemplos en el prompt, con los mismos 100, 500 y 2.000 ejemplos etiquetados. Con 100 el prompt ganó fácil, y con 2.000 el modelo chico quedó a 2 puntos, dentro del ruido, con 1/29 de la entrada.">
+<link rel="canonical" href="https://garciajp.com/es/writing/lora-vs-prompting/">
+<link rel="alternate" type="application/rss+xml" title="Juan Pablo García · Writing" href="/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Juan Pablo García">
+<meta property="og:url" content="https://garciajp.com/es/writing/lora-vs-prompting/">
+<meta property="og:title" content="¿Cuándo le gana LoRA a un buen prompt? Medí el punto de cruce · Juan Pablo García">
+<meta property="og:description" content="Un modelo de 1.5B ajustado con LoRA contra uno más grande con ejemplos en el prompt, con los mismos 100, 500 y 2.000 ejemplos etiquetados. Con 100 el prompt ganó fácil, y con 2.000 el modelo chico quedó a 2 puntos, dentro del ruido, con 1/29 de la entrada.">
+<meta property="og:image" content="https://garciajp.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Juan Pablo García, AI developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://garciajp.com/og.png">
+<meta name="author" content="Juan Pablo García">
+<meta name="msvalidate.01" content="DEC2476C7613BDF59BE67C7E9087EA30">
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "url": "https://garciajp.com/es/writing/lora-vs-prompting/", "headline": "¿Cuándo le gana LoRA a un buen prompt? Medí el punto de cruce", "description": "Un modelo de 1.5B ajustado con LoRA contra uno más grande con ejemplos en el prompt, con los mismos 100, 500 y 2.000 ejemplos etiquetados. Con 100 el prompt ganó fácil, y con 2.000 el modelo chico quedó a 2 puntos, dentro del ruido, con 1/29 de la entrada.", "datePublished": "2026-11-01", "author": {"@type": "Person", "@id": "https://garciajp.com/#person", "name": "Juan Pablo García", "url": "https://garciajp.com/", "image": "https://garciajp.com/og.png", "jobTitle": "Desarrollador de IA", "description": "Juan Pablo García, desarrollador de IA en Argentina. Construyo sistemas de RAG y agentes, y mido si funcionan.", "email": "mailto:jpgarcia2154@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "San Juan", "addressCountry": "AR"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Pennsylvania"}, {"@type": "CollegeOrUniversity", "name": "Universidad de Palermo"}], "worksFor": {"@type": "Organization", "name": "Nodos Hub"}, "knowsAbout": ["Retrieval-augmented generation", "Sistemas multiagente", "Evaluación de LLM", "Python", "FastAPI", "React", "PostgreSQL", "Vector search"], "knowsLanguage": ["es", "en"], "sameAs": ["https://github.com/jpgg2105", "https://www.linkedin.com/in/juan-pablo-garcia-guerrero", "https://x.com/garciajpgg21", "https://www.youtube.com/@JuanGarciaAI"]}, "genre": "Artículos", "inLanguage": "es"}]}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#122C4E">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/assets/site.css?v=b52f5be21d">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-nav>Juan Pablo García<span class="stop"></span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/es/" data-k="home">Inicio</a><a href="/es/projects/" data-k="projects">Proyectos</a><a href="/es/writing/" data-k="writing" aria-current="page">Artículos</a><a href="/es/resume/" data-k="resume">CV</a><a href="/es/about/" data-k="about">Sobre mí</a><a href="/es/book/" data-k="book">Contacto</a></nav>
+  </div>
+</header>
+
+<main class="wrap" id="view" tabindex="-1">
+    <div class="page">
+      <section class="head" data-draw=""><div>
+      <a class="crumb" href="/es/writing/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg> Todos los artículos</a>
+      <div class="ex-meta"><span class="tag article">Artículo</span><span>1 de nov de 2026, 5 min de lectura</span></div>
+      <h1 class="long">¿Cuándo le gana LoRA a un buen prompt? Medí el punto de <span class="nb">cruce<span class="stop"></span></span></h1><p class="lede">Un modelo de 1.5B ajustado con LoRA contra uno más grande con ejemplos en el prompt, con los mismos 100, 500 y 2.000 ejemplos etiquetados. Con 100 el prompt ganó fácil, y con 2.000 el modelo chico quedó a 2 puntos, dentro del ruido, con 1/29 de la entrada.</p></div><div class="plate" data-art="sorting"><img src="/assets/art/sorting.svg" alt="" width="640" height="640" aria-hidden="true"></div></section>
+      <article class="reader">
+      
+      <div class="body"><p>“¿Ajustamos un modelo chico o le damos un prompt a uno grande?” aparece en todos los equipos que construyen con LLM. La respuesta honesta es que depende de cuántos datos etiquetados tengas, así que medí cuántos, en una tarea concreta.</p><p><b>Respuesta corta, con 100 ejemplos conviene el prompt al modelo grande y con 2.000 el modelo chico ajustado queda cerca.</b> Gemini 3.5 Flash-Lite con 10 ejemplos recuperados acertó el 55% de los registros completos con 100 ejemplos etiquetados, contra el 32% de Qwen2.5-1.5B ajustado con LoRA con los mismos 100. Con 2.000 ejemplos fue 66% contra 64%, una diferencia dentro del ruido (el intervalo todavía permite hasta 7 puntos), y el modelo ajustado leyó 29 veces menos tokens de entrada. En los slots individuales el modelo grande siguió 5 puntos adelante.</p><h2>Cómo lo armé</h2><ul class="plain"><li><b>Tarea:</b> convertir un pedido a un asistente de voz en JSON con su intención y sus slots, usando MASSIVE (60 intenciones, 55 tipos de slot, etiquetas humanas). “wake me up at five am this week” se convierte en alarm_set con time “five am” y date “this week”.</li><li><b>Los mismos datos para todos:</b> grupos de 100, 500 y 2.000 ejemplos etiquetados. LoRA entrena con el grupo, y los prompts reciben los 10 ejemplos del grupo más parecidos a cada pedido, más las listas completas de etiquetas.</li><li><b>Modelos:</b> Qwen2.5-1.5B-Instruct, con prompt y ajustado con LoRA (rango 16, configuración fijada antes de correr) en una T4 gratuita de Colab, y Gemini 3.5 Flash-Lite por API, con prompt.</li><li><b>Evaluación:</b> 300 pedidos de prueba. Registro exacto (la intención y todos los slots bien), F1 de slots, acierto de intención, JSON válido y cumplimiento del esquema, con intervalos bootstrap apareados. Escribí tres hipótesis antes de correr.</li></ul><h2>Los resultados</h2><div class="tbl"><table><thead><tr><th>Registro exacto</th><th>100 ejemplos</th><th>500</th><th>2,000</th></tr></thead><tbody><tr><td>Gemini Flash-Lite, 10 ejemplos recuperados</td><td class="num">55%</td><td class="num">64%</td><td class="num">66%</td></tr><tr><td>Qwen 1.5B + LoRA</td><td class="num">32%</td><td class="num">51%</td><td class="num">64%</td></tr><tr><td>Qwen 1.5B, 10 ejemplos recuperados</td><td class="num">31%</td><td class="num">40%</td><td class="num">49%</td></tr></tbody></table><p class="tnote">300 pedidos de prueba. Con 2.000 ejemplos, LoRA contra Gemini dio −2,3 puntos [−7,3, +2,7] en registros exactos, −0,3 en intención y −5,2 [−9,6, −0,8] en F1 de slots. LoRA con 100 es el promedio de tres semillas (33, 31, 32).</p></div><h2>Qué dice la curva</h2><ul class="plain"><li><b>Con 100 ejemplos el modelo grande gana por más de 20 puntos</b> (23 con el promedio de tres semillas). Vio muchísimo más lenguaje, y su prompt lista todas las etiquetas.</li><li><b>Con el mismo modelo chico, el fine-tuning le gana al prompt cuando hay datos.</b> Empatan con 100, y después son +12 puntos con 500 y +15 con 2.000.</li><li><b>La curva del modelo grande se aplana.</b> Pasa por 55%, 64% y 66%. Más ejemplos en el grupo solo cambian cuáles 10 ve. El modelo ajustado siguió subiendo.</li></ul><h2>El formato nunca fue el problema</h2><p>Esperaba que LoRA arreglara primero el formato y después el acierto. No hizo falta, porque todos los métodos dieron JSON válido en entre el 99,7 y el 100% de los pedidos. Lo que falló con 100 ejemplos fueron las etiquetas. El modelo ajustado nunca ve la lista de etiquetas, y 22 de las 60 intenciones no estaban en sus 100 ejemplos, así que inventó algunas creíbles. En 58 respuestas usó intenciones que no existen, como “recipe” o “email_send”. Con 2.000 ejemplos, que cubren las 60, el cumplimiento del esquema llegó al 97%.</p><h2>Cuánto cuesta</h2><ul class="plain"><li><b>Entrada:</b> 31 tokens por pedido para el modelo ajustado contra unos 900 de los prompts con ejemplos.</li><li><b>Cómputo:</b> 190 segundos de GPU por cada 1.000 pedidos en una T4, contra 355 del mismo modelo con prompt.</li><li><b>Entrenamiento:</b> 40 segundos con 100 ejemplos y 3 minutos con 2.000, en una GPU gratuita. El adaptador es el 1,2% de los parámetros del modelo.</li></ul><h2>Cómo salieron las hipótesis</h2><ul class="plain"><li><b>Con unos 100 ejemplos gana el modelo grande con prompt.</b> Verdadera, 55% contra 32%.</li><li><b>Con unos 2.000, el modelo ajustado lo iguala.</b> Verdadera en parte, porque falla en F1 de slots. No hay diferencia significativa en registros exactos, intención ni JSON válido, pero queda 5 puntos atrás al extraer slots, una diferencia significativa.</li><li><b>LoRA arregla el formato antes que el acierto.</b> Falsa. El formato estuvo bien desde el principio y el problema real eran las etiquetas.</li></ul><h2>Límites</h2><p>Es una sola tarea con etiquetas cortas y bien definidas, que le conviene al fine-tuning. Una extracción más abierta favorecería al modelo grande. Usé una sola semilla con 500 y 2.000, no optimicé la configuración de LoRA, y el modelo de API es Flash-Lite, no el más grande disponible. Darle al modelo ajustado la lista de etiquetas, o restringir su salida al esquema, probablemente arreglaría la mayoría de sus errores iniciales. Ese es el próximo experimento, no un resultado. Todas las predicciones y el código están en <a href="https://github.com/jpgg2105/lora-vs-prompting/blob/main/RESULTS.md" target="_blank" rel="noopener">lora-vs-prompting en GitHub</a>, y cómo funciona LoRA está en la explicación <a href="/es/writing/how-lora-fine-tuning-works/">Cómo funciona el fine-tuning con LoRA</a>.</p></div>
+      </article>
+      <section><h2 class="chapter">Compartir</h2><div style="display:grid;justify-items:center;text-align:center"><div class="share">
+      <a class="btn line" href="https://x.com/intent/post?text=%C2%BFCu%C3%A1ndo%20le%20gana%20LoRA%20a%20un%20buen%20prompt%3F%20Med%C3%AD%20el%20punto%20de%20cruce&amp;url=https%3A%2F%2Fgarciajp.com%2Fwriting%2Flora-vs-prompting%2F" target="_blank" rel="noopener" data-ev="share/x/lora-vs-prompting"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"></path></svg> Publicar en X</a>
+      <a class="btn line" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgarciajp.com%2Fwriting%2Flora-vs-prompting%2F" target="_blank" rel="noopener" data-ev="share/linkedin/lora-vs-prompting"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"></path></svg> Compartir en LinkedIn</a>
+      <button class="btn line" type="button" data-share="https://garciajp.com/writing/lora-vs-prompting/" data-title="¿Cuándo le gana LoRA a un buen prompt? Medí el punto de cruce"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 9.4a3 3 0 0 0 4.3 0l2.2-2.2a3 3 0 0 0-4.3-4.3l-.9.9"></path><path d="M9.4 6.6a3 3 0 0 0-4.3 0L2.9 8.8a3 3 0 0 0 4.3 4.3l.9-.9"></path></svg> <span>Copiar link</span></button>
+    </div>
+    <p class="share-note">¿Se lo vas a explicar a una clase o a alguien nuevo del equipo? Mandale el link.</p></div></section>
+    
+  <section class="cta" data-draw="" style="--stop:1.2s">
+    <h2><span class="word"><span class="reveal">Hablemos</span><span class="stop"></span></span></h2>
+    <p>¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.</p>
+    <div class="row"><a class="btn" href="mailto:jpgarcia2154@gmail.com">Escribime</a><a class="btn line" href="/es/resume/">Ver mi CV</a><a class="btn line" href="/es/book/">Agendar una llamada</a></div>
+    <div class="socials"><a href="https://github.com/jpgg2105" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/juan-pablo-garcia-guerrero" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/garciajpgg21" target="_blank" rel="noopener">X</a><a href="https://www.youtube.com/@JuanGarciaAI" target="_blank" rel="noopener">YouTube</a></div>
+  </section></div></main>
+<footer><div class="wrap"><span id="foot">© 2026 Juan Pablo García · San Juan, Argentina (UTC−3)</span><a id="footLang" hreflang="en" lang="en" href="/writing/lora-vs-prompting/">Read in English</a><a id="footMail" href="mailto:jpgarcia2154@gmail.com">jpgarcia2154@gmail.com</a></div></footer>
+
+<!-- ===================== CONTENT =====================
+     Everything on the site comes from this JSON. Edit it, then run `python build.py`.
+     See README.md for what each field does. -->
+<script src="/assets/es.js?v=02ab2ae749"></script><script src="/assets/content.js?v=a84113edca"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="/assets/site.js?v=9b16c06b97"></script>
+</body>
+</html>

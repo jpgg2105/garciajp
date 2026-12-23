@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo dividir un problema grande · Juan Pablo García</title>
+<link rel="alternate" hreflang="en" href="https://garciajp.com/writing/how-to-break-down-a-problem/">
+<link rel="alternate" hreflang="es" href="https://garciajp.com/es/writing/how-to-break-down-a-problem/">
+<meta name="description" content="Dividí un problema vago en partes que sumen el total, hasta que cada una sea tan chica que se pueda revisar y arreglar.">
+<link rel="canonical" href="https://garciajp.com/es/writing/how-to-break-down-a-problem/">
+<link rel="alternate" type="application/rss+xml" title="Juan Pablo García · Writing" href="/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Juan Pablo García">
+<meta property="og:url" content="https://garciajp.com/es/writing/how-to-break-down-a-problem/">
+<meta property="og:title" content="Cómo dividir un problema grande · Juan Pablo García">
+<meta property="og:description" content="Dividí un problema vago en partes que sumen el total, hasta que cada una sea tan chica que se pueda revisar y arreglar.">
+<meta property="og:image" content="https://garciajp.com/writing/how-to-break-down-a-problem/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to break down a big problem, an animated explainer by Juan Pablo García">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://garciajp.com/writing/how-to-break-down-a-problem/og.png">
+<meta name="author" content="Juan Pablo García">
+<meta name="msvalidate.01" content="DEC2476C7613BDF59BE67C7E9087EA30">
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "url": "https://garciajp.com/es/writing/how-to-break-down-a-problem/", "headline": "Cómo dividir un problema grande", "description": "Dividí un problema vago en partes que sumen el total, hasta que cada una sea tan chica que se pueda revisar y arreglar.", "datePublished": "2026-10-12", "author": {"@type": "Person", "@id": "https://garciajp.com/#person", "name": "Juan Pablo García", "url": "https://garciajp.com/", "image": "https://garciajp.com/og.png", "jobTitle": "Desarrollador de IA", "description": "Juan Pablo García, desarrollador de IA en Argentina. Construyo sistemas de RAG y agentes, y mido si funcionan.", "email": "mailto:jpgarcia2154@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "San Juan", "addressCountry": "AR"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Pennsylvania"}, {"@type": "CollegeOrUniversity", "name": "Universidad de Palermo"}], "worksFor": {"@type": "Organization", "name": "Nodos Hub"}, "knowsAbout": ["Retrieval-augmented generation", "Sistemas multiagente", "Evaluación de LLM", "Python", "FastAPI", "React", "PostgreSQL", "Vector search"], "knowsLanguage": ["es", "en"], "sameAs": ["https://github.com/jpgg2105", "https://www.linkedin.com/in/juan-pablo-garcia-guerrero", "https://x.com/garciajpgg21", "https://www.youtube.com/@JuanGarciaAI"]}, "genre": "Explicaciones", "citation": [{"@type": "CreativeWork", "name": "Minto (1987). The Pyramid Principle: Logic in Writing and Thinking. Pearson."}, {"@type": "CreativeWork", "name": "Pólya (1945). How to Solve It. Princeton University Press."}], "inLanguage": "es"}]}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#122C4E">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/assets/site.css?v=b52f5be21d">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-nav>Juan Pablo García<span class="stop"></span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/es/" data-k="home">Inicio</a><a href="/es/projects/" data-k="projects">Proyectos</a><a href="/es/writing/" data-k="writing" aria-current="page">Artículos</a><a href="/es/resume/" data-k="resume">CV</a><a href="/es/about/" data-k="about">Sobre mí</a><a href="/es/book/" data-k="book">Contacto</a></nav>
+  </div>
+</header>
+
+<main class="wrap" id="view" tabindex="-1">
+    <div class="page">
+      <section class="head" data-draw="">
+        <div><a class="crumb" href="/es/writing/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg> Todos los artículos</a>
+        <div class="ex-meta"><span class="tag explainer">Explicacione</span><span>5 pasos, avanzá con el scroll</span></div>
+        <h1 class="long">Cómo dividir un problema <span class="nb">grande<span class="stop"></span></span></h1>
+        <p class="lede">La mayoría de los problemas parecen difíciles porque son vagos. Dividir uno en partes que no se superponen y que suman el total convierte 'bajaron las ventas' en una pregunta concreta que podés responder.</p></div>
+        <div class="plate" data-art="recursion"><img src="/assets/art/recursion.svg" alt="" width="640" height="640" aria-hidden="true"></div>
+      </section>
+      
+      <section class="build explainer" id="ex" data-scene="decompose" aria-label="Cómo dividir un problema grande, step by step">
+        <div class="build-track" style="height:450vh">
+          <div class="pin">
+            <ol class="steps"><li class="step on"><span class="n">1</span><h3>Escribir el problema en una oración</h3><p>Convertí la preocupación en algo que se pueda medir, qué cambió, cuánto y desde cuándo. Una oración clara ya descarta la mitad de las suposiciones.</p></li><li class="step"><span class="n">2</span><h3>Dividirlo en partes que formen el total</h3><p>Elegí una división donde las partes se sumen o multipliquen para volver al problema y no se superpongan. Los ingresos son los clientes por lo que gasta cada uno.</p></li><li class="step"><span class="n">3</span><h3>Seguir dividiendo hasta poder medir cada parte</h3><p>Bajá un nivel más donde una parte siga siendo muy amplia para revisarla. Pará cuando cada una sea algo que podés consultar o probar.</p></li><li class="step"><span class="n">4</span><h3>Revisar cada parte con números</h3><p>Ponele un número a cada parte. La mayoría va a estar bien, y la que explica el cambio se destaca.</p></li><li class="step"><span class="n">5</span><h3>Trabajar en la parte que se movió</h3><p>Seguí el camino hasta esa parte y hacé una pregunta concreta. Las preguntas chicas y claras se responden, las grandes y vagas no.</p></li></ol>
+            <div class="screen" aria-hidden="true">
+              <div class="bar"><span class="file">Cómo dividir un problema grande</span><span class="sample">Ilustración</span></div>
+              <canvas width="612" height="538"></canvas>
+            </div>
+            <div class="ex-stills"><div class="ex-still"><h3>Escribir el problema en una oración</h3><p>Convertí la preocupación en algo que se pueda medir, qué cambió, cuánto y desde cuándo. Una oración clara ya descarta la mitad de las suposiciones.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Dividirlo en partes que formen el total</h3><p>Elegí una división donde las partes se sumen o multipliquen para volver al problema y no se superpongan. Los ingresos son los clientes por lo que gasta cada uno.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Seguir dividiendo hasta poder medir cada parte</h3><p>Bajá un nivel más donde una parte siga siendo muy amplia para revisarla. Pará cuando cada una sea algo que podés consultar o probar.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Revisar cada parte con números</h3><p>Ponele un número a cada parte. La mayoría va a estar bien, y la que explica el cambio se destaca.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Trabajar en la parte que se movió</h3><p>Seguí el camino hasta esa parte y hacé una pregunta concreta. Las preguntas chicas y claras se responden, las grandes y vagas no.</p><canvas aria-hidden="true"></canvas></div></div>
+            <div class="progress"><i style="transform: scaleX(0);"></i></div>
+          </div>
+        </div>
+      </section>
+      <section class="cv">
+        <h2>En pocas palabras</h2><div><ul class="plain"><li>Una buena división es MECE, mutuamente excluyente y colectivamente exhaustiva. Nada se escapa y nada se cuenta dos veces (Minto, 1987).</li><li>Si una división no ayuda, probá otra, por paso, por tipo de cliente, por lugar o por momento.</li><li>En el ejemplo, los clientes nuevos y los que vuelven eran el 40% y el 60% del total anterior, así que −3% y −31% dan −20%. Revisá siempre que las partes vuelvan a sumar el total.</li><li>Funciona igual con un bug, un presupuesto, un proceso lento o un objetivo personal. Los números de la animación son ilustrativos.</li></ul></div>
+        <h2>Referencias</h2><div><ol class="refs"><li>Minto (1987). The Pyramid Principle: Logic in Writing and Thinking. Pearson.</li><li>Pólya (1945). How to Solve It. Princeton University Press.</li></ol></div>
+        
+        <h2>Compartir</h2><div><div class="share">
+      <a class="btn line" href="https://x.com/intent/post?text=C%C3%B3mo%20dividir%20un%20problema%20grande%3A%20an%20animated%2C%20step-by-step%20explainer&amp;url=https%3A%2F%2Fgarciajp.com%2Fwriting%2Fhow-to-break-down-a-problem%2F" target="_blank" rel="noopener" data-ev="share/x/how-to-break-down-a-problem"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"></path></svg> Publicar en X</a>
+      <a class="btn line" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgarciajp.com%2Fwriting%2Fhow-to-break-down-a-problem%2F" target="_blank" rel="noopener" data-ev="share/linkedin/how-to-break-down-a-problem"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"></path></svg> Compartir en LinkedIn</a>
+      <button class="btn line" type="button" data-share="https://garciajp.com/writing/how-to-break-down-a-problem/" data-title="Cómo dividir un problema grande"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 9.4a3 3 0 0 0 4.3 0l2.2-2.2a3 3 0 0 0-4.3-4.3l-.9.9"></path><path d="M9.4 6.6a3 3 0 0 0-4.3 0L2.9 8.8a3 3 0 0 0 4.3 4.3l.9-.9"></path></svg> <span>Copiar link</span></button>
+    </div>
+    <p class="share-note">¿Se lo vas a explicar a una clase o a alguien nuevo del equipo? Mandale el link.</p></div>
+      </section>
+      <section><h2 class="chapter">Más notas</h2><div class="posts"><a class="post" href="/es/writing/how-to-find-the-root-cause/"><img src="/assets/art/stairs.svg" alt="" width="92" height="92" loading="lazy"><h3>Cómo encontrar la causa raíz de un problema</h3><p>Preguntá por qué, respondé con hechos y seguí hasta llegar a una causa que puedas cambiar, así el problema no vuelve.</p><span class="d"><span class="tag explainer">Explicacione</span>5 pasos</span></a><a class="post" href="/es/writing/how-to-decide-what-to-fix-first/"><img src="/assets/art/sorting.svg" alt="" width="92" height="92" loading="lazy"><h3>Cómo decidir qué arreglar primero</h3><p>Contá los problemas, ordenalos, y casi siempre vas a encontrar unas pocas causas detrás de la mayor parte.</p><span class="d"><span class="tag explainer">Explicacione</span>5 pasos</span></a><a class="post" href="/es/writing/how-to-solve-problems-with-small-experiments/"><img src="/assets/art/bell.svg" alt="" width="92" height="92" loading="lazy"><h3>Cómo resolver problemas con experimentos chicos</h3><p>Suponé, probá en chico, medí y ajustá. Muchas vueltas baratas encuentran una buena respuesta más rápido que un gran plan.</p><span class="d"><span class="tag explainer">Explicacione</span>5 pasos</span></a></div><a class="all" href="/es/writing/">Todos los artículos</a></section>
+      
+  <section class="cta" data-draw="" style="--stop:1.2s">
+    <h2><span class="word"><span class="reveal">Hablemos</span><span class="stop"></span></span></h2>
+    <p>¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.</p>
+    <div class="row"><a class="btn" href="mailto:jpgarcia2154@gmail.com">Escribime</a><a class="btn line" href="/es/resume/">Ver mi CV</a><a class="btn line" href="/es/book/">Agendar una llamada</a></div>
+    <div class="socials"><a href="https://github.com/jpgg2105" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/juan-pablo-garcia-guerrero" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/garciajpgg21" target="_blank" rel="noopener">X</a><a href="https://www.youtube.com/@JuanGarciaAI" target="_blank" rel="noopener">YouTube</a></div>
+  </section>
+    </div></main>
+<footer><div class="wrap"><span id="foot">© 2026 Juan Pablo García · San Juan, Argentina (UTC−3)</span><a id="footLang" hreflang="en" lang="en" href="/writing/how-to-break-down-a-problem/">Read in English</a><a id="footMail" href="mailto:jpgarcia2154@gmail.com">jpgarcia2154@gmail.com</a></div></footer>
+
+<!-- ===================== CONTENT =====================
+     Everything on the site comes from this JSON. Edit it, then run `python build.py`.
+     See README.md for what each field does. -->
+<script src="/assets/es.js?v=02ab2ae749"></script><script src="/assets/content.js?v=a84113edca"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="/assets/site.js?v=9b16c06b97"></script>
+</body>
+</html>

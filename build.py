@@ -62,6 +62,8 @@ _content = re.search(r'<script type="application/json" id="content">(.*?)</scrip
 _main = list(re.finditer(r"<script>(.*?)</script>", src, re.S))[-1]
 css_url = _asset("site.css", _style.group(1).strip() + "\n")
 data_url = _asset("content.js", "window.__CONTENT__ = " + json.dumps(site, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n")
+es = json.loads((SRC / "es.json").read_text(encoding="utf-8"))
+es_url = _asset("es.js", "window.__ES__ = " + json.dumps(es, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n")
 js_url = _asset("site.js", _main.group(1).strip() + "\n")
 template = (src[:_style.start()] + f'<link rel="stylesheet" href="{css_url}">'
             + src[_style.end():_content.start()] + f'<script src="{data_url}"></script>'
@@ -89,6 +91,7 @@ author = {"@id": f"{domain}/#person"}
 
 # Addresses whose content moved: they forward to the new place, so old links keep working.
 moved = {"/stack/": "/about/#stack", "/services/": "/about/#how-i-work"}
+moved.update({"/es" + k: "/es" + v for k, v in list(moved.items())})
 
 # path -> (title, description, structured data)
 pages = {
@@ -103,11 +106,8 @@ pages = {
     "/resume/": (f"Resume · {name}", site["resume"]["summary"], [
         {"@type": "ProfilePage", "url": f"{domain}/resume/", "name": "Resume", "mainEntity": person},
     ]),
-    "/about/": (f"About · {name}", "Why I work with AI, how a project with me runs, and the languages, frameworks and AI tools I use.", [
+    "/about/": (f"About · {name}", "Why I work with AI, how I build and measure it, the tools I use, and how a project with me runs.", [
         {"@type": "AboutPage", "url": f"{domain}/about/", "name": "About", "mainEntity": person},
-    ]),
-    "/es/": (f"{name} · Desarrollador de IA en Argentina, RAG y agentes", "Juan Pablo García, desarrollador de IA en Argentina. Construyo sistemas de RAG y agentes, y mido si funcionan.", [
-        {"@type": "ProfilePage", "url": f"{domain}/es/", "name": name, "inLanguage": "es", "mainEntity": person},
     ]),
     "/writing/": (f"Writing · {name}", "Articles, interviews and notes on building with AI.", [
         {"@type": "Blog", "url": f"{domain}/writing/", "name": f"{name} · Writing", "author": person},
@@ -132,10 +132,26 @@ for p in site.get("posts", []):
          **({"citation": [{"@type": "CreativeWork", "name": t, **({"url": u} if u else {})} for t, u in p["refs"]]} if p.get("refs") else {})},
     ])
 
+# every page again in Spanish, under /es/
+TABS_ES = {"/projects/": "Proyectos", "/resume/": "CV", "/about/": "Sobre mí", "/writing/": "Artículos", "/book/": "Contacto"}
+DESC_ES = {"/": "Juan Pablo García, desarrollador de IA en Argentina. Construyo sistemas de RAG y agentes, y mido si funcionan.",
+           "/projects/": "Proyectos de IA de Juan Pablo García, con RAG, agentes, evaluación y los productos alrededor.",
+           "/about/": "Por qué trabajo con IA, cómo la construyo y la mido, qué herramientas uso y cómo avanza un proyecto conmigo.",
+           "/writing/": "Explicaciones animadas y artículos sobre cómo construir con IA.", "/book/": "Agendá una primera llamada de 15 minutos, una charla más larga o una charla técnica."}
+def _es(o):
+    return es.get(o, o) if isinstance(o, str) else [_es(x) for x in o] if isinstance(o, list) else {k: (v if k in ("url", "@id", "@type", "sameAs") else _es(v)) for k, v in o.items()} if isinstance(o, dict) else o
+for path, (title, desc, ld) in list(pages.items()):
+    t = title.rsplit(" · ", 1)[0]
+    title_es = f"{name} · Desarrollador de IA en Argentina, RAG y agentes" if path == "/" else f"{TABS_ES.get(path) or es.get(t, t)} · {name}"
+    ld_es = json.loads(json.dumps(_es(ld)).replace(f'"{domain}{path}"', f'"{domain}/es{path}"'))
+    for x in ld_es:
+        x["inLanguage"] = "es"
+    pages["/es" + path] = (title_es, DESC_ES.get(path) or es.get(desc, desc), ld_es)
 
 explainers = [p for p in site.get("posts", []) if p.get("kind") == "explainer" and p.get("scene")]
 og_images = {f"/writing/{p['slug']}/": (f"{domain}/writing/{p['slug']}/og.png", f"{p['title']}, an animated explainer by {name}")
              for p in explainers}
+og_images.update({"/es" + k: v for k, v in list(og_images.items())})
 
 
 def head_for(path, title, desc, ld, noindex=False):
@@ -155,12 +171,13 @@ def head_for(path, title, desc, ld, noindex=False):
     graph = json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False).replace("</", "<\\/")
     out = out.replace('<script type="application/ld+json" id="ld">{}</script>',
                       f'<script type="application/ld+json" id="ld">{graph}</script>', 1)
-    if path.startswith("/writing/") and path != "/writing/":
+    if "/writing/" in path and not path.endswith("/writing/"):
         out = out.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
-    if path in ("/", "/es/"):
-        out = out.replace("</title>", f'</title>\n<link rel="alternate" hreflang="en" href="{domain}/">\n<link rel="alternate" hreflang="es" href="{domain}/es/">', 1)
-    if path == "/es/":
-        out = out.replace('<html lang="en">', '<html lang="es">', 1)
+    if path in pages:
+        en = path[3:] if path.startswith("/es/") else path
+        out = out.replace("</title>", f'</title>\n<link rel="alternate" hreflang="en" href="{domain}{en}">\n<link rel="alternate" hreflang="es" href="{domain}/es{en}">', 1)
+    if path.startswith("/es/"):
+        out = out.replace('<html lang="en">', '<html lang="es">', 1).replace(f'<script src="{data_url}">', f'<script src="{es_url}"></script><script src="{data_url}">', 1)
     if noindex:
         out = out.replace('<meta name="color-scheme"', '<meta name="robots" content="noindex">\n<meta name="color-scheme"', 1)
     return out
@@ -197,6 +214,7 @@ for path, to in moved.items():
 today = date.today().isoformat()
 # A post's lastmod is its own date, so Google can trust the field; other pages use the build date.
 post_dates = {f"/writing/{p['slug']}/": p.get("updated") or p.get("date") for p in site.get("posts", [])}
+post_dates.update({"/es" + k: v for k, v in list(post_dates.items())})
 (OUT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{domain}{u}</loc><lastmod>{post_dates.get(u) or today}</lastmod></url>\n" for u in pages)
@@ -231,7 +249,7 @@ llms = [f"# {name}", "", f"> {site['resume']['summary']}", "",
         "Profiles: " + " · ".join(u for u in site["links"].values() if u), "",
         "## Main pages",
         _line("Projects", "/projects/", "client work and personal projects, each with the problem, the system and the result"),
-        _line("About", "/about/", "why I do this, how a project runs, what I build, and the stack"),
+        _line("About", "/about/", "why AI, how I build and measure, the stack, what I can do for you, and how a project runs"),
         _line("Resume", "/resume/", "experience, education and skills"),
         _line("Inicio en español", "/es/", "the home page in Spanish"),
         "", "## Projects"]

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo funcionan los grafos de agentes: nodos, aristas y ciclos seguros · Juan Pablo García</title>
+<link rel="alternate" hreflang="en" href="https://garciajp.com/writing/how-agent-graphs-work/">
+<link rel="alternate" hreflang="es" href="https://garciajp.com/es/writing/how-agent-graphs-work/">
+<meta name="description" content="Un grafo hace explícito el flujo de un agente. Los pasos son nodos, los pasos siguientes permitidos son aristas y un estado compartido viaja por ellas. Acá está mi agente investigador dibujado así, y cuándo no conviene dibujarlo.">
+<link rel="canonical" href="https://garciajp.com/es/writing/how-agent-graphs-work/">
+<link rel="alternate" type="application/rss+xml" title="Juan Pablo García · Writing" href="/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Juan Pablo García">
+<meta property="og:url" content="https://garciajp.com/es/writing/how-agent-graphs-work/">
+<meta property="og:title" content="Cómo funcionan los grafos de agentes: nodos, aristas y ciclos seguros · Juan Pablo García">
+<meta property="og:description" content="Un grafo hace explícito el flujo de un agente. Los pasos son nodos, los pasos siguientes permitidos son aristas y un estado compartido viaja por ellas. Acá está mi agente investigador dibujado así, y cuándo no conviene dibujarlo.">
+<meta property="og:image" content="https://garciajp.com/writing/how-agent-graphs-work/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How agent graphs work: nodes, edges and safe cycles, an animated explainer by Juan Pablo García">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://garciajp.com/writing/how-agent-graphs-work/og.png">
+<meta name="author" content="Juan Pablo García">
+<meta name="msvalidate.01" content="DEC2476C7613BDF59BE67C7E9087EA30">
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "url": "https://garciajp.com/es/writing/how-agent-graphs-work/", "headline": "Cómo funcionan los grafos de agentes: nodos, aristas y ciclos seguros", "description": "Un grafo hace explícito el flujo de un agente. Los pasos son nodos, los pasos siguientes permitidos son aristas y un estado compartido viaja por ellas. Acá está mi agente investigador dibujado así, y cuándo no conviene dibujarlo.", "datePublished": "2026-11-06", "author": {"@type": "Person", "@id": "https://garciajp.com/#person", "name": "Juan Pablo García", "url": "https://garciajp.com/", "image": "https://garciajp.com/og.png", "jobTitle": "Desarrollador de IA", "description": "Juan Pablo García, desarrollador de IA en Argentina. Construyo sistemas de RAG y agentes, y mido si funcionan.", "email": "mailto:jpgarcia2154@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "San Juan", "addressCountry": "AR"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Pennsylvania"}, {"@type": "CollegeOrUniversity", "name": "Universidad de Palermo"}], "worksFor": {"@type": "Organization", "name": "Nodos Hub"}, "knowsAbout": ["Retrieval-augmented generation", "Sistemas multiagente", "Evaluación de LLM", "Python", "FastAPI", "React", "PostgreSQL", "Vector search"], "knowsLanguage": ["es", "en"], "sameAs": ["https://github.com/jpgg2105", "https://www.linkedin.com/in/juan-pablo-garcia-guerrero", "https://x.com/garciajpgg21", "https://www.youtube.com/@JuanGarciaAI"]}, "genre": "Explicaciones", "citation": [{"@type": "CreativeWork", "name": "Microsoft. GraphFlow (Workflows). AutoGen AgentChat documentation.", "url": "https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/graph-flow.html"}, {"@type": "CreativeWork", "name": "LangChain. LangGraph overview. LangGraph documentation.", "url": "https://docs.langchain.com/oss/python/langgraph/overview"}, {"@type": "CreativeWork", "name": "Schluntz and Zhang (2024). Building effective agents. Anthropic Engineering.", "url": "https://www.anthropic.com/engineering/building-effective-agents"}, {"@type": "CreativeWork", "name": "García (2026). research-agent: orchestrator with a bounded research and critique loop.", "url": "https://github.com/jpgg2105/research-agent/blob/main/src/research_agent/orchestrator.py"}, {"@type": "CreativeWork", "name": "García (2026). agent-benchmark: a multi-agent loop vs a single LLM call on 100 HotpotQA questions.", "url": "https://github.com/jpgg2105/agent-benchmark/blob/main/RESULTS.md"}], "inLanguage": "es"}]}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#122C4E">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/assets/site.css?v=b52f5be21d">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-nav>Juan Pablo García<span class="stop"></span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/es/" data-k="home">Inicio</a><a href="/es/projects/" data-k="projects">Proyectos</a><a href="/es/writing/" data-k="writing" aria-current="page">Artículos</a><a href="/es/resume/" data-k="resume">CV</a><a href="/es/about/" data-k="about">Sobre mí</a><a href="/es/book/" data-k="book">Contacto</a></nav>
+  </div>
+</header>
+
+<main class="wrap" id="view" tabindex="-1">
+    <div class="page">
+      <section class="head" data-draw="">
+        <div><a class="crumb" href="/es/writing/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg> Todos los artículos</a>
+        <div class="ex-meta"><span class="tag explainer">Explicacione</span><span>5 pasos, avanzá con el scroll</span></div>
+        <h1 class="long">Cómo funcionan los grafos de agentes: nodos, aristas y ciclos <span class="nb">seguros<span class="stop"></span></span></h1>
+        <p class="lede">Un grafo es una forma de dejar escrito qué puede correr después. Los pasos son nodos, los siguientes pasos permitidos son aristas y un estado compartido viaja por ellas. Así las ramas, el trabajo en paralelo, los reintentos y las pausas quedan a la vista en vez de esconderse en el texto de un prompt. Avanzá con el scroll por mi agente investigador dibujado como grafo. Es la última de tres explicaciones, después de <a href="/es/writing/how-agent-harnesses-work/">el harness</a> y <a href="/es/writing/how-agent-loops-work/">los loops</a>.</p></div>
+        <div class="plate" data-art="graph"><img src="/assets/art/graph.svg" alt="" width="640" height="640" aria-hidden="true"></div>
+      </section>
+      
+      <section class="build explainer" id="ex" data-scene="graph" aria-label="Cómo funcionan los grafos de agentes: nodos, aristas y ciclos seguros, step by step">
+        <div class="build-track" style="height:450vh">
+          <div class="pin">
+            <ol class="steps"><li class="step on"><span class="n">1</span><h3>Nodos, aristas y estado</h3><p>Un nodo es un paso, que puede ser una función común, una llamada al modelo, un agente o una persona. Una arista dice qué paso puede venir después. El estado es el registro que todos los nodos leen y escriben. En mi agente investigador son la pregunta, el plan, lo encontrado, las críticas y el informe.</p></li><li class="step"><span class="n">2</span><h3>Abrir en paralelo y después juntar</h3><p>El planner divide la pregunta en preguntas más chicas, y un researcher por cada una busca y lee al mismo tiempo. El critic espera a que vuelvan todos. El GraphFlow de AutoGen le pone nombre a las dos reglas para juntar, esperar todas las aristas de entrada o correr apenas llega una.</p></li><li class="step"><span class="n">3</span><h3>Aristas con condición</h3><p>Algunas aristas llevan una condición. El veredicto del critic elige el paso siguiente. Si lo encontrado alcanza, el synthesizer escribe la respuesta, y si hay huecos, las nuevas preguntas del critic vuelven a los researchers.</p></li><li class="step"><span class="n">4</span><h3>Ciclos con salida y puntos de guardado</h3><p>Esa arista que vuelve es un loop, y un grafo hace que la salida sea parte del diseño. En mi agente son dos rondas como máximo, y después se sintetiza lo que haya. Frameworks como LangGraph además guardan el estado en cada paso, así una corrida que se cae puede seguir donde quedó y una persona puede revisar o cambiar el estado antes de que continúe.</p></li><li class="step"><span class="n">5</span><h3>Cuándo no dibujar uno</h3><p>Anthropic separa los workflows, donde el código fija los caminos, de los agentes, donde el modelo decide su próximo paso, y recomienda la opción más simple que funcione. Un grafo se justifica cuando hay ramas de verdad, trabajo en paralelo, aprobaciones o caminos de recuperación. Si el camino cambia con cada tarea, un grafo fijo congela tus suposiciones. Corré primero un agente más simple y dibujá los caminos que se repiten en sus trazas.</p></li></ol>
+            <div class="screen" aria-hidden="true">
+              <div class="bar"><span class="file">Cómo funcionan los grafos de agentes: nodos, aristas y ciclos seguros</span><span class="sample">Ilustración</span></div>
+              <canvas width="612" height="538"></canvas>
+            </div>
+            <div class="ex-stills"><div class="ex-still"><h3>Nodos, aristas y estado</h3><p>Un nodo es un paso, que puede ser una función común, una llamada al modelo, un agente o una persona. Una arista dice qué paso puede venir después. El estado es el registro que todos los nodos leen y escriben. En mi agente investigador son la pregunta, el plan, lo encontrado, las críticas y el informe.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Abrir en paralelo y después juntar</h3><p>El planner divide la pregunta en preguntas más chicas, y un researcher por cada una busca y lee al mismo tiempo. El critic espera a que vuelvan todos. El GraphFlow de AutoGen le pone nombre a las dos reglas para juntar, esperar todas las aristas de entrada o correr apenas llega una.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Aristas con condición</h3><p>Algunas aristas llevan una condición. El veredicto del critic elige el paso siguiente. Si lo encontrado alcanza, el synthesizer escribe la respuesta, y si hay huecos, las nuevas preguntas del critic vuelven a los researchers.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Ciclos con salida y puntos de guardado</h3><p>Esa arista que vuelve es un loop, y un grafo hace que la salida sea parte del diseño. En mi agente son dos rondas como máximo, y después se sintetiza lo que haya. Frameworks como LangGraph además guardan el estado en cada paso, así una corrida que se cae puede seguir donde quedó y una persona puede revisar o cambiar el estado antes de que continúe.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Cuándo no dibujar uno</h3><p>Anthropic separa los workflows, donde el código fija los caminos, de los agentes, donde el modelo decide su próximo paso, y recomienda la opción más simple que funcione. Un grafo se justifica cuando hay ramas de verdad, trabajo en paralelo, aprobaciones o caminos de recuperación. Si el camino cambia con cada tarea, un grafo fijo congela tus suposiciones. Corré primero un agente más simple y dibujá los caminos que se repiten en sus trazas.</p><canvas aria-hidden="true"></canvas></div></div>
+            <div class="progress"><i style="transform: scaleX(0);"></i></div>
+          </div>
+        </div>
+      </section>
+      <section class="cv">
+        <h2>En pocas palabras</h2><div><ul class="plain"><li>Harness, loop y grafo son capas, no rivales. El grafo corre dentro del harness y los loops son ciclos del grafo. Cuando algo falla, preguntate de qué capa es. Una herramienta que falta o un estado perdido es del harness, una respuesta cercana pero poco confiable necesita un loop con un control, y los pasos en mal orden son del grafo.</li><li>El grafo de mi agente investigador tiene una debilidad conocida. El planner escribe todas las preguntas antes de cualquier búsqueda, así que el segundo paso de una pregunta no puede usar lo que encontró el primero. Lo próximo que probaría es un cambio en el grafo, una arista que deje a cada pregunta ver lo encontrado antes.</li><li>Un grafo no necesita un framework. Mi orquestador es una clase corta de Python con un while. Los frameworks suman estado guardado, streaming y pausas para una persona.</li><li>Un grafo de trabajo no es un grafo de conocimiento. Sus nodos son pasos y sus aristas son flujo de control, no entidades y relaciones.</li></ul></div>
+        <h2>Referencias</h2><div><ol class="refs"><li><a href="https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/graph-flow.html" target="_blank" rel="noopener">Microsoft. GraphFlow (Workflows). AutoGen AgentChat documentation.</a></li><li><a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener">LangChain. LangGraph overview. LangGraph documentation.</a></li><li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Schluntz and Zhang (2024). Building effective agents. Anthropic Engineering.</a></li><li><a href="https://github.com/jpgg2105/research-agent/blob/main/src/research_agent/orchestrator.py" target="_blank" rel="noopener">García (2026). research-agent: orchestrator with a bounded research and critique loop.</a></li><li><a href="https://github.com/jpgg2105/agent-benchmark/blob/main/RESULTS.md" target="_blank" rel="noopener">García (2026). agent-benchmark: a multi-agent loop vs a single LLM call on 100 HotpotQA questions.</a></li></ol></div>
+        
+        <h2>Compartir</h2><div><div class="share">
+      <a class="btn line" href="https://x.com/intent/post?text=C%C3%B3mo%20funcionan%20los%20grafos%20de%20agentes%3A%20nodos%2C%20aristas%20y%20ciclos%20seguros%3A%20an%20animated%2C%20step-by-step%20explainer&amp;url=https%3A%2F%2Fgarciajp.com%2Fwriting%2Fhow-agent-graphs-work%2F" target="_blank" rel="noopener" data-ev="share/x/how-agent-graphs-work"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"></path></svg> Publicar en X</a>
+      <a class="btn line" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgarciajp.com%2Fwriting%2Fhow-agent-graphs-work%2F" target="_blank" rel="noopener" data-ev="share/linkedin/how-agent-graphs-work"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"></path></svg> Compartir en LinkedIn</a>
+      <button class="btn line" type="button" data-share="https://garciajp.com/writing/how-agent-graphs-work/" data-title="Cómo funcionan los grafos de agentes: nodos, aristas y ciclos seguros"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 9.4a3 3 0 0 0 4.3 0l2.2-2.2a3 3 0 0 0-4.3-4.3l-.9.9"></path><path d="M9.4 6.6a3 3 0 0 0-4.3 0L2.9 8.8a3 3 0 0 0 4.3 4.3l.9-.9"></path></svg> <span>Copiar link</span></button>
+    </div>
+    <p class="share-note">¿Se lo vas a explicar a una clase o a alguien nuevo del equipo? Mandale el link.</p></div>
+      </section>
+      
+      
+  <section class="cta" data-draw="" style="--stop:1.2s">
+    <h2><span class="word"><span class="reveal">Hablemos</span><span class="stop"></span></span></h2>
+    <p>¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.</p>
+    <div class="row"><a class="btn" href="mailto:jpgarcia2154@gmail.com">Escribime</a><a class="btn line" href="/es/resume/">Ver mi CV</a><a class="btn line" href="/es/book/">Agendar una llamada</a></div>
+    <div class="socials"><a href="https://github.com/jpgg2105" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/juan-pablo-garcia-guerrero" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/garciajpgg21" target="_blank" rel="noopener">X</a><a href="https://www.youtube.com/@JuanGarciaAI" target="_blank" rel="noopener">YouTube</a></div>
+  </section>
+    </div></main>
+<footer><div class="wrap"><span id="foot">© 2026 Juan Pablo García · San Juan, Argentina (UTC−3)</span><a id="footLang" hreflang="en" lang="en" href="/writing/how-agent-graphs-work/">Read in English</a><a id="footMail" href="mailto:jpgarcia2154@gmail.com">jpgarcia2154@gmail.com</a></div></footer>
+
+<!-- ===================== CONTENT =====================
+     Everything on the site comes from this JSON. Edit it, then run `python build.py`.
+     See README.md for what each field does. -->
+<script src="/assets/es.js?v=02ab2ae749"></script><script src="/assets/content.js?v=a84113edca"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="/assets/site.js?v=9b16c06b97"></script>
+</body>
+</html>

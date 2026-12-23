@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Contexto largo o RAG? Qué usan de verdad los modelos · Juan Pablo García</title>
+<link rel="alternate" hreflang="en" href="https://garciajp.com/writing/long-context-vs-rag/">
+<link rel="alternate" hreflang="es" href="https://garciajp.com/es/writing/long-context-vs-rag/">
+<meta name="description" content="Las ventanas de un millón de tokens no volvieron obsoleta la búsqueda. Dónde se pierden los modelos en un prompt largo, cuánto cuesta cada camino y cómo elegir.">
+<link rel="canonical" href="https://garciajp.com/es/writing/long-context-vs-rag/">
+<link rel="alternate" type="application/rss+xml" title="Juan Pablo García · Writing" href="/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Juan Pablo García">
+<meta property="og:url" content="https://garciajp.com/es/writing/long-context-vs-rag/">
+<meta property="og:title" content="¿Contexto largo o RAG? Qué usan de verdad los modelos · Juan Pablo García">
+<meta property="og:description" content="Las ventanas de un millón de tokens no volvieron obsoleta la búsqueda. Dónde se pierden los modelos en un prompt largo, cuánto cuesta cada camino y cómo elegir.">
+<meta property="og:image" content="https://garciajp.com/writing/long-context-vs-rag/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Long context or RAG? What models actually use, an animated explainer by Juan Pablo García">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://garciajp.com/writing/long-context-vs-rag/og.png">
+<meta name="author" content="Juan Pablo García">
+<meta name="msvalidate.01" content="DEC2476C7613BDF59BE67C7E9087EA30">
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "url": "https://garciajp.com/es/writing/long-context-vs-rag/", "headline": "¿Contexto largo o RAG? Qué usan de verdad los modelos", "description": "Las ventanas de un millón de tokens no volvieron obsoleta la búsqueda. Dónde se pierden los modelos en un prompt largo, cuánto cuesta cada camino y cómo elegir.", "datePublished": "2026-10-31", "author": {"@type": "Person", "@id": "https://garciajp.com/#person", "name": "Juan Pablo García", "url": "https://garciajp.com/", "image": "https://garciajp.com/og.png", "jobTitle": "Desarrollador de IA", "description": "Juan Pablo García, desarrollador de IA en Argentina. Construyo sistemas de RAG y agentes, y mido si funcionan.", "email": "mailto:jpgarcia2154@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "San Juan", "addressCountry": "AR"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Pennsylvania"}, {"@type": "CollegeOrUniversity", "name": "Universidad de Palermo"}], "worksFor": {"@type": "Organization", "name": "Nodos Hub"}, "knowsAbout": ["Retrieval-augmented generation", "Sistemas multiagente", "Evaluación de LLM", "Python", "FastAPI", "React", "PostgreSQL", "Vector search"], "knowsLanguage": ["es", "en"], "sameAs": ["https://github.com/jpgg2105", "https://www.linkedin.com/in/juan-pablo-garcia-guerrero", "https://x.com/garciajpgg21", "https://www.youtube.com/@JuanGarciaAI"]}, "genre": "Explicaciones", "citation": [{"@type": "CreativeWork", "name": "Liu et al. (2024). Lost in the Middle: How Language Models Use Long Contexts. TACL.", "url": "https://arxiv.org/abs/2307.03172"}, {"@type": "CreativeWork", "name": "Hsieh et al. (2024). RULER: What's the Real Context Size of Your Long-Context Language Models? COLM.", "url": "https://arxiv.org/abs/2404.06654"}, {"@type": "CreativeWork", "name": "Kamradt (2023). Needle In A Haystack: pressure testing LLMs.", "url": "https://github.com/gkamradt/LLMTest_NeedleInAHaystack"}, {"@type": "CreativeWork", "name": "Modarressi et al. (2025). NoLiMa: Long-Context Evaluation Beyond Literal Matching.", "url": "https://arxiv.org/abs/2502.05167"}, {"@type": "CreativeWork", "name": "Xu et al. (2024). Retrieval meets Long Context Large Language Models. ICLR.", "url": "https://arxiv.org/abs/2310.03025"}, {"@type": "CreativeWork", "name": "Li et al. (2024). Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach.", "url": "https://arxiv.org/abs/2407.16833"}], "inLanguage": "es"}]}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#122C4E">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/assets/site.css?v=b52f5be21d">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-nav>Juan Pablo García<span class="stop"></span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/es/" data-k="home">Inicio</a><a href="/es/projects/" data-k="projects">Proyectos</a><a href="/es/writing/" data-k="writing" aria-current="page">Artículos</a><a href="/es/resume/" data-k="resume">CV</a><a href="/es/about/" data-k="about">Sobre mí</a><a href="/es/book/" data-k="book">Contacto</a></nav>
+  </div>
+</header>
+
+<main class="wrap" id="view" tabindex="-1">
+    <div class="page">
+      <section class="head" data-draw="">
+        <div><a class="crumb" href="/es/writing/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg> Todos los artículos</a>
+        <div class="ex-meta"><span class="tag explainer">Explicacione</span><span>5 pasos, avanzá con el scroll</span></div>
+        <h1 class="long">¿Contexto largo o RAG? Qué usan de verdad los <span class="nb">modelos<span class="stop"></span></span></h1>
+        <p class="lede">Las ventanas de contexto pasaron de unos miles de tokens a cientos de miles, así que ¿para qué buscar? Porque un modelo que puede leer un prompt largo no lo usa todo por igual, y paga por cada token en cada pregunta. Avanzá con el scroll para ver qué muestran las investigaciones.</p></div>
+        <div class="plate" data-art="waves"><img src="/assets/art/waves.svg" alt="" width="640" height="640" aria-hidden="true"></div>
+      </section>
+      
+      <section class="build explainer" id="ex" data-scene="longctx" aria-label="¿Contexto largo o RAG? Qué usan de verdad los modelos, step by step">
+        <div class="build-track" style="height:450vh">
+          <div class="pin">
+            <ol class="steps"><li class="step on"><span class="n">1</span><h3>Dos formas de darle tus documentos a un modelo</h3><p>Con un modelo de contexto largo podés pegar todo en el prompt. Con RAG buscás los pocos pasajes que coinciden con la pregunta y mandás solo esos. Los dos responden con tus documentos, y se diferencian en cuánto tiene que leer el modelo.</p></li><li class="step"><span class="n">2</span><h3>La posición importa</h3><p>Los modelos no usan un contexto largo de forma pareja. En las pruebas de Liu et al. con 20 documentos en el prompt, el acierto fue mayor cuando la respuesta estaba en los primeros o los últimos y cayó en el medio, y para un modelo quedó por debajo de responder sin documentos.</p></li><li class="step"><span class="n">3</span><h3>El largo anunciado no es el largo útil</h3><p>Encontrar una frase plantada, la prueba de la “aguja en el pajar”, sigue siendo fácil para la mayoría de los modelos con textos largos. Las tareas que siguen o combinan muchos datos se degradan mucho antes. En RULER, solo cerca de la mitad de los modelos que decían aceptar 32K tokens o más rindió bien con 32K.</p></li><li class="step"><span class="n">4</span><h3>Costo y latencia</h3><p>Un prompt largo se vuelve a leer en cada pregunta. 150.000 tokens en lugar de 3.000 son 50 veces más entrada para pagar, un primer token más lento y una caché KV más grande. La caché de prompts abarata un prefijo repetido, no la primera lectura.</p></li><li class="step"><span class="n">5</span><h3>Cómo elegir</h3><p>El contexto largo sirve para un documento largo, un conjunto chico y fijo o tareas que necesitan todo el texto. RAG sirve para colecciones grandes o que cambian, respuestas con fuentes, control de acceso y presupuestos ajustados. Muchos sistemas los combinan, con una búsqueda generosa y un modelo de contexto largo que lee más de cada resultado.</p></li></ol>
+            <div class="screen" aria-hidden="true">
+              <div class="bar"><span class="file">¿Contexto largo o RAG? Qué usan de verdad los modelos</span><span class="sample">Ilustración</span></div>
+              <canvas width="612" height="538"></canvas>
+            </div>
+            <div class="ex-stills"><div class="ex-still"><h3>Dos formas de darle tus documentos a un modelo</h3><p>Con un modelo de contexto largo podés pegar todo en el prompt. Con RAG buscás los pocos pasajes que coinciden con la pregunta y mandás solo esos. Los dos responden con tus documentos, y se diferencian en cuánto tiene que leer el modelo.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>La posición importa</h3><p>Los modelos no usan un contexto largo de forma pareja. En las pruebas de Liu et al. con 20 documentos en el prompt, el acierto fue mayor cuando la respuesta estaba en los primeros o los últimos y cayó en el medio, y para un modelo quedó por debajo de responder sin documentos.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>El largo anunciado no es el largo útil</h3><p>Encontrar una frase plantada, la prueba de la “aguja en el pajar”, sigue siendo fácil para la mayoría de los modelos con textos largos. Las tareas que siguen o combinan muchos datos se degradan mucho antes. En RULER, solo cerca de la mitad de los modelos que decían aceptar 32K tokens o más rindió bien con 32K.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Costo y latencia</h3><p>Un prompt largo se vuelve a leer en cada pregunta. 150.000 tokens en lugar de 3.000 son 50 veces más entrada para pagar, un primer token más lento y una caché KV más grande. La caché de prompts abarata un prefijo repetido, no la primera lectura.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Cómo elegir</h3><p>El contexto largo sirve para un documento largo, un conjunto chico y fijo o tareas que necesitan todo el texto. RAG sirve para colecciones grandes o que cambian, respuestas con fuentes, control de acceso y presupuestos ajustados. Muchos sistemas los combinan, con una búsqueda generosa y un modelo de contexto largo que lee más de cada resultado.</p><canvas aria-hidden="true"></canvas></div></div>
+            <div class="progress"><i style="transform: scaleX(0);"></i></div>
+          </div>
+        </div>
+      </section>
+      <section class="cv">
+        <h2>En pocas palabras</h2><div><ul class="plain"><li>La búsqueda también ayuda a los modelos de contexto largo. Xu et al. (2024) vieron que un modelo de 4K con búsqueda era comparable a uno de 16K sin ella en sus tareas de contexto largo, con mucho menos cómputo, y que la búsqueda también mejoraba la ventana más grande.</li><li>Li et al. (2024) vieron que el contexto largo le gana a RAG en promedio con modelos fuertes, a un costo mucho mayor, y propusieron Self-Route, responder primero con los chunks recuperados y pasar al contexto completo solo cuando el modelo dice que no alcanzan.</li><li>Probá con tus propios documentos. Poné la respuesta a distintas profundidades y hacé preguntas que necesiten varios datos, no solo uno.</li><li>Los modelos más nuevos manejan mejor los prompts largos que los de estos papers, así que volvé a medir antes de confiar en cualquiera de los dos resultados.</li><li>Las curvas de la animación muestran la forma de los resultados publicados, no sus números exactos.</li></ul></div>
+        <h2>Referencias</h2><div><ol class="refs"><li><a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Liu et al. (2024). Lost in the Middle: How Language Models Use Long Contexts. TACL.</a></li><li><a href="https://arxiv.org/abs/2404.06654" target="_blank" rel="noopener">Hsieh et al. (2024). RULER: What's the Real Context Size of Your Long-Context Language Models? COLM.</a></li><li><a href="https://github.com/gkamradt/LLMTest_NeedleInAHaystack" target="_blank" rel="noopener">Kamradt (2023). Needle In A Haystack: pressure testing LLMs.</a></li><li><a href="https://arxiv.org/abs/2502.05167" target="_blank" rel="noopener">Modarressi et al. (2025). NoLiMa: Long-Context Evaluation Beyond Literal Matching.</a></li><li><a href="https://arxiv.org/abs/2310.03025" target="_blank" rel="noopener">Xu et al. (2024). Retrieval meets Long Context Large Language Models. ICLR.</a></li><li><a href="https://arxiv.org/abs/2407.16833" target="_blank" rel="noopener">Li et al. (2024). Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach.</a></li></ol></div>
+        
+        <h2>Compartir</h2><div><div class="share">
+      <a class="btn line" href="https://x.com/intent/post?text=%C2%BFContexto%20largo%20o%20RAG%3F%20Qu%C3%A9%20usan%20de%20verdad%20los%20modelos%3A%20an%20animated%2C%20step-by-step%20explainer&amp;url=https%3A%2F%2Fgarciajp.com%2Fwriting%2Flong-context-vs-rag%2F" target="_blank" rel="noopener" data-ev="share/x/long-context-vs-rag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"></path></svg> Publicar en X</a>
+      <a class="btn line" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgarciajp.com%2Fwriting%2Flong-context-vs-rag%2F" target="_blank" rel="noopener" data-ev="share/linkedin/long-context-vs-rag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"></path></svg> Compartir en LinkedIn</a>
+      <button class="btn line" type="button" data-share="https://garciajp.com/writing/long-context-vs-rag/" data-title="¿Contexto largo o RAG? Qué usan de verdad los modelos"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 9.4a3 3 0 0 0 4.3 0l2.2-2.2a3 3 0 0 0-4.3-4.3l-.9.9"></path><path d="M9.4 6.6a3 3 0 0 0-4.3 0L2.9 8.8a3 3 0 0 0 4.3 4.3l.9-.9"></path></svg> <span>Copiar link</span></button>
+    </div>
+    <p class="share-note">¿Se lo vas a explicar a una clase o a alguien nuevo del equipo? Mandale el link.</p></div>
+      </section>
+      
+      
+  <section class="cta" data-draw="" style="--stop:1.2s">
+    <h2><span class="word"><span class="reveal">Hablemos</span><span class="stop"></span></span></h2>
+    <p>¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.</p>
+    <div class="row"><a class="btn" href="mailto:jpgarcia2154@gmail.com">Escribime</a><a class="btn line" href="/es/resume/">Ver mi CV</a><a class="btn line" href="/es/book/">Agendar una llamada</a></div>
+    <div class="socials"><a href="https://github.com/jpgg2105" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/juan-pablo-garcia-guerrero" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/garciajpgg21" target="_blank" rel="noopener">X</a><a href="https://www.youtube.com/@JuanGarciaAI" target="_blank" rel="noopener">YouTube</a></div>
+  </section>
+    </div></main>
+<footer><div class="wrap"><span id="foot">© 2026 Juan Pablo García · San Juan, Argentina (UTC−3)</span><a id="footLang" hreflang="en" lang="en" href="/writing/long-context-vs-rag/">Read in English</a><a id="footMail" href="mailto:jpgarcia2154@gmail.com">jpgarcia2154@gmail.com</a></div></footer>
+
+<!-- ===================== CONTENT =====================
+     Everything on the site comes from this JSON. Edit it, then run `python build.py`.
+     See README.md for what each field does. -->
+<script src="/assets/es.js?v=02ab2ae749"></script><script src="/assets/content.js?v=a84113edca"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="/assets/site.js?v=9b16c06b97"></script>
+</body>
+</html>

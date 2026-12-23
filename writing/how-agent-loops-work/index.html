@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How agent loops work: the loops around the loop · Juan Pablo García</title>
+<link rel="alternate" hreflang="en" href="https://garciajp.com/writing/how-agent-loops-work/">
+<link rel="alternate" hreflang="es" href="https://garciajp.com/es/writing/how-agent-loops-work/">
 <meta name="description" content="Every agent runs a loop of model calls and tool calls. Loop engineering adds the loops around it: one that checks the work, one that starts runs, one that improves the agent, and rules for when each stops.">
 <link rel="canonical" href="https://garciajp.com/writing/how-agent-loops-work/">
 <link rel="alternate" type="application/rss+xml" title="Juan Pablo García · Writing" href="/feed.xml">
@@ -20,7 +22,7 @@
 <meta name="twitter:image" content="https://garciajp.com/writing/how-agent-loops-work/og.png">
 <meta name="author" content="Juan Pablo García">
 <meta name="msvalidate.01" content="DEC2476C7613BDF59BE67C7E9087EA30">
-<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "url": "https://garciajp.com/writing/how-agent-loops-work/", "headline": "How agent loops work: the loops around the loop", "description": "Every agent runs a loop of model calls and tool calls. Loop engineering adds the loops around it: one that checks the work, one that starts runs, one that improves the agent, and rules for when each stops.", "datePublished": "2026-11-06", "author": {"@type": "Person", "@id": "https://garciajp.com/#person", "name": "Juan Pablo García", "url": "https://garciajp.com/", "image": "https://garciajp.com/og.png", "jobTitle": "AI Developer", "description": "Juan Pablo García, AI developer in Argentina. I build RAG and agent systems and measure whether they work.", "email": "mailto:jpgarcia2154@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "San Juan", "addressCountry": "AR"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Pennsylvania"}, {"@type": "CollegeOrUniversity", "name": "Universidad de Palermo"}], "worksFor": {"@type": "Organization", "name": "Nodos Hub"}, "knowsAbout": ["Retrieval-augmented generation", "Multi-agent systems", "LLM evaluation", "Python", "FastAPI", "React", "PostgreSQL", "Vector search"], "knowsLanguage": ["es", "en"], "sameAs": ["https://github.com/jpgg2105", "https://www.linkedin.com/in/juan-pablo-garcia-guerrero", "https://x.com/garciajpgg21"]}, "genre": "Explainers", "citation": [{"@type": "CreativeWork", "name": "Runkle (2026). The Art of Loop Engineering. LangChain blog.", "url": "https://www.langchain.com/blog/the-art-of-loop-engineering"}, {"@type": "CreativeWork", "name": "Schluntz and Zhang (2024). Building effective agents. Anthropic Engineering.", "url": "https://www.anthropic.com/engineering/building-effective-agents"}, {"@type": "CreativeWork", "name": "OpenAI. Running agents: the agent loop and max_turns. OpenAI Agents SDK documentation.", "url": "https://openai.github.io/openai-agents-python/running_agents/"}, {"@type": "CreativeWork", "name": "Young (2025). Effective harnesses for long-running agents. Anthropic Engineering.", "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"}, {"@type": "CreativeWork", "name": "García (2026). agent-benchmark: a multi-agent loop vs a single LLM call on 100 HotpotQA questions.", "url": "https://github.com/jpgg2105/agent-benchmark/blob/main/RESULTS.md"}, {"@type": "CreativeWork", "name": "García (2026). research-agent: orchestrator with a bounded research and critique loop.", "url": "https://github.com/jpgg2105/research-agent/blob/main/src/research_agent/orchestrator.py"}]}]}</script>
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "url": "https://garciajp.com/writing/how-agent-loops-work/", "headline": "How agent loops work: the loops around the loop", "description": "Every agent runs a loop of model calls and tool calls. Loop engineering adds the loops around it: one that checks the work, one that starts runs, one that improves the agent, and rules for when each stops.", "datePublished": "2026-11-06", "author": {"@type": "Person", "@id": "https://garciajp.com/#person", "name": "Juan Pablo García", "url": "https://garciajp.com/", "image": "https://garciajp.com/og.png", "jobTitle": "AI Developer", "description": "Juan Pablo García, AI developer in Argentina. I build RAG and agent systems and measure whether they work.", "email": "mailto:jpgarcia2154@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "San Juan", "addressCountry": "AR"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Pennsylvania"}, {"@type": "CollegeOrUniversity", "name": "Universidad de Palermo"}], "worksFor": {"@type": "Organization", "name": "Nodos Hub"}, "knowsAbout": ["Retrieval-augmented generation", "Multi-agent systems", "LLM evaluation", "Python", "FastAPI", "React", "PostgreSQL", "Vector search"], "knowsLanguage": ["es", "en"], "sameAs": ["https://github.com/jpgg2105", "https://www.linkedin.com/in/juan-pablo-garcia-guerrero", "https://x.com/garciajpgg21", "https://www.youtube.com/@JuanGarciaAI"]}, "genre": "Explainers", "citation": [{"@type": "CreativeWork", "name": "Runkle (2026). The Art of Loop Engineering. LangChain blog.", "url": "https://www.langchain.com/blog/the-art-of-loop-engineering"}, {"@type": "CreativeWork", "name": "Schluntz and Zhang (2024). Building effective agents. Anthropic Engineering.", "url": "https://www.anthropic.com/engineering/building-effective-agents"}, {"@type": "CreativeWork", "name": "OpenAI. Running agents: the agent loop and max_turns. OpenAI Agents SDK documentation.", "url": "https://openai.github.io/openai-agents-python/running_agents/"}, {"@type": "CreativeWork", "name": "Young (2025). Effective harnesses for long-running agents. Anthropic Engineering.", "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"}, {"@type": "CreativeWork", "name": "García (2026). agent-benchmark: a multi-agent loop vs a single LLM call on 100 HotpotQA questions.", "url": "https://github.com/jpgg2105/agent-benchmark/blob/main/RESULTS.md"}, {"@type": "CreativeWork", "name": "García (2026). research-agent: orchestrator with a bounded research and critique loop.", "url": "https://github.com/jpgg2105/research-agent/blob/main/src/research_agent/orchestrator.py"}]}]}</script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#122C4E">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
@@ -29,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="/assets/site.css?v=68552337c6">
+<link rel="stylesheet" href="/assets/site.css?v=b52f5be21d">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -80,17 +82,17 @@
     <h2><span class="word"><span class="reveal">Talk</span><span class="stop"></span></span></h2>
     <p>Want to work together? Write to me and tell me what you're building.</p>
     <div class="row"><a class="btn" href="mailto:jpgarcia2154@gmail.com">Email me</a><a class="btn line" href="/resume/">Read my resume</a><a class="btn line" href="/book/">Schedule a call</a></div>
-    <div class="socials"><a href="https://github.com/jpgg2105" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/juan-pablo-garcia-guerrero" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/garciajpgg21" target="_blank" rel="noopener">X</a></div>
+    <div class="socials"><a href="https://github.com/jpgg2105" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/juan-pablo-garcia-guerrero" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/garciajpgg21" target="_blank" rel="noopener">X</a><a href="https://www.youtube.com/@JuanGarciaAI" target="_blank" rel="noopener">YouTube</a></div>
   </section>
     </div></main>
-<footer><div class="wrap"><span id="foot">© 2026 Juan Pablo García · San Juan, Argentina (UTC−3)</span><a id="footMail" href="mailto:jpgarcia2154@gmail.com">jpgarcia2154@gmail.com</a></div></footer>
+<footer><div class="wrap"><span id="foot">© 2026 Juan Pablo García · San Juan, Argentina (UTC−3)</span><a id="footLang" hreflang="es" lang="es" href="/es/writing/how-agent-loops-work/">Leer en Español</a><a id="footMail" href="mailto:jpgarcia2154@gmail.com">jpgarcia2154@gmail.com</a></div></footer>
 
 <!-- ===================== CONTENT =====================
      Everything on the site comes from this JSON. Edit it, then run `python build.py`.
      See README.md for what each field does. -->
-<script src="/assets/content.js?v=6cf6ac101b"></script>
+<script src="/assets/content.js?v=a84113edca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=4569e3882a"></script>
+<script src="/assets/site.js?v=9b16c06b97"></script>
 </body>
 </html>

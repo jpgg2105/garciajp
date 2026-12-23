@@ -3,11 +3,11 @@
 > AI developer who builds RAG pipelines and multi-agent systems and measures whether they actually work. I've built products end to end as the only developer and run a production dashboard for hundreds of schools. Studying AI Engineering at Universidad de Palermo, after a year as an exchange student at the University of Pennsylvania. Available now for full-time remote roles; based in Argentina (UTC−3), English C2.
 
 Contact: jpgarcia2154@gmail.com · Book a call: https://garciajp.com/book/ · Resume (PDF): https://garciajp.com/resume.pdf
-Profiles: https://github.com/jpgg2105 · https://www.linkedin.com/in/juan-pablo-garcia-guerrero · https://x.com/garciajpgg21
+Profiles: https://github.com/jpgg2105 · https://www.linkedin.com/in/juan-pablo-garcia-guerrero · https://x.com/garciajpgg21 · https://www.youtube.com/@JuanGarciaAI
 
 ## Main pages
 - [Projects](https://garciajp.com/projects/): client work and personal projects, each with the problem, the system and the result
-- [About](https://garciajp.com/about/): why I do this, how a project runs, what I build, and the stack
+- [About](https://garciajp.com/about/): why AI, how I build and measure, the stack, what I can do for you, and how a project runs
 - [Resume](https://garciajp.com/resume/): experience, education and skills
 - [Inicio en español](https://garciajp.com/es/): the home page in Spanish
 

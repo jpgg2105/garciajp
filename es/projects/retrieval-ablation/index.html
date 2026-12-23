@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ablación de la búsqueda de mi pipeline de RAG · Juan Pablo García</title>
+<link rel="alternate" hreflang="en" href="https://garciajp.com/projects/retrieval-ablation/">
+<link rel="alternate" hreflang="es" href="https://garciajp.com/es/projects/retrieval-ablation/">
+<meta name="description" content="Medí cada etapa de la búsqueda de mi servicio de RAG con 1.008 preguntas etiquetadas. La mejora más grande fue corregir una línea del tokenizer. La fusión solo ayudó cuando BM25 ya estaba arreglado, y el reranker se llevaba más del 95% del tiempo de cada consulta.">
+<link rel="canonical" href="https://garciajp.com/es/projects/retrieval-ablation/">
+<link rel="alternate" type="application/rss+xml" title="Juan Pablo García · Writing" href="/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juan Pablo García">
+<meta property="og:url" content="https://garciajp.com/es/projects/retrieval-ablation/">
+<meta property="og:title" content="Ablación de la búsqueda de mi pipeline de RAG · Juan Pablo García">
+<meta property="og:description" content="Medí cada etapa de la búsqueda de mi servicio de RAG con 1.008 preguntas etiquetadas. La mejora más grande fue corregir una línea del tokenizer. La fusión solo ayudó cuando BM25 ya estaba arreglado, y el reranker se llevaba más del 95% del tiempo de cada consulta.">
+<meta property="og:image" content="https://garciajp.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Juan Pablo García, AI developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://garciajp.com/og.png">
+<meta name="author" content="Juan Pablo García">
+<meta name="msvalidate.01" content="DEC2476C7613BDF59BE67C7E9087EA30">
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareSourceCode", "url": "https://garciajp.com/es/projects/retrieval-ablation/", "name": "Ablación de la búsqueda de mi pipeline de RAG", "description": "Medí cada etapa de la búsqueda de mi servicio de RAG con 1.008 preguntas etiquetadas. La mejora más grande fue corregir una línea del tokenizer. La fusión solo ayudó cuando BM25 ya estaba arreglado, y el reranker se llevaba más del 95% del tiempo de cada consulta.", "author": {"@type": "Person", "@id": "https://garciajp.com/#person", "name": "Juan Pablo García", "url": "https://garciajp.com/", "image": "https://garciajp.com/og.png", "jobTitle": "Desarrollador de IA", "description": "Juan Pablo García, desarrollador de IA en Argentina. Construyo sistemas de RAG y agentes, y mido si funcionan.", "email": "mailto:jpgarcia2154@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "San Juan", "addressCountry": "AR"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Pennsylvania"}, {"@type": "CollegeOrUniversity", "name": "Universidad de Palermo"}], "worksFor": {"@type": "Organization", "name": "Nodos Hub"}, "knowsAbout": ["Retrieval-augmented generation", "Sistemas multiagente", "Evaluación de LLM", "Python", "FastAPI", "React", "PostgreSQL", "Vector search"], "knowsLanguage": ["es", "en"], "sameAs": ["https://github.com/jpgg2105", "https://www.linkedin.com/in/juan-pablo-garcia-guerrero", "https://x.com/garciajpgg21", "https://www.youtube.com/@JuanGarciaAI"]}, "keywords": "Python, sentence-transformers, BM25, PyTorch, BEIR, pytest, GitHub Actions", "codeRepository": "https://github.com/jpgg2105/retrieval-ablation", "inLanguage": "es"}]}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#122C4E">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/assets/site.css?v=b52f5be21d">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-nav>Juan Pablo García<span class="stop"></span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/es/" data-k="home">Inicio</a><a href="/es/projects/" data-k="projects" aria-current="page">Proyectos</a><a href="/es/writing/" data-k="writing">Artículos</a><a href="/es/resume/" data-k="resume">CV</a><a href="/es/about/" data-k="about">Sobre mí</a><a href="/es/book/" data-k="book">Contacto</a></nav>
+  </div>
+</header>
+
+<main class="wrap" id="view" tabindex="-1">
+    <div class="page">
+      <section class="head" data-draw=""><div>
+        <a class="crumb" href="/es/projects/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg> Todos los proyectos</a>
+        <h1><span class="label">Ablación de la búsqueda de mi pipeline de RAG<i>2</i></span><span class="word"><span class="reveal">Recall</span><span class="stop"></span></span></h1>
+        <p class="lede">Medí cada etapa de la búsqueda de mi servicio de RAG con 1.008 preguntas etiquetadas. La mejora más grande fue corregir una línea del tokenizer. La fusión solo ayudó cuando BM25 ya estaba arreglado, y el reranker se llevaba más del 95% del tiempo de cada consulta.</p>
+        <div class="facts"><span><b>Proyecto personal</b></span><span>Autor</span><span class="num">2026</span></div>
+        <div class="row"><a class="btn line" href="https://github.com/jpgg2105/retrieval-ablation" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"></path></svg> Ver el código</a></div>
+      </div><div class="plate" data-art="tokens"><img src="/assets/art/tokens.svg" alt="Filas de tokens grabadas, con uno marcado" width="640" height="640"></div></section>
+      <section class="tour"><h2 class="chapter">Miralo funcionar</h2>
+      <section class="build explainer" id="ex" data-scene="retrieval" aria-label="Ablación de la búsqueda de mi pipeline de RAG, step by step">
+        <div class="build-track" style="height:450vh">
+          <div class="pin">
+            <ol class="steps"><li class="step on"><span class="n">1</span><h3>El pipeline que probé</h3><p>La búsqueda por palabras y la búsqueda por vectores encuentran candidatos, la fusión de rankings los combina y un cross-encoder reordena la lista. Medí cada etapa por separado.</p></li><li class="step"><span class="n">2</span><h3>El bug del tokenizer</h3><p>Producción separaba por espacios, así que “HTTPException,” nunca coincidía con “HTTPException”. Corregirlo llevó a BM25 del 55% al 78% de recall@5.</p></li><li class="step"><span class="n">3</span><h3>La fusión necesita dos listas buenas</h3><p>Con la lista de palabras rota, la fusión bajaba buenos resultados de los vectores, y la híbrida nunca les ganó a los vectores densos de forma significativa. Con la lista corregida ayudó en los primeros 10 resultados, no en los primeros 5.</p></li><li class="step"><span class="n">4</span><h3>Lo que cuesta el reranker</h3><p>Mejoró mucho más el orden que el recall, y se llevó casi todo el tiempo de la consulta en CPU.</p></li><li class="step"><span class="n">5</span><h3>Tamaño de los chunks</h3><p>Los chunks de 512 tokens no entraban en los 256 que lee el modelo de embeddings. Los más chicos rindieron mejor, dentro del ruido con 60 preguntas.</p></li></ol>
+            <div class="screen" aria-hidden="true">
+              <div class="bar"><span class="file">Ablación de la búsqueda de mi pipeline de RAG</span><span class="sample">Ilustración</span></div>
+              <canvas width="612" height="538"></canvas>
+            </div>
+            <div class="ex-stills"><div class="ex-still"><h3>El pipeline que probé</h3><p>La búsqueda por palabras y la búsqueda por vectores encuentran candidatos, la fusión de rankings los combina y un cross-encoder reordena la lista. Medí cada etapa por separado.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>El bug del tokenizer</h3><p>Producción separaba por espacios, así que “HTTPException,” nunca coincidía con “HTTPException”. Corregirlo llevó a BM25 del 55% al 78% de recall@5.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>La fusión necesita dos listas buenas</h3><p>Con la lista de palabras rota, la fusión bajaba buenos resultados de los vectores, y la híbrida nunca les ganó a los vectores densos de forma significativa. Con la lista corregida ayudó en los primeros 10 resultados, no en los primeros 5.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Lo que cuesta el reranker</h3><p>Mejoró mucho más el orden que el recall, y se llevó casi todo el tiempo de la consulta en CPU.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Tamaño de los chunks</h3><p>Los chunks de 512 tokens no entraban en los 256 que lee el modelo de embeddings. Los más chicos rindieron mejor, dentro del ruido con 60 preguntas.</p><canvas aria-hidden="true"></canvas></div></div>
+            <div class="progress"><i style="transform: scaleX(0);"></i></div>
+          </div>
+        </div>
+      </section></section>
+      <section class="cv">
+        <h2>Problema</h2><div><p class="lede">Mi servicio de RAG usaba lo que recomienda la mayoría de las guías, BM25, vectores densos, fusión de rankings y un reranker cross-encoder. Su README decía que cada pieza ayudaba, pero nada de eso estaba medido.</p></div>
+        <h2>Solución</h2><div><p style="max-width:62ch">Reconstruí la búsqueda en memoria con la configuración exacta de producción y corrí todas las combinaciones sobre 60 preguntas que escribí de la documentación de FastAPI y dos benchmarks públicos, con comparaciones apareadas, intervalos, latencia por etapa e hipótesis escritas antes de correr.</p></div>
+        <h2>Arquitectura</h2><div><div class="flows"><div><h3 class="flow-title">Qué se comparó</h3><ol class="flow"><li><div class="node">BM25<small>como en producción, y corregido</small></div></li><li><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span><div class="node">Vectores densos<small>embeddings de MiniLM</small></div></li><li><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span><div class="node">Híbrida<small>las dos, combinadas con RRF</small></div></li><li><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span><div class="node">+ Reranker<small>un cross-encoder encima</small></div></li></ol></div><div><h3 class="flow-title">Cómo se midió</h3><ol class="flow"><li><div class="node">1.008 preguntas<small>60 escritas + 2 benchmarks</small></div></li><li><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span><div class="node">Recall, nDCG, MRR<small>con intervalos del 95%</small></div></li><li><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span><div class="node">Latencia por etapa<small>en la CPU de una notebook</small></div></li></ol></div></div><ul class="notes" style="margin-top:22px"><li>Producción separaba el texto por espacios, así que la puntuación quedaba pegada a las palabras. Separar por caracteres de palabra subió el recall@5 de BM25 del 55% al 78%, y a 30 de 30 en las preguntas con un término exacto.</li><li>Con el tokenizer original, la búsqueda híbrida nunca fue significativamente mejor que los vectores densos solos, y en FiQA fue 3 puntos peor.</li><li>El reranker subió el nDCG@10 entre 4 y 12 puntos pero el recall@10 apenas unos 2, y reordenar 10 candidatos en lugar de 20 redujo su tiempo a la mitad con la misma calidad.</li><li>Las tres primeras correcciones (tokenizer, 10 candidatos para el reranker y un índice BM25 que se arma una sola vez) ya están en el servicio.</li></ul></div>
+        <h2>Tecnologías</h2><div><div class="chips"><span class="chip prod">Python</span><span class="chip prod">sentence-transformers</span><span class="chip prod">BM25</span><span class="chip prod">PyTorch</span><span class="chip prod">BEIR</span><span class="chip prod">pytest</span><span class="chip prod">GitHub Actions</span></div></div>
+        <h2>Resultado</h2><div><p class="lede">El mejor cambio fue corregir una línea del tokenizer, que llevó el recall@5 de BM25 del 55% al 78%. Con eso, la búsqueda híbrida con reranking llegó al 90% de recall@5 en las preguntas de FastAPI (producción tenía 87%). El detalle está en <a href="/es/writing/does-hybrid-search-pay-for-itself/">¿Valen la pena la búsqueda híbrida y el reranking? Medí mi pipeline de RAG</a></p></div>
+      </section>
+      <nav class="pnext" aria-label="Más proyectos">
+        <a href="/es/projects/research-agent/"><span>Anterior</span><b>Un agente investigador con su propio benchmark</b></a>
+        <a class="next" href="/es/projects/agent-injection-lab/"><span>Siguiente</span><b>Laboratorio de prompt injection</b></a>
+      </nav>
+      
+  <section class="cta" data-draw="" style="--stop:1.2s">
+    <h2><span class="word"><span class="reveal">Hablemos</span><span class="stop"></span></span></h2>
+    <p>¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.</p>
+    <div class="row"><a class="btn" href="mailto:jpgarcia2154@gmail.com">Escribime</a><a class="btn line" href="/es/resume/">Ver mi CV</a><a class="btn line" href="/es/book/">Agendar una llamada</a></div>
+    <div class="socials"><a href="https://github.com/jpgg2105" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/juan-pablo-garcia-guerrero" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/garciajpgg21" target="_blank" rel="noopener">X</a><a href="https://www.youtube.com/@JuanGarciaAI" target="_blank" rel="noopener">YouTube</a></div>
+  </section>
+    </div></main>
+<footer><div class="wrap"><span id="foot">© 2026 Juan Pablo García · San Juan, Argentina (UTC−3)</span><a id="footLang" hreflang="en" lang="en" href="/projects/retrieval-ablation/">Read in English</a><a id="footMail" href="mailto:jpgarcia2154@gmail.com">jpgarcia2154@gmail.com</a></div></footer>
+
+<!-- ===================== CONTENT =====================
+     Everything on the site comes from this JSON. Edit it, then run `python build.py`.
+     See README.md for what each field does. -->
+<script src="/assets/es.js?v=02ab2ae749"></script><script src="/assets/content.js?v=a84113edca"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="/assets/site.js?v=9b16c06b97"></script>
+</body>
+</html>

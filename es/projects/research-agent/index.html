@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un agente investigador con su propio benchmark · Juan Pablo García</title>
+<link rel="alternate" hreflang="en" href="https://garciajp.com/projects/research-agent/">
+<link rel="alternate" hreflang="es" href="https://garciajp.com/es/projects/research-agent/">
+<meta name="description" content="Un servicio de RAG, un loop de cuatro agentes que investiga y un benchmark que prueba si el loop le gana a una sola llamada al LLM. En 100 preguntas de varios pasos acertó el 86% contra el 78% de una sola llamada con las mismas instrucciones, y el 90% contra el 72% en las que necesitan otra búsqueda.">
+<link rel="canonical" href="https://garciajp.com/es/projects/research-agent/">
+<link rel="alternate" type="application/rss+xml" title="Juan Pablo García · Writing" href="/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juan Pablo García">
+<meta property="og:url" content="https://garciajp.com/es/projects/research-agent/">
+<meta property="og:title" content="Un agente investigador con su propio benchmark · Juan Pablo García">
+<meta property="og:description" content="Un servicio de RAG, un loop de cuatro agentes que investiga y un benchmark que prueba si el loop le gana a una sola llamada al LLM. En 100 preguntas de varios pasos acertó el 86% contra el 78% de una sola llamada con las mismas instrucciones, y el 90% contra el 72% en las que necesitan otra búsqueda.">
+<meta property="og:image" content="https://garciajp.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Juan Pablo García, AI developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://garciajp.com/og.png">
+<meta name="author" content="Juan Pablo García">
+<meta name="msvalidate.01" content="DEC2476C7613BDF59BE67C7E9087EA30">
+<script type="application/ld+json" id="ld">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareSourceCode", "url": "https://garciajp.com/es/projects/research-agent/", "name": "Un agente investigador con su propio benchmark", "description": "Un servicio de RAG, un loop de cuatro agentes que investiga y un benchmark que prueba si el loop le gana a una sola llamada al LLM. En 100 preguntas de varios pasos acertó el 86% contra el 78% de una sola llamada con las mismas instrucciones, y el 90% contra el 72% en las que necesitan otra búsqueda.", "author": {"@type": "Person", "@id": "https://garciajp.com/#person", "name": "Juan Pablo García", "url": "https://garciajp.com/", "image": "https://garciajp.com/og.png", "jobTitle": "Desarrollador de IA", "description": "Juan Pablo García, desarrollador de IA en Argentina. Construyo sistemas de RAG y agentes, y mido si funcionan.", "email": "mailto:jpgarcia2154@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "San Juan", "addressRegion": "San Juan", "addressCountry": "AR"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Pennsylvania"}, {"@type": "CollegeOrUniversity", "name": "Universidad de Palermo"}], "worksFor": {"@type": "Organization", "name": "Nodos Hub"}, "knowsAbout": ["Retrieval-augmented generation", "Sistemas multiagente", "Evaluación de LLM", "Python", "FastAPI", "React", "PostgreSQL", "Vector search"], "knowsLanguage": ["es", "en"], "sameAs": ["https://github.com/jpgg2105", "https://www.linkedin.com/in/juan-pablo-garcia-guerrero", "https://x.com/garciajpgg21", "https://www.youtube.com/@JuanGarciaAI"]}, "keywords": "Python, FastAPI, React, Docker, GitHub Actions, pytest", "codeRepository": "https://github.com/jpgg2105/research-agent", "inLanguage": "es"}]}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#122C4E">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/assets/site.css?v=b52f5be21d">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-nav>Juan Pablo García<span class="stop"></span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/es/" data-k="home">Inicio</a><a href="/es/projects/" data-k="projects" aria-current="page">Proyectos</a><a href="/es/writing/" data-k="writing">Artículos</a><a href="/es/resume/" data-k="resume">CV</a><a href="/es/about/" data-k="about">Sobre mí</a><a href="/es/book/" data-k="book">Contacto</a></nav>
+  </div>
+</header>
+
+<main class="wrap" id="view" tabindex="-1">
+    <div class="page">
+      <section class="head" data-draw=""><div>
+        <a class="crumb" href="/es/projects/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg> Todos los proyectos</a>
+        <h1><span class="label">Un agente investigador con su propio benchmark<i>1</i></span><span class="word"><span class="reveal">Agentes</span><span class="stop"></span></span></h1>
+        <p class="lede">Un servicio de RAG, un loop de cuatro agentes que investiga y un benchmark que prueba si el loop le gana a una sola llamada al LLM. En 100 preguntas de varios pasos acertó el 86% contra el 78% de una sola llamada con las mismas instrucciones, y el 90% contra el 72% en las que necesitan otra búsqueda.</p>
+        <div class="facts"><span><b>Proyecto personal</b></span><span>Autor</span><span class="num">2026</span></div>
+        <div class="row"><a class="btn line" href="https://github.com/jpgg2105/research-agent" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"></path></svg> research-agent</a><a class="btn line" href="https://github.com/jpgg2105/agent-benchmark" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"></path></svg> agent-benchmark</a><a class="btn line" href="https://github.com/jpgg2105/ai-document-analyst" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"></path></svg> ai-document-analyst</a></div>
+      </div><div class="plate" data-art="dag"><img src="/assets/art/dag.svg" alt="Un grafo de agentes grabado, con el camino de una pregunta marcado" width="640" height="640"></div></section>
+      <section class="tour"><h2 class="chapter">Miralo funcionar</h2>
+      <section class="build explainer" id="ex" data-scene="proj_research" aria-label="Un agente investigador con su propio benchmark, step by step">
+        <div class="build-track" style="height:450vh">
+          <div class="pin">
+            <ol class="steps"><li class="step on"><span class="n">1</span><h3>Una pregunta, dos rivales</h3><p>El proyecto se hace una pregunta simple. Ante las mismas preguntas, ¿un loop de cuatro agentes responde mejor que una sola llamada al LLM?</p></li><li class="step"><span class="n">2</span><h3>El servicio de RAG encuentra la evidencia</h3><p>ai-document-analyst busca por palabras (BM25) y por significado (vectores densos), junta los candidatos y los reordena con un cross-encoder.</p></li><li class="step"><span class="n">3</span><h3>Cuatro roles trabajan en un loop</h3><p>Un planner planifica la investigación, un researcher junta evidencia con una herramienta de búsqueda (el servicio de RAG en el sistema completo, un índice BM25 local en el benchmark), un critic revisa lo encontrado, dice qué falta y repregunta, y un synthesizer escribe la respuesta.</p></li><li class="step"><span class="n">4</span><h3>El benchmark corre los dos</h3><p>agent-benchmark manda las mismas preguntas al loop de agentes y a una sola llamada, los dos buscando en el mismo índice BM25 local, y evalúa todas las respuestas igual. En 100 preguntas de varios pasos de HotpotQA el loop acertó el 86% y la llamada única el 78%, con toda la mejora en las que necesitan otra búsqueda.</p></li><li class="step"><span class="n">5</span><h3>Cualquiera puede repetirlo</h3><p>La integración continua y los tests corren sin claves de API, así que cualquiera puede clonar el proyecto y reproducirlo.</p></li></ol>
+            <div class="screen" aria-hidden="true">
+              <div class="bar"><span class="file">Un agente investigador con su propio benchmark</span><span class="sample">Ilustración</span></div>
+              <canvas width="612" height="538"></canvas>
+            </div>
+            <div class="ex-stills"><div class="ex-still"><h3>Una pregunta, dos rivales</h3><p>El proyecto se hace una pregunta simple. Ante las mismas preguntas, ¿un loop de cuatro agentes responde mejor que una sola llamada al LLM?</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>El servicio de RAG encuentra la evidencia</h3><p>ai-document-analyst busca por palabras (BM25) y por significado (vectores densos), junta los candidatos y los reordena con un cross-encoder.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Cuatro roles trabajan en un loop</h3><p>Un planner planifica la investigación, un researcher junta evidencia con una herramienta de búsqueda (el servicio de RAG en el sistema completo, un índice BM25 local en el benchmark), un critic revisa lo encontrado, dice qué falta y repregunta, y un synthesizer escribe la respuesta.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>El benchmark corre los dos</h3><p>agent-benchmark manda las mismas preguntas al loop de agentes y a una sola llamada, los dos buscando en el mismo índice BM25 local, y evalúa todas las respuestas igual. En 100 preguntas de varios pasos de HotpotQA el loop acertó el 86% y la llamada única el 78%, con toda la mejora en las que necesitan otra búsqueda.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Cualquiera puede repetirlo</h3><p>La integración continua y los tests corren sin claves de API, así que cualquiera puede clonar el proyecto y reproducirlo.</p><canvas aria-hidden="true"></canvas></div></div>
+            <div class="progress"><i style="transform: scaleX(0);"></i></div>
+          </div>
+        </div>
+      </section></section>
+      <section class="cv">
+        <h2>Problema</h2><div><p class="lede">Es fácil hacer una demo de un sistema multiagente. Yo quería saber si un loop de varios agentes de verdad le gana a una sola llamada al LLM en las mismas preguntas.</p></div>
+        <h2>Solución</h2><div><p style="max-width:62ch">Son tres partes que se apoyan entre sí. ai-document-analyst es un servicio de RAG con búsqueda híbrida, research-agent es un agente de cuatro roles que lo usa como herramienta, y agent-benchmark corre el agente y una sola llamada sobre las mismas preguntas. En el benchmark los dos buscan en el mismo índice BM25 local armado con los párrafos de HotpotQA, así la comparación aísla el loop de agentes del servicio de RAG.</p></div>
+        <h2>Arquitectura</h2><div><div class="flows"><div><h3 class="flow-title">El loop de agentes</h3><ol class="flow"><li><div class="node">Pregunta</div></li><li><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span><div class="node">Planner<small>Planifica la investigación</small></div></li><li><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span><div class="node">Researcher<small>Usa una herramienta de búsqueda</small></div></li><li><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span><div class="node">Critic<small>Encuentra huecos y repregunta</small></div></li><li><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span><div class="node">Synthesizer<small>Escribe la respuesta final</small></div></li></ol></div><div><h3 class="flow-title">Dentro del servicio de RAG</h3><ol class="flow"><li><div class="node">BM25<small>Coincidencia de palabras</small></div></li><li><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span><div class="node">Vectores densos<small>Coincidencia de significado</small></div></li><li><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span><div class="node">Cross-encoder<small>Reordena los resultados combinados</small></div></li></ol></div></div><ul class="notes" style="margin-top:22px"><li>Toda la mejora está en las preguntas puente (del 72% al 90%), donde una búsqueda encuentra solo uno de los dos datos que hacen falta. En las de comparación, una sola llamada rinde igual.</li><li>Una ablación posterior del servicio de RAG mostró que el punto débil era el tokenizer de BM25. Separar por caracteres de palabra subió el recall@5 de la búsqueda por palabras del 55% al 78%. El detalle está en <a href="/es/writing/does-hybrid-search-pay-for-itself/">¿Valen la pena la búsqueda híbrida y el reranking? Medí mi pipeline de RAG</a></li><li>El benchmark corre el loop de agentes y una sola llamada sobre las mismas preguntas.</li><li>La integración continua y los tests corren sin claves de API, así que cualquiera puede reproducirlo.</li></ul></div>
+        <h2>Tecnologías</h2><div><div class="chips"><span class="chip prod">Python</span><span class="chip prod">FastAPI</span><span class="chip prod">React</span><span class="chip prod">Docker</span><span class="chip prod">GitHub Actions</span><span class="chip prod">pytest</span></div></div>
+        <h2>Resultado</h2><div><p class="lede">En 100 preguntas de varios pasos de HotpotQA, con el mismo modelo, el mismo índice y las mismas reglas en el prompt, el agente acertó el 86% contra el 78% de una sola llamada (+8 puntos, IC del 95% de 0 a +17), con unas 6 veces más llamadas al LLM. En las preguntas puente, que necesitan otra búsqueda, fue 90% contra 72% (+18, IC del 95% de +6 a +30). La primera corrida había dado 86% contra 74%, pero solo a la llamada única le habíamos dicho que podía rendirse, y repetirla con prompts iguales lo corrigió. Un segundo evaluador, un LLM de otra familia que corrigió a ciegas, coincidió con el automático en 39 de 40 respuestas. El detalle está en <a href="/es/writing/does-an-agent-beat-a-single-llm-call/">¿Un loop de cuatro agentes le gana a una sola llamada al LLM? Lo medí</a></p></div>
+      </section>
+      <nav class="pnext" aria-label="Más proyectos">
+        
+        <a class="next" href="/es/projects/retrieval-ablation/"><span>Siguiente</span><b>Ablación de la búsqueda de mi pipeline de RAG</b></a>
+      </nav>
+      
+  <section class="cta" data-draw="" style="--stop:1.2s">
+    <h2><span class="word"><span class="reveal">Hablemos</span><span class="stop"></span></span></h2>
+    <p>¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.</p>
+    <div class="row"><a class="btn" href="mailto:jpgarcia2154@gmail.com">Escribime</a><a class="btn line" href="/es/resume/">Ver mi CV</a><a class="btn line" href="/es/book/">Agendar una llamada</a></div>
+    <div class="socials"><a href="https://github.com/jpgg2105" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/juan-pablo-garcia-guerrero" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/garciajpgg21" target="_blank" rel="noopener">X</a><a href="https://www.youtube.com/@JuanGarciaAI" target="_blank" rel="noopener">YouTube</a></div>
+  </section>
+    </div></main>
+<footer><div class="wrap"><span id="foot">© 2026 Juan Pablo García · San Juan, Argentina (UTC−3)</span><a id="footLang" hreflang="en" lang="en" href="/projects/research-agent/">Read in English</a><a id="footMail" href="mailto:jpgarcia2154@gmail.com">jpgarcia2154@gmail.com</a></div></footer>
+
+<!-- ===================== CONTENT =====================
+     Everything on the site comes from this JSON. Edit it, then run `python build.py`.
+     See README.md for what each field does. -->
+<script src="/assets/es.js?v=02ab2ae749"></script><script src="/assets/content.js?v=a84113edca"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="/assets/site.js?v=9b16c06b97"></script>
+</body>
+</html>
