@@ -3542,7 +3542,7 @@ const projRow = (p, i) => `
     <div><h3><span class="label">${esc((T.labels || {})[p.slug] || p.label)}<i>${i + 1}</i></span>${wordHTML(p.word)}</h3><p>${esc((T.summaries || {})[p.slug] || p.summary)}</p><p class="meta">${esc(p.client)} · ${esc(p.when)}</p><span class="more-link">${T.read}</span></div>
     ${plate(p.art, ART_ALT[p.art])}
   </a>`;
-const tagHTML = k => `<span class="tag ${k}">${esc(SITE.labels[k].replace(/s$/,""))}</span>`;
+const tagHTML = k => `<span class="tag ${k}">${esc(SITE.labels[k].replace(/iones$/, "ión").replace(/s$/, ""))}</span>`;
 const rankOf = p => { const i = (SITE.writingOrder || []).indexOf(p.slug); return i < 0 ? 999 : i; };
 const sorted = () => [...SITE.posts].filter(p => !p.notes).sort((a,b) => rankOf(a) - rankOf(b) || b.date.localeCompare(a.date));
 const otherNotes = () => [...SITE.posts].filter(p => p.notes).sort((a,b) => b.date.localeCompare(a.date));
