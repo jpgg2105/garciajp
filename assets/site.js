@@ -68,6 +68,7 @@ const ICONS = {
   github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
   linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>',
   x: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg>',
+  youtube: '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M4.2 4.4C6.4 4 9 3.9 12 3.9s5.6.1 7.8.5c1.7.3 2.8 1.4 3.1 3 .3 1.4.4 2.9.4 4.6s-.1 3.200-.4 4.600c-.3 1.600-1.400 2.700-3.100 3-2.200.4-4.800.5-7.800.5s-5.600-.1-7.800-.5c-1.700-.3-2.800-1.400-3.100-3C.8 15.200.7 13.700.7 12s.1-3.200.4-4.600c.3-1.600 1.400-2.700 3.100-3Zm5.300 3.800v7.600l6.600-3.800-6.600-3.800Z"/></svg>',
   arrow: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
   ext: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12"/></svg>',
   mail: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg>',
@@ -169,7 +170,8 @@ const HOME = {
     chartAlt:"Respuestas correctas. Todas las preguntas: una llamada 78%, loop de agentes 86%. Preguntas que necesitan otra búsqueda: una llamada 72%, loop de agentes 90%.",
     chartNote:"Rayado es una sola llamada al LLM y sólido es el loop de agentes. Mismo modelo, mismo índice de búsqueda y mismas reglas en el prompt. En total +8 puntos, con un intervalo del 95% de 0 a +17, y unas seis veces más llamadas.",
     code:"Cada número viene con su intervalo", codeNote:"De agent-benchmark, sin las anotaciones de tipos. Vuelve a sortear las preguntas 2.000 veces y se queda con el 95% central de los promedios.",
-    writing:"Artículos recientes", allWriting:"Todos los artículos", about:"¿Por qué IA?", aboutLink:"Más sobre mí",
+    writing:"Artículos recientes", allWriting:"Todos los artículos", about:"",   // the story is only on the English pages
+    
     sample:"Datos de ejemplo", real:"Corrida real", run:"Corrida del agente", runNote:"una pregunta real del benchmark · 5 llamadas", runScore:"correctas en 100 preguntas contra 78%",
     agents:[["Planner","Divide la pregunta en 2 más chicas"],["Researcher","¿Dónde estuvo preso Penn? Torre de Londres"],["Researcher","¿Cuándo dejó de ser cárcel? 1952"],["Critic","Alcanza con esto, no hace falta otra ronda"],["Synthesizer","Respondió 1952, correcto"]], call:"1 llamada",
     live:"En producción", passed:"Pipeline OK · 48 tests", restarted:"gunicorn reiniciado · nginx recargado", ask:"¿Me devuelven la plata de un plan anual?",
@@ -190,9 +192,6 @@ const HOME = {
     posts:{ "lora-vs-prompting":["¿Cuándo le gana LoRA a un buen prompt? Medí el punto de cruce","El mismo problema con 100, 500 y 2.000 ejemplos etiquetados. Con pocos datos gana el prompt, y con 2.000 el modelo chico empata usando 1/29 de los tokens de entrada."],
       "what-stops-prompt-injection":["¿Qué frena de verdad una inyección de prompt? Probé cuatro defensas","Sin defensas funcionó el 42% de los ataques. Un párrafo de advertencia los bajó al 6%."],
       "does-hybrid-search-pay-for-itself":["¿Valen la pena la búsqueda híbrida y el reranking? Medí mi pipeline de RAG","Desarmé mi servicio etapa por etapa con 1.008 preguntas. La mejora más grande fue una línea del tokenizer."] },
-    aboutText:["De chico, la ciencia me parecía magia. La química, la física y la biología eran lo más parecido que encontraba, así que pasé el colegio en olimpíadas de ciencias, hasta una medalla de bronce en la Olimpíada Internacional Junior de Ciencias. Cuanto más aprendía, más se volvía ciencia esa magia. Me seguía fascinando, pero ya tenía explicación.",
-      "Después llegaron los modelos de lenguaje, computadoras con las que podés hablar como con un amigo. Volvió esa sensación de “esto es magia” y la sigo desde entonces, con la costumbre que me dejó la ciencia de fijarme si la magia de verdad funciona.",
-      "Me gustan las cosas nuevas, aprender y sentir que el futuro llega un poco antes. Me gusta construir cosas que ayuden a otros y que me enseñen algo en el camino. Y me gusta conocer gente a la que le importan las mismas cosas, gente a la que pueda ayudar y gente de la que pueda aprender."],
     talk:["Hablemos","¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.","Escribime","Ver mi CV","Agendar una llamada"],
   },
 };
@@ -3587,7 +3586,7 @@ const shareHTML = p => {
     </div>
     <p class="share-note">Teaching this to a class or a new teammate? Send them the link.</p>`;
 };
-const socials = () => ["github","linkedin","x","youtube"].filter(k => SITE.links[k]).map(k => `<a href="${esc(SITE.links[k])}" target="_blank" rel="noopener">${{github:"GitHub",linkedin:"LinkedIn",x:"X",youtube:"YouTube"}[k]}</a>`).join("");
+const socials = () => [["github","GitHub"],["linkedin","LinkedIn"],["x","X"],["youtube","YouTube"]].filter(([k]) => SITE.links[k]).map(([k, n]) => `<a href="${esc(SITE.links[k])}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${ICONS[k].replace(/(<svg[^>]*>)([\s\S]*)<\/svg>/, '$1<filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale=".9" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#worn)">$2</g></svg>')}</a>`).join("");
 const ctaHTML = () => { const [w, t, mail, cv, call] = T.talk || ["Talk", "Want to work together? Write to me and tell me what you're building.", "Email me", "Read my resume", "Schedule a call"]; return `
   <section class="cta" data-draw style="--stop:1.2s">
     <h2>${wordHTML(w)}</h2>
@@ -3596,11 +3595,12 @@ const ctaHTML = () => { const [w, t, mail, cv, call] = T.talk || ["Talk", "Want 
     <div class="socials">${socials()}</div>
   </section>`; };
 
-/* A numbered chapter of the About page; the numbers match its list of contents */
-const chapterN = (n, t) => `<h2 class="chapter">${t}<i>${n}</i></h2>`;
+/* The chapters of the About page; each one takes its number from this list */
+const aboutToc = () => [["why", T.about], ["how-i-build", T.stage], ["how-i-measure", T.measure], ["stack", "Stack"], ["what-i-do", "What I can do for you"], ["how-i-work", "How I work"]].filter(c => c[1]);
+const chapterN = id => { const L = aboutToc(), n = L.findIndex(c => c[0] === id); return `<h2 class="chapter">${L[n][1]}<i>${n + 1}</i></h2>`; };
 const measureHTML = () => `
       <section id="how-i-measure">
-        ${chapterN(3, T.measure)}
+        ${chapterN("how-i-measure")}
         <div class="measure">
           <div><h3>${T.chart}</h3>
             <svg viewBox="0 0 520 322" role="img" aria-label="${T.chartAlt}">
@@ -3657,7 +3657,7 @@ const V = {
         <a class="all" href="${url("/projects/")}">${T.allProjects}</a>
       </section>
       <section><h2 class="chapter">${T.writing}</h2><div class="posts">${(SITE.featured || []).map(s => SITE.posts.find(p => p.slug === s && !p.notes)).filter(Boolean).slice(0,3).map(postHTML).join("")}</div><a class="all" href="${url("/writing/")}">${T.allWriting}</a></section>
-      <section><h2 class="chapter">${T.about}</h2><div class="about-body">${(T.aboutText || SITE.about).map(t => `<p>${inl(t)}</p>`).join("")}</div><a class="all" href="${url("/about/")}">${T.aboutLink}</a></section>
+      ${T.about ? `<section><h2 class="chapter">${T.about}</h2><div class="about-body">${SITE.about.map(t => `<p>${inl(t)}</p>`).join("")}</div><a class="all" href="${url("/about/")}">${T.aboutLink}</a></section>` : ""}
       ${ctaHTML()}
     </div>`,
 
@@ -3705,17 +3705,17 @@ const V = {
   about: () => `
     <div class="page">
       ${pageHead("Juan Pablo García", "", "About", "Who I am, how I build and measure AI, and what working with me is like.", "stairs")}
-      <nav class="toc" aria-label="On this page"><ol>${[["why", T.about], ["how-i-build", T.stage], ["how-i-measure", T.measure], ["stack", "Stack"], ["what-i-do", "What I can do for you"], ["how-i-work", "How I work"]].map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></nav>
-      <section id="why">${chapterN(1, T.about)}<div class="about-body">${SITE.about.map(t => `<p>${inl(t)}</p>`).join("")}</div></section>
-      <section class="tour" id="how-i-build">${chapterN(2, T.stage)}${buildStage()}</section>
+      <nav class="toc" aria-label="On this page"><ol>${aboutToc().map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></nav>
+      ${T.about ? `<section id="why">${chapterN("why")}<div class="about-body">${SITE.about.map(t => `<p>${inl(t)}</p>`).join("")}</div></section>` : ""}
+      <section class="tour" id="how-i-build">${chapterN("how-i-build")}${buildStage()}</section>
       ${measureHTML()}
-      <section id="stack">${chapterN(4, "Stack")}
+      <section id="stack">${chapterN("stack")}
         <p class="sub-note">A full stop after a name means I've used it in client work.</p>
         <div class="groups">${SITE.stack.map(g => `<div class="group"><h3>${esc(g.group)}</h3><div class="chips">${g.items.map(n => SITE.shipped.includes(n) ? `<span class="chip prod">${stop(n)}</span>` : `<span class="chip">${esc(n)}</span>`).join("")}</div></div>`).join("")}</div></section>
-      <section id="what-i-do">${chapterN(5, "What I can do for you")}
+      <section id="what-i-do">${chapterN("what-i-do")}
         <p class="sub-note">Scope and price are agreed after a first call.</p>
         <div class="offers">${SITE.offers.map((o, i) => `<div class="offer"><div><h3>${esc(o.name)}</h3><p>${esc(o.text)}</p><ul>${o.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul><a class="btn line" href="${url("/book/")}" data-meet="${o.meeting}">Talk about this</a></div><canvas class="fig" data-scene="services" data-step="${i}" role="img" aria-label="${esc(SITE.servicesTour[i][1])}"></canvas></div>`).join("")}</div></section>
-      <section id="how-i-work">${chapterN(6, "How I work")}
+      <section id="how-i-work">${chapterN("how-i-work")}
         <p class="sub-note">From the first call to the handover. For a project, you get a written plan and a price before any work begins.</p>
         <ol class="process">${SITE.process.map(([t,d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>
         <div class="open"><h3>Availability</h3>${schedule()}</div></section>
