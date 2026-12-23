@@ -139,7 +139,7 @@ const HOME = {
       ["Ship it","Deployed on a real server, tested, and handed over with docs."]],
   },
   es: {
-    label:"IA que se", word:"Mide", intro:"Hola, soy Juan Pablo, Analista en IA y Técnico en Electrónica.",
+    label:"IA que se", word:"Mide", intro:"Hola, soy Juan Pablo, Analista en IA y Técnico Electrónico.",
     other:'¿Preferís leer en <a href="/" lang="es" hreflang="en">inglés</a>?',
     work:"Ver mi trabajo", resume:"CV", email:"Escribime",
     avail:["Inglés C2","Español nativo","UTC−3"],
