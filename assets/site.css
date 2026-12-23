@@ -606,3 +606,176 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
 .drawn .plate .up{animation-name:up;animation-duration:.5s}
 @keyframes up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
 @media (prefers-reduced-motion:reduce){.drawn .plate .up{animation:none !important}}
+/* phones, upright and on their side */
+@media (max-width:760px), (max-width:960px) and (max-height:500px){
+  /* one margin for both sides, clear of the notch whichever side it is on */
+  :root{--side:max(var(--gut),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+  .wrap{padding-inline:var(--side)}
+  [id]{scroll-margin-top:76px}
+  h3,.sub-note,.note,.share-note{text-wrap:balance}
+  li{text-wrap:pretty}
+  .sub-note{margin-top:-14px}
+  .post h3{margin-bottom:4px}
+  .proj{gap:32px 48px}
+  .sched{flex-wrap:nowrap;justify-content:space-between;gap:12px}
+  .open{gap:16px 48px}
+  .tbl .tnote{max-width:calc(100vw - 2*var(--side))}
+  /* the first letter: its top on the capitals of the first line, its foot on the third line */
+  .about-body p:first-child::first-letter{font-size:5.125em;line-height:.7;margin:.122em .08em 0 0}
+  .reader .body>p:first-child::first-letter{font-size:5.264em;line-height:.7;margin:.1254em .08em 0 0}
+  footer .wrap{align-items:center;gap:0 24px}
+  footer a{display:inline-flex;align-items:center;min-height:44px}
+  /* the drawings keep a margin of 4 in 120: with it outside, their boxes stand on the page's margins */
+  .offer canvas{width:107.143%;margin-inline:-3.571%}
+  /* the stage: words, drawing and progress as one group in the middle of the free window */
+  .pin{overflow:visible;border:0;max-height:none;top:var(--hh,54px);height:calc(100vh - var(--hh,54px));height:calc(100svh - var(--hh,54px) - env(safe-area-inset-bottom,0px))}
+  .steps{overflow:visible}
+  .step p{display:block}
+  .step,.step.on{row-gap:4px}
+  .screen{overflow:visible}
+  .progress{position:relative;bottom:auto}
+  .tour .chapter{border-bottom:var(--rule) solid var(--line)}
+  .screen pre.code{white-space:pre}
+  /* the title is on the page already, and a phone would cut it */
+  .explainer .file{display:none}
+  /* the bar above already carries the name of the run */
+  .screen .run-head{display:block;margin-bottom:10px}
+  .screen .run-head h4{display:none}
+  .screen .run-head .muted{display:block;font-size:16px;line-height:1.3}
+  .screen .run-score{display:flex;align-items:center;gap:12px;margin-top:4px;font-size:40px;text-align:left}
+  .screen .run-score small{white-space:normal;max-width:none;margin:0;font-size:16px;line-height:1.3}
+}
+@media (max-width:760px) and (min-height:501px), (max-width:760px) and (orientation:portrait){
+  /* the name scrolls away, the menu stays */
+  .top{top:-50px}
+  .pin{align-content:center;grid-template-rows:auto minmax(0,calc(var(--bar,34px) + (100vw - 2*var(--side))*.8929)) auto;gap:12px;padding:12px 0 16px}
+  .explainer .screen canvas{width:107.143%;left:-3.571%}
+  #foot{flex-basis:100%}
+  .tour .build:not(.explainer) .pin{grid-template-rows:auto minmax(0,max-content) auto}
+  .tour .build:not(.explainer) .screen{display:grid;grid-template-rows:34px minmax(0,1fr)}
+  .tour .build:not(.explainer) .layer{position:relative;inset:auto;grid-area:2/1}
+  .screen pre.code{font-size:clamp(10.5px,(100vw - 2*var(--side))/26.4,14px)}
+}
+@media (max-width:760px) and (max-height:520px) and (orientation:portrait){.step p{display:none}}
+/* every button spans the column, until the three fit on one line */
+@media (max-width:600px){.row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}}
+@media (min-width:601px) and (max-width:760px), (min-width:601px) and (max-width:960px) and (max-height:500px){.head .row{display:grid;grid-template-columns:max-content;gap:12px}}
+@media (max-width:760px){.share{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%}}
+@media (max-width:480px){
+  /* the name is the way home: five tabs, from margin to margin */
+  .nav{margin-inline:0;gap:7px;justify-content:space-between}
+  .nav a{padding-inline:0;font-size:clamp(16px,4.3vw,18px);letter-spacing:.01em}
+  .nav a:first-child{display:none}
+  .confirm{display:grid;grid-template-columns:minmax(0,1fr)}
+  .offer .btn{display:flex}
+  .confirm{gap:18px}
+  .copyrow{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .copyrow code,.copyrow button{grid-row:2}
+  .copyrow button{padding-right:0}
+  .head h1.long{font-size:clamp(34px,10.2vw,40px)}
+  .tbl table{min-width:0;font-size:16px}
+  .tbl th{font-size:16px}
+  .tbl th,.tbl td{padding-right:10px}
+  .tbl th:last-child,.tbl td:last-child{padding-right:0}
+  .sched b{font-size:clamp(21px,6.4vw,27px)}
+  .avail{justify-content:space-between;gap:2px 10px}
+  #foot .nb{display:block}#foot .sep{display:none}
+  footer .wrap{gap:4px 16px}
+  .measure pre{font-size:clamp(10px,(100vw - 2*var(--side) - 20px)/26,13px);padding-left:20px}
+  .measure pre .on::before{left:0}
+  /* a table wider than the page fades where it goes on */
+  .tbl.more table{-webkit-mask-image:linear-gradient(to right,#000 calc(var(--vr) - 48px),transparent var(--vr));mask-image:linear-gradient(to right,#000 calc(var(--vr) - 48px),transparent var(--vr))}
+  .measure svg text[y="311"]{font-size:23px}
+}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){
+  .top .wrap{flex-wrap:nowrap;padding-block:2px;gap:24px}
+  .brand{flex:none;font-size:24px}
+  .nav{order:0;flex:1;margin-inline:0;gap:clamp(14px,2.4vw,22px);justify-content:flex-end}
+  .nav a{padding-inline:0;font-size:17px}
+  .page{gap:64px}
+  .row,.share{display:flex;flex-wrap:nowrap;gap:12px}
+  .share .btn{flex:0 1 auto;padding-inline:14px}
+  .measure svg{max-width:440px;margin-inline:auto}
+  .hero{min-height:0}
+  .btn{padding-inline:18px;font-size:18px;white-space:nowrap}
+  .hero .row .btn,.cta .row .btn{flex:none}
+  /* on its side: the words at the left, the drawing as tall as the window at the right */
+  .pin{--h:calc(100svh - var(--hh,49px) - env(safe-area-inset-bottom,0px));grid-template-columns:minmax(0,1fr) minmax(0,min(56%,(var(--h) - 40px)*1.2));grid-template-rows:auto minmax(0,1fr) auto;gap:10px 32px;padding:10px 0 12px}
+  .tour .build:not(.explainer) .pin{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .screen{display:contents}
+  .screen .bar{grid-area:1/1}
+  .steps{grid-area:2/1}
+  .step{align-content:center}
+  .step h3,.step .n{font-size:24px}
+  .step p{font-size:17px}
+  .explainer .screen canvas{position:relative;top:auto;transform:translateX(3.333%);height:100%;min-height:0;grid-area:1/2/3/3}
+  .layer{position:relative;inset:auto;grid-area:1/2/3/3;padding-top:4px}
+  .progress{grid-area:3/1/4/3}
+  .screen .bar{font-size:16px}
+}
+@media (max-width:720px) and (max-height:500px) and (orientation:landscape){
+  .nav a:first-child{display:none}
+  .tour .build:not(.explainer) .pin{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:28px}
+  .step h3,.step .n{font-size:22px}
+  .step p{font-size:16px;line-height:1.32}
+}
+@media (min-width:721px) and (max-width:960px) and (max-height:500px) and (orientation:landscape){
+  .cv .share{display:grid;grid-template-columns:max-content}
+  /* the architecture reads downwards, as on a phone held upright */
+  .flow,.flow li{flex-direction:column}
+  .flow .node{max-width:none}
+  .flow .arrow svg{transform:rotate(90deg)}
+  .measure{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+  .measure pre{font-size:12.5px;padding-left:20px}
+  .measure pre .on::before{left:0}
+}
+/* the smaller phones on their side keep two columns too */
+@media (max-width:820px) and (max-height:500px) and (orientation:landscape){
+  #foot{flex-basis:100%}
+  .hero,.head,.proj{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px 32px}
+  .proj:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px 32px}
+  .proj:nth-child(even)>div:first-child{order:2}
+  .hero .plate,.head .plate,.proj .plate{width:min(100%,240px);margin-top:0}
+  .clients{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+  .offer{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px 32px}
+}
+/* long steps in a short window: fitStage() takes the first of these that leaves the drawing large and the words whole */
+@media (max-width:760px), (max-width:960px) and (max-height:500px){
+  .t1 .step p{font-size:17px}
+  .t2 .step p,.t3 .step p{font-size:16px;line-height:1.34}
+  .t4 .step p{font-size:15px;line-height:1.32}
+  .t4 .step h3,.t4 .step .n{font-size:21px}
+  .t3,.t4{--bar:0px}
+  .t3 .bar,.t4 .bar{display:none}
+  .explainer .t3 .screen canvas,.explainer .t4 .screen canvas{top:0;height:100%}
+}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){
+  .explainer .t3 .steps,.explainer .t4 .steps{grid-area:1/1/3/2}
+  .explainer .t2{grid-template-columns:minmax(0,1fr) minmax(0,min(52%,(var(--h) - 40px)*1.2))}
+  .explainer .t3{grid-template-columns:minmax(0,1fr) minmax(0,min(50%,(var(--h) - 40px)*1.2))}
+  .explainer .t4{grid-template-columns:minmax(0,1fr) minmax(0,min(46%,(var(--h) - 40px)*1.2))}
+}
+/* short windows: the pages of "How I build" closer together, one line for each agent */
+@media (max-width:760px) and (max-height:760px), (max-width:960px) and (max-height:500px){
+  .layer{padding-top:10px}
+  .screen pre.code{line-height:1.45}
+  .screen .agent{grid-template-columns:78px minmax(0,1fr);padding:4px 0;font-size:16px;line-height:1.3;gap:0 10px}
+  .screen .agent .t{grid-column:2;grid-row:1;font-size:16px}
+  .screen .agent .c{display:none}
+  .log{line-height:1.55}
+  .ship{gap:10px}.mini-app{gap:8px;padding-top:12px}.mini-app .ask{padding:6px 12px;font-size:17px}.mini-app .ans{font-size:17px;line-height:1.4}
+}
+@media (max-width:340px) and (max-height:660px){.tour .build:not(.explainer) .step p{display:none}}
+@media (max-width:960px) and (max-height:500px) and (orientation:landscape){
+  .screen .run-score{font-size:30px}
+  .layer{padding-top:4px}
+  .screen pre.code{font-size:min(13px,(100svh - 100px)/21)}
+}
+@media (max-width:350px){
+  .nav{margin-inline:-8px;gap:5px}
+  .nav a{letter-spacing:0}
+  .cta .word{font-size:64px}
+  footer .wrap{column-gap:8px}
+  footer a{font-size:17px}
+}
+@media (max-width:720px){.cv h2+div:first-of-type{padding-top:12px}}

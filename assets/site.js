@@ -101,10 +101,11 @@ setNav();
 }
 $(".brand").href = url(lang === "es" ? "/es/" : "/");
 if (lang === "es") $(".skip").textContent = tr("Skip to content");
-$("#foot").textContent = "© " + new Date().getFullYear() + " " + SITE.name + " · " + SITE.location;
+$("#foot").innerHTML = `<span class="nb">© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span class="sep"> · </span><span class="nb">${esc(SITE.location)}</span>`;
 $("#footMail").textContent = SITE.email; $("#footMail").href = "mailto:" + SITE.email;
 addEventListener("scroll", () => $("#top").classList.toggle("scrolled", scrollY > 8), {passive:true});
-const setHead = () => document.documentElement.style.setProperty("--hh", $("#top").offsetHeight + "px");
+/* the part of the header that stays on screen: on phones its first line scrolls away (a negative sticky top) */
+const setHead = () => { const h = $("#top"); document.documentElement.style.setProperty("--hh", h.offsetHeight + Math.min(0, parseFloat(getComputedStyle(h).top) || 0) + "px"); };
 setHead(); addEventListener("resize", setHead);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHead);
 
@@ -128,6 +129,17 @@ const API = [
   ["","  { "],["str",'"score"'],["",": "],["nm","0.64"],["",", "],["str",'"text"'],["",": "],["str",'"Monthly plans renew each month…"'],[""," }\n"],
   ["","]"],
 ];
+/* the same two files with their long lines broken where a person would break them, for a phone's column */
+const PHONE = matchMedia("(max-width:760px), (max-width:960px) and (max-height:500px)");
+const SQL_N = SQL.flatMap(t => t[1] === "uuid not null references " ? [["kw","uuid not null\n              references "]] : [t]);
+const API_N = [
+  ["kw","POST "],["","/api/search\n{ "],["str",'"query"'],["",":\n  "],["str",'"Can I get a refund on an annual plan?"'],["",",\n  "],["str",'"top_k"'],["",": "],["nm","3"],[""," }\n\n"],
+  ["dim","200 OK · bm25 + dense · reranked\n"],["","[\n"],
+  ...[["0.92","Annual plans: refund in 30 days…"],["0.81","Refunds go to the original card…"],["0.64","Monthly plans renew each month…"]].flatMap(([n, t], i) =>
+    [["","  { "],["str",'"score"'],["",": "],["nm",n],["",", "],["str",'"text"'],["",":\n    "],["str",`"${t}"`],["",i < 2 ? " },\n" : " }\n"]]),
+  ["","]"],
+];
+const sqlOf = () => PHONE.matches ? SQL_N : SQL, apiOf = () => PHONE.matches ? API_N : API;
 const lenOf = toks => toks.reduce((n,t) => n + t[1].length, 0);
 function typed(toks, chars, caret){
   let out = "", left = chars;
@@ -215,7 +227,7 @@ let STEPS = stepsOf();
 function buildStage(){
   STEPS = stepsOf();
   const card = i => `<div class="card"><div class="bar"><span class="file">${STEPS[i].file}</span></div><div class="in">${
-    i===0 ? `<pre class="code">${typed(SQL, 1e4)}</pre>` : i===1 ? `<pre class="code">${typed(API, 1e4)}</pre>` : i===2 ? RUN() : SHIP()}</div></div>`;
+    i===0 ? `<pre class="code">${typed(sqlOf(), 1e4)}</pre>` : i===1 ? `<pre class="code">${typed(apiOf(), 1e4)}</pre>` : i===2 ? RUN() : SHIP()}</div></div>`;
   return `
   <section class="build" aria-label="How I build an AI feature, from database to production">
     <div class="build-track" id="track">
@@ -246,7 +258,7 @@ function initStage(){
   const steps = [...document.querySelectorAll("#steps .step")];
   const layers = [...document.querySelectorAll(".screen .layer")];
   const sqlEl = $("#sql"), apiEl = $("#api"), fileEl = $("#file"), bar = $("#bar");
-  const sqlLen = lenOf(SQL), apiLen = lenOf(API);
+  const SQL = sqlOf(), API = apiOf(), sqlLen = lenOf(SQL), apiLen = lenOf(API);
   let cur = -1, rowsShown = false;
 
   function render(p){
@@ -2370,7 +2382,7 @@ const SCENES = {
         K.alpha(a); if (i) K.arrow(cx(i) - w / 2 - g, y, cx(i) - w / 2, y, { color: C.strong });
         const p = (time * .5 + 1 - i / 3) % 1; if (i && S > 2.3){ K.alpha(s3 * K.clamp(8 * Math.min(p, 1 - p))); K.dot(cx(i) - w / 2 + K.lerp(1.2 - g, -1.2, K.io(p)), y, .8); }
       });
-      ["new lead", "enrich", "LLM step", "CRM + report"].forEach((t, i) => { K.alpha(s3 * inB(2 + i * .05, .1)); K.node(cx(i), y, w, H, t, { size: 2.4 });
+      ["new lead", "enrich", "LLM step", "CRM + report"].forEach((t, i) => { K.alpha(s3 * inB(2 + i * .05, .1)); K.node(cx(i), y, w, H, t, { size: Math.min(2.6, 2.6 * (w - 4.5) / K.width("CRM + report", { size: 2.6 })) });
       });
       // one run a day: 30 squares, 30 runs
       const runs = Math.floor(K.seg(S, 2.25, 2.85) * 30 + 1e-6), pa = s3 * inB(2.16);
@@ -3516,6 +3528,16 @@ function initExplainer(){
   /* When the step titles plus the open paragraph are taller than the column (long steps, short
      windows), scroll the column so the open step sits in the middle, instead of letting it overflow. */
   const list = host.querySelector(".steps"), wide = matchMedia("(min-width: 961px)");
+  /* On a phone all the steps share one place, so the longest decides: from t0 to t4 the words get smaller until they are
+     whole and the drawing keeps most of its size. */
+  const pin = host.querySelector(".pin"), fitStage = () => {
+    for (let i = 0; i < 5; i++){
+      pin.className = "pin t" + i; if (!PHONE.matches) return;
+      const upright = list.offsetWidth > pin.offsetWidth * .8, tall = Math.max(...steps.map(s => s.lastElementChild.offsetTop + s.lastElementChild.offsetHeight - s.firstElementChild.offsetTop));
+      if (upright ? canvas.clientHeight >= canvas.clientWidth / 1.2 * .82 : tall <= list.clientHeight) return;
+    }
+  };
+  fitStage(); addEventListener("resize", fitStage); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitStage);
   const follow = idx => {
     if (!list || !wide.matches) return;
     const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
@@ -3554,10 +3576,13 @@ function initExplainer(){
   }
   function loop(){ if (!raf) raf = requestAnimationFrame(frame); }
   loop();
-  exCleanup = () => { alive = false; cancelAnimationFrame(raf); io.disconnect(); if (stopScroll) stopScroll(); };
+  exCleanup = () => { alive = false; removeEventListener("resize", fitStage); cancelAnimationFrame(raf); io.disconnect(); if (stopScroll) stopScroll(); };
 }
 
 /* A single step of a scene as a figure in a page: it draws itself once when it comes into view */
+/* a table wider than its column fades at the side where it goes on */
+const fadeTables = () => document.querySelectorAll(".tbl").forEach(t => { t.style.setProperty("--vr", t.scrollLeft + t.clientWidth + "px"); t.classList.toggle("more", t.scrollLeft + t.clientWidth < t.scrollWidth - 4); });
+document.addEventListener("scroll", e => { if (e.target.classList && e.target.classList.contains("tbl")) fadeTables(); }, { capture: true, passive: true }); addEventListener("resize", fadeTables);
 let figIO = null;
 function initFigures(){
   if (figIO) figIO.disconnect();
@@ -3975,7 +4000,7 @@ function route(scrollY){
     if (el) requestAnimationFrame(() => el.scrollIntoView());
     const active = $("#nav [aria-current]"); if (active) active.scrollIntoView({ block:"nearest", inline:"center" });
     document.title = r.title;
-    initDraw(); initStage(); initExplainer(); initFigures();
+    initDraw(); initStage(); initExplainer(); initFigures(); fadeTables();
     GA.view();
   };
   if (document.startViewTransition && !reduce && route.ran) document.startViewTransition(paint); else paint();
