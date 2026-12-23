@@ -4036,7 +4036,7 @@ function exKit(ctx, C, fsc = 1){
     if (!(w > 0 && h > 0)) return;
     const path = () => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, Math.min(r * .5, w/2, h/2)); else ctx.rect(x, y, w, h); };
     const tone = o.fill === C.strong || o.fill === C.muted || o.fill === C.line, ruled = tone && w > 2.6 && h > 2;
-    if (o.fill && o.fill !== "transparent" && ctx.globalAlpha > .05) K.areas.push([x, y, w, h, ruled ? "hatch" : (o.fill === C.accent || o.fill === C.ink) && ctx.globalAlpha > .45 ? "solid" : ""]);
+    if (o.fill && o.fill !== "transparent" && ctx.globalAlpha > .05) K.areas.push([x, y, w, h, ruled ? "hatch" : (o.fill === C.accent || o.fill === C.ink) && ctx.globalAlpha > .45 ? "solid" : "", o.stroke ? Math.max(o.lw || .3, .3) * .675 : 0]);
     path();
     if (o.fill){ ctx.fillStyle = ruled ? C.surface : o.fill; ctx.fill(); }
     if (ruled && ctx.globalAlpha > .05){
@@ -4086,21 +4086,49 @@ function exKit(ctx, C, fsc = 1){
   K.width = (s,o={}) => { return raw(lang === "es" ? label(s) : s, o); };
   const raw = (s,o={}) => { ctx.save(); ctx.font = K.font(o); const w = ctx.measureText(s).width / UP; ctx.restore(); return w; };
   K.fit = (s,x,y,maxw,o={}) => { const w = K.width(s, o); K.text(s, x, y, w > maxw ? { ...o, size: (o.size || 3.6) * maxw / w } : o); };
-  K.line = (x1,y1,x2,y2,o={}) => {
-    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
-    ctx.strokeStyle = o.color || C.strong; ctx.lineWidth = (o.lw || .35) * 1.35; ctx.lineCap = "round"; ctx.setLineDash(o.dash || []); ctx.stroke(); ctx.setLineDash([]); ctx.lineCap = "butt";
+  /* Lines end flat, so an end that meets another line sits flush in it. Where two lines share an end point the corner is
+     filled, as in a single bent line. An end on the side of a box that is already drawn stops at the box's outer edge. */
+  K.ends = [];
+  const flush = (x, y, fx, fy) => {
+    for (const [a, b, w, h, , e] of K.areas) if (e){
+      if (y > b && y < b + h && Math.abs(fy - y) < .01){ if (Math.abs(x - a) < .05 && fx < x) return [a - e, y]; if (Math.abs(x - a - w) < .05 && fx > x) return [a + w + e, y]; }
+      if (x > a && x < a + w && Math.abs(fx - x) < .01){ if (Math.abs(y - b) < .05 && fy < y) return [x, b - e]; if (Math.abs(y - b - h) < .05 && fy > y) return [x, b + h + e]; }
+    }
+    return [x, y];
+  };
+  const stroke = (x1,y1,x2,y2,o) => {
+    const w = (o.lw || .35) * 1.35, c = o.color || C.strong;
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineCap = "butt";
+    ctx.strokeStyle = c; ctx.lineWidth = w; ctx.setLineDash(o.dash || []); ctx.stroke(); ctx.setLineDash([]);
+    if (o.dash) return;
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    [[x1, y1], [x2, y2]].forEach(([x, y]) => {
+      if (ctx.globalAlpha > .98 && K.ends.some(e => e[3] === c && Math.abs(e[0] - x) < .04 && Math.abs(e[1] - y) < .04 && Math.abs(Math.sin(e[2] - a)) > .05)){ ctx.beginPath(); ctx.arc(x, y, w / 2, 0, Math.PI * 2); ctx.fillStyle = c; ctx.fill(); }
+      K.ends.push([x, y, a, c]);
+    });
+  };
+  K.line = (x1,y1,x2,y2,o={}) => { const a = flush(x1, y1, x2, y2), b = flush(x2, y2, x1, y1); stroke(...a, ...b, o); };
+  /* A bent line in one stroke: joined corners, flat ends. o.p draws the first part of it, by length. */
+  K.path = (pts, o={}) => {
+    const n = pts.length; if (n < 2) return;
+    const P = pts.map(q => q.slice()); P[0] = flush(...pts[0], ...pts[1]); P[n - 1] = flush(...pts[n - 1], ...pts[n - 2]);
+    const L = P.slice(1).map((q, i) => Math.hypot(q[0] - P[i][0], q[1] - P[i][1])), p = o.p == null ? 1 : K.clamp(o.p); let left = L.reduce((a, b) => a + b, 0) * p; if (left <= 0) return;
+    ctx.beginPath(); ctx.moveTo(...P[0]);
+    for (let i = 0; i < L.length && left > 0; i++){ const t = Math.min(1, left / (L[i] || 1)); ctx.lineTo(K.lerp(P[i][0], P[i + 1][0], t), K.lerp(P[i][1], P[i + 1][1], t)); left -= L[i]; }
+    ctx.lineCap = "butt"; ctx.lineJoin = "round"; ctx.strokeStyle = o.color || C.strong; ctx.lineWidth = (o.lw || .35) * 1.35; ctx.setLineDash(o.dash || []); ctx.stroke(); ctx.setLineDash([]);
   };
   K.arrow = (x1,y1,x2,y2,o={}) => {
     const p = o.p == null ? 1 : K.clamp(o.p); if (p <= 0) return;
+    [x1, y1] = flush(x1, y1, x2, y2); [x2, y2] = flush(x2, y2, x1, y1);
     const x = x1 + (x2 - x1) * p, y = y1 + (y2 - y1) * p;
-    K.line(x1, y1, x, y, o);
-    if (p > .97 && o.head !== false){
-      const a = Math.atan2(y2 - y1, x2 - x1), h = o.hs || 1.6;
+    if (p > .97 && o.head !== false){   // the shaft stops inside the head, so its flat end never shows at the tip
+      const a = Math.atan2(y2 - y1, x2 - x1), h = o.hs || 1.6, back = h * .8;
+      if (Math.hypot(x2 - x1, y2 - y1) > back) stroke(x1, y1, x2 - back * Math.cos(a), y2 - back * Math.sin(a), o);
       ctx.beginPath(); ctx.moveTo(x2, y2);
       ctx.lineTo(x2 - h*Math.cos(a - .45), y2 - h*Math.sin(a - .45));
       ctx.lineTo(x2 - h*Math.cos(a + .45), y2 - h*Math.sin(a + .45));
       ctx.closePath(); ctx.fillStyle = o.color || C.strong; ctx.fill();
-    }
+    } else stroke(x1, y1, x, y, o);
   };
   K.dot = (x,y,r,o={}) => {
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2);
@@ -4118,7 +4146,7 @@ function exKit(ctx, C, fsc = 1){
   };
   K.check = (x,y,s,color) => {
     ctx.beginPath(); ctx.moveTo(x - s*.5, y); ctx.lineTo(x - s*.1, y + s*.4); ctx.lineTo(x + s*.55, y - s*.45);
-    ctx.strokeStyle = color || C.ok; ctx.lineWidth = .55; ctx.lineCap = "round"; ctx.stroke(); ctx.lineCap = "butt";
+    ctx.strokeStyle = color || C.ok; ctx.lineWidth = .55; ctx.lineJoin = "miter"; ctx.lineCap = "butt"; ctx.stroke();
   };
   K.typed = (lines, t, x, y, lh, o={}) => {
     if (lang === "es") lines = lines.map(label);
