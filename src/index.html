@@ -4194,7 +4194,7 @@ const SCENES = {
     const W = 54, XA = 4, XB = 62, T = 10, H = 80, GAP = 4, DH = 24, CH = 6.4, CG = (DH - 3 * CH) / 2;
     const docY = d => T + d * (DH + GAP), rowY = i => docY(Math.floor(i / 3)) + (i % 3) * (CH + CG);
     // the vector space: chunk positions by [doc][chunk], the question, and chunks of other documents
-    const V = [[86, 35], [70, 49], [76, 38], [98, 50], [103, 58], [109, 49], [74, 74], [82, 80], [89, 73]], Q = [80, 43];
+    const V = [[86, 35], [68.5, 46.5], [76, 38], [98, 50], [103, 58], [109, 49], [74, 74], [82, 80], [89, 73]], Q = [80, 43];
     const BG = [[68, 25], [79, 22], [94, 22], [106, 26], [111, 36], [97, 36], [67, 62], [83, 62], [95, 66], [110, 68], [101, 77], [110, 84], [69, 84], [95, 85]];
     const near = V.map((p, i) => [i, Math.hypot(p[0] - Q[0], p[1] - Q[1])]).sort((a, b) => a[1] - b[1]).slice(0, 5).map(a => a[0]);
     // 1 and 2. documents -> chunks -> dots
@@ -4217,7 +4217,7 @@ const SCENES = {
       K.alpha(sp * K.seg(S, 1.3, 1.45) * .8); BG.forEach(([x, y]) => K.dot(x, y, .9, { fill: C.strong }));
       // nearest neighbours
       const g = K.seg(S, 3.1, 3.55);
-      if (g > 0){ K.alpha(sp); near.forEach(i => K.arrow(Q[0], Q[1], V[i][0], V[i][1], { p: K.io(g), color: C.accent, head: false, lw: .35 })); }
+      if (g > 0){ K.alpha(sp); near.forEach(i => { const [vx, vy] = V[i], d = Math.hypot(vx - Q[0], vy - Q[1]), a = 1.9 / d, b = 1 - 2.7 / d; K.arrow(K.lerp(Q[0], vx, a), K.lerp(Q[1], vy, a), K.lerp(Q[0], vx, b), K.lerp(Q[1], vy, b), { p: K.io(g), color: C.accent, head: false, lw: .35 }); }); }
       V.forEach(([x, y], i) => {
         const f = K.io(K.seg(S, 1.32 + i * .035, 1.55 + i * .035)); if (f <= 0) return;
         const hit = near.includes(i) ? K.seg(S, 3.5, 3.6) : 0, r = 1.3;
@@ -4252,7 +4252,7 @@ const SCENES = {
         K.rect(XA, y - RH / 2, W, RH, 1.8, { fill: C.surface, stroke: top ? C.accent : C.strong, lw: top ? .5 : .35 });
         K.text(texts[Math.floor(id / 3)][id % 3], XA + 4, y - 1.5 * K.io(K.seg(S, 4.36, 4.42)), { size: 2.6 });
         const sc = K.seg(S, 4.42, 4.54);
-        if (sc > 0){ K.rect(XA + 4, y + 2, 36 * score[id] * K.io(sc), 1.2, .6, { fill: top ? C.accent : C.ink }); K.text(score[id].toFixed(2), XA + W - 3, y + 1.9, { size: 2.4, mono: true, align: "right", color: C.muted }); }
+        if (sc > 0){ K.rect(XA + 4, y + 2, 36 * score[id] * K.io(sc), 1.2, .6, { fill: top ? C.accent : C.ink }); K.text(score[id].toFixed(2), XA + W - 4, y + 1.9, { size: 2.4, mono: true, align: "right", color: C.muted }); }
       });
     }
     // 6. the answer, from the question and the two best chunks
@@ -4289,10 +4289,9 @@ const SCENES = {
     // tools: three equal boxes, one bus
     const ta = K.seg(S, 1.55, 1.68), calls = [[2.1, 2.85], [3.05, 3.45], [3.5, 3.88]];
     if (ta > 0){
-      K.alpha(ta); K.line(CX + R, CY, BUS, CY); K.line(BUS, ROWS[0], BUS, ROWS[2]);
+      K.alpha(ta); K.line(CX + R, CY, XT, CY); K.path([[XT, ROWS[0]], [BUS, ROWS[0]], [BUS, ROWS[2]], [XT, ROWS[2]]]);
       ["Flight search", "Code runner", "Calendar"].forEach((n, i) => {
         const [a, b] = calls[i], got = S >= a + (b - a) * .5, lit = S >= a + (b - a) * .4 && S < b + .1;
-        K.line(BUS, ROWS[i], XT, ROWS[i]);
         K.rect(XT, ROWS[i] - TH / 2, BW, TH, 2.4, { fill: C.surface, stroke: lit ? C.accent : C.strong, lw: lit ? .55 : .35 });
         K.text(n, XT + BW / 2, ROWS[i] - 2.4, { size: 3, align: "center" });
         K.text(got ? ["14 flights found", "cheapest: $342", "event created"][i] : "ready", XT + BW / 2, ROWS[i] + 2.8, { size: 2.6, align: "center", color: got ? C.ok : C.muted });
@@ -4314,8 +4313,8 @@ const SCENES = {
       K.text("Plan", X0 + 3, T + 5, { size: 2.7, color: C.muted });
       ["Search flights", "Pick the cheapest", "Add to calendar"].forEach((s, i) => {
         const y = T + 10.5 + i * 5.4, done = S >= [2.85, 3.45, 3.88][i];   // ticked as each tool result comes back
-        K.alpha(K.seg(S, 1.18 + i * .1, 1.28 + i * .1)); K.text(s, X0 + 8, y, { size: 2.7 });
-        if (done) K.check(X0 + 4.4, y, 2.3, C.ok); else K.text(String(i + 1), X0 + 4.4, y, { size: 2.7, align: "center", color: C.muted });
+        K.alpha(K.seg(S, 1.18 + i * .1, 1.28 + i * .1)); K.text(s, X0 + 8, y, { size: 2.5 });
+        if (done) K.check(X0 + 4.4, y, 2.3, C.ok); else K.text(String(i + 1), X0 + 4.4, y, { size: 2.5, align: "center", color: C.muted });
       });
       const used = S < 2.1 ? 0 : S < 3.05 ? 1 : S < 3.5 ? 2 : 3;
       // every tool result is appended to the context, so each loop costs more than the last
@@ -4407,7 +4406,7 @@ const SCENES = {
       { q: 6, w: [.02, .1, .04, .03, .5, .27, .04], label: "head 3: “tired” looks back at what it describes" },
     ];
     const arc = (x1, x2, peak, wgt, a, p) => {
-      const y = Y3 - CH / 2 - .3, h = peak * 4 / 3;
+      const y = Y3 - CH / 2 - .236, h = peak * 4 / 3;
       ctx.save(); ctx.beginPath(); ctx.rect(x2 + 4 - (x2 - x1 + 8) * p, 0, (x2 - x1 + 8) * p, 100); ctx.clip();
       ctx.beginPath(); ctx.moveTo(x1, y); ctx.bezierCurveTo(x1, y - h, x2, y - h, x2, y);
       K.alpha(a); ctx.strokeStyle = C.accent; ctx.lineWidth = .35 + wgt * 3; ctx.stroke(); ctx.restore();
@@ -4424,7 +4423,7 @@ const SCENES = {
       const pct = K.width("70%", { size: 2.7, weight: 600 });
       if (S < 3){
         // the weights as bars on one scale: they add up to 100%
-        const T = 52, sc = 34;
+        const T = 52, sc = 41;
         K.alpha(a); K.line(L, T, R, T, { lw: .25 });
         H.w.forEach((w, j) => {
           const g = K.ease(K.seg(S, 2.25 + j * .03, 2.5 + j * .03));
@@ -4509,12 +4508,12 @@ const SCENES = {
       const back = K.seg(S, 2.94, 3.06);
       D.layers.forEach((n, l) => ys(n).forEach((y, i) => {
         const on = K.seg(S, l * .13 - .2, .1 + l * .13) * net, lit = act[l][i] / amax[l] * (S >= 1 ? K.seg(fw, l - .12, l + (l ? .02 : -.05)) : 0);
+        if (S >= 3 && l > 0 && Math.abs(delta[l][i]) > 0){ K.alpha(net * K.seg(l + .05 - bw, 0, .1)); K.dot(X[l], y, R + 1, { fill: C.surface, stroke: C.accent, lw: .5 }); }   // the weights end at the ring
         K.alpha(on); K.dot(X[l], y, R, { fill: C.surface, stroke: C.ink, lw: .4 });
         if (lit > 0){
           if (back < 1){ K.alpha(on * lit * (1 - back)); K.dot(X[l], y, R - .7, { fill: C.accent }); }
           if (back > 0){ K.alpha(on * lit * back * .8); K.dot(X[l], y, R - .7, { fill: C.ink }); }
         }
-        if (S >= 3 && l > 0 && Math.abs(delta[l][i]) > 0){ K.alpha(net * K.seg(l + .05 - bw, 0, .1)); K.dot(X[l], y, R + 1, { fill: false, stroke: C.accent, lw: .5 }); }
       }));
       // what goes in and what comes out, mirrored on both sides
       const side = (y, x, al, name, val, a) => { K.alpha(net * K.seg(S, .3, .4)); K.text(name, x, y - 1.9 * a, { size: 2.7, align: al, weight: 600 }); K.alpha(net * a); K.text(val, x, y + 1.9, { size: 2.5, align: al, mono: true, color: C.muted }); };
@@ -4558,40 +4557,41 @@ const SCENES = {
   vectors(K, S){
     const C = K.C, ctx = K.ctx, O = [60, 54];
     const note = (t, a, b, col) => { K.alpha(K.seg(S, a, a + .1) * (1 - K.seg(S, b - .06, b))); K.fit(t, 60, 93, 110, { size: 2.7, align: "center", color: col || C.muted }); };
-    // animals and food mirror each other on x = 60; vehicles stand on that axis. Third value: where the label goes
+    // animals and food mirror each other on x = 60; vehicles stand centred on that axis. Third value: where the label goes
     const M = ([x, y, s]) => [120 - x, y, s === "l" ? "r" : s === "r" ? "l" : s];
+    const VX = 60 - (K.width("truck", { size: 2.8 }) + 2.4 - 1.3) / 2;   // dot and longest word, centred together
     const dog = [34, 28, "r"], cat = [22, 40, "l"], kitten = [22.5, 34.5, "l"], horse = [36, 19, "l"];
-    const P = { dog, cat, kitten, horse, pizza: M(dog), bread: M(cat), cheese: M(kitten), pasta: M(horse), truck: [57.8, 72.2, "l"], bus: [62.2, 72.2, "r"], car: [57.8, 78.6, "l"], bike: [62.2, 78.6, "r"] };
+    const P = { dog, cat, kitten, horse, pizza: M(dog), bread: M(cat), cheese: M(kitten), pasta: M(horse), truck: [VX, 68.6, "r"], bus: [VX, 73.2, "r"], car: [VX, 77.8, "r"], bike: [VX, 82.4, "r"] };
     const names = Object.keys(P), Q = [22, 25.5];
     const cos = (a, b) => { const u = [a[0] - O[0], a[1] - O[1]], v = [b[0] - O[0], b[1] - O[1]]; return (u[0]*v[0] + u[1]*v[1]) / (Math.hypot(...u) * Math.hypot(...v)); };
     const ranked = names.map(n => [n, cos(Q, P[n])]).sort((a, b) => b[1] - a[1]).slice(0, 3), top3 = ranked.map(r => r[0]);
     const label = (n, x, y, side, o) => { const d = 2.4; K.text(n, side === "r" ? x + d : side === "l" ? x - d : x, side === "b" ? y + 3.8 : side === "t" ? y - 3.8 : y, { size: 2.8, align: side === "r" ? "left" : side === "l" ? "right" : "center", ...o }); };
     // groups
     const ga = K.seg(S, .55, .7);
-    [["animals", 28, 33, 21.4], ["food", 92, 33, 21.4], ["vehicles", 60, 75.4, 14.3]].forEach(([n, x, y, r]) => {
+    [["animals", 28, 33.6, 20.4], ["food", 92, 33.6, 20.4], ["vehicles", 60, 75.5, 13.6]].forEach(([n, x, y, r]) => {
       K.alpha(ga * .8 * (1 - .4 * K.seg(S, 3, 3.1))); K.dot(x, y, r, { fill: false, stroke: C.strong, lw: .4 });
-      K.alpha(ga); K.text(n, x, r > 20 ? 9.5 : y - r - 3, { size: 2.7, align: "center", color: C.muted });
+      K.alpha(ga); K.text(n, x, y - r - (r > 20 ? 2.9 : 3.3), { size: 2.7, align: "center", color: C.muted });
     });
     // 4. HNSW: two layers of links, then the greedy walk
     if (S >= 3){
       const dist = (a, b) => Math.hypot(P[a][0] - P[b][0], P[a][1] - P[b][1]), gr = K.seg(S, 3, 3.1), up = K.seg(S, 3.1, 3.2), seen = {};
       names.forEach(n => names.filter(m => m !== n).sort((a, b) => dist(a, n) - dist(b, n)).slice(0, 2).forEach(m => { const k = [n, m].sort().join(); if (seen[k]) return; seen[k] = 1; K.alpha(gr * .7); K.line(P[n][0], P[n][1], P[m][0], P[m][1], { color: C.strong, lw: .3 }); }));
       const hops = [["bread", "truck", true], ["truck", "cat", true], ["cat", "dog", false]], hp = K.seg(S, 3.35, 3.75) * hops.length;
-      const cut = (a, b) => { const d = dist(a, b), u = 1.9 / d; return [K.lerp(P[a][0], P[b][0], u), K.lerp(P[a][1], P[b][1], u), K.lerp(P[b][0], P[a][0], u), K.lerp(P[b][1], P[a][1], u)]; };
-      K.alpha(up); hops.slice(0, 2).forEach(([a, b]) => K.line(P[a][0], P[a][1], P[b][0], P[b][1], { color: C.strong, lw: .4, dash: [1.2, 1] }));
+      const cut = (a, b) => { const d = dist(a, b), u = 1.3 / d; return [K.lerp(P[a][0], P[b][0], u), K.lerp(P[a][1], P[b][1], u), K.lerp(P[b][0], P[a][0], u), K.lerp(P[b][1], P[a][1], u)]; };
+      K.alpha(up); hops.slice(0, 2).forEach(([a, b]) => K.line(...cut(a, b), { color: C.strong, lw: .4, dash: [1.2, 1] }));
       hops.forEach(([a, b, far], i) => { const p = K.clamp(hp - i); if (p > 0){ K.alpha(1); K.arrow(...cut(a, b), { p, color: C.accent, lw: .6, hs: 2, dash: far ? [1.2, 1] : undefined }); } });
       // legend: two entries, centred together
       const a = "upper layer: few nodes, long links", b = "bottom layer: every vector", s = { size: 2.4, color: C.muted }, L = 5, g = 1.6, G = 6, wa = K.width(a, s), wb = K.width(b, s);
       let x = 60 - (wa + wb + 2 * (L + g) + G) / 2;
-      K.alpha(up); K.line(x, 5.6, x + L, 5.6, { color: C.strong, lw: .5, dash: [1.2, 1] }); K.text(a, x + L + g, 5.6, s); x += L + g + wa + G;
-      K.line(x, 5.6, x + L, 5.6, { color: C.strong, lw: .5 }); K.text(b, x + L + g, 5.6, s);
-      K.alpha(K.seg(S, 3.28, 3.36)); label("start", P.bread[0], P.bread[1] + 3.8, "r", { color: C.accent });
+      K.alpha(up); K.line(x, 5.2, x + L, 5.2, { color: C.strong, lw: .5, dash: [1.2, 1] }); K.text(a, x + L + g, 5.2, s); x += L + g + wa + G;
+      K.line(x, 5.2, x + L, 5.2, { color: C.strong, lw: .5 }); K.text(b, x + L + g, 5.2, s);
+      K.alpha(K.seg(S, 3.28, 3.36)); label("start", P.bread[0], P.bread[1] + 3.9, "r", { size: 2.4, color: C.accent });
     }
     // 2. cosine similarity: the angle at the origin
     if (S >= 1 && S < 2){
       const pairOf = (n, t0, t1) => {
         const a = 1 - K.seg(S, t1 - .06, t1), v = P[n], d = P.dog; if (S < t0 || a <= 0) return;
-        const p = K.seg(S, t0, t0 + .2), end = q => { const l = Math.hypot(q[0] - O[0], q[1] - O[1]), u = 1.9 / l; return [K.lerp(q[0], O[0], u), K.lerp(q[1], O[1], u)]; };
+        const p = K.seg(S, t0, t0 + .2), end = q => { const l = Math.hypot(q[0] - O[0], q[1] - O[1]), u = 1.3 / l; return [K.lerp(q[0], O[0], u), K.lerp(q[1], O[1], u)]; };
         K.alpha(a); [d, v].forEach(q => K.arrow(O[0], O[1], ...end(q), { p, color: C.accent, lw: .5, hs: 2 }));
         let lo = Math.atan2(d[1] - O[1], d[0] - O[0]), hi = Math.atan2(v[1] - O[1], v[0] - O[0]); if (lo > hi) [lo, hi] = [hi, lo]; if (hi - lo > Math.PI) [lo, hi] = [hi, lo + Math.PI * 2];
         K.alpha(a * K.seg(S, t0 + .2, t0 + .28)); ctx.beginPath(); ctx.arc(O[0], O[1], 9, lo, hi); ctx.strokeStyle = C.accent; ctx.lineWidth = .55; ctx.stroke();
@@ -4603,14 +4603,14 @@ const SCENES = {
     if (S >= 2 && S < 3){
       const qa = K.seg(S, 2, 2.08);
       K.alpha(K.seg(S, 2.14, 2.2) * (1 - K.seg(S, 2.45, 2.52)) * .44); names.forEach(n => K.line(Q[0], Q[1], P[n][0], P[n][1], { color: C.strong, lw: .25, dash: [.8, .8] }));
-      K.alpha(qa); K.arrow(O[0], O[1], K.lerp(Q[0], O[0], .042), K.lerp(Q[1], O[1], .042), { p: K.seg(S, 2.04, 2.16), color: C.accent, lw: .4, dash: [1.2, 1], hs: 2 });
+      K.alpha(qa); K.arrow(O[0], O[1], K.lerp(Q[0], O[0], 1.9 / 47.5), K.lerp(Q[1], O[1], 1.9 / 47.5), { p: K.seg(S, 2.04, 2.16), color: C.accent, lw: .4, dash: [1.2, 1], hs: 2 });
     }
     // points: they start at the origin and settle in their places
     names.forEach((n, i) => {
       const t = K.io(K.seg(S, -.12 + i * .025, .2 + i * .025)), [px, py, side] = P[n], x = K.lerp(O[0], px, t), y = K.lerp(O[1], py, t);
       const hit = S >= 2.5 && S < 3 && top3.includes(n), end = S >= 3.72 && n === "dog", dim = S >= 2 && S < 3 && !top3.includes(n) ? 1 - .5 * K.seg(S, 2.45, 2.55) : 1;
       K.alpha(dim); K.dot(x, y, 1.3, { fill: hit || end ? C.accent : C.ink });
-      if (t > .97) { K.alpha(dim * K.seg(S, .3 + i * .008, .36 + i * .008)); label(n, px, n === "horse" || n === "pasta" ? py - .8 : py, side, { halo: true, color: hit || end ? C.accent : C.ink }); }
+      if (t > .97) { K.alpha(dim * K.seg(S, .3 + i * .008, .36 + i * .008)); label(n, px, py, side, { halo: true, color: hit || end ? C.accent : C.ink }); }
     });
     if (S < 3){ K.alpha(1 - K.seg(S, 2.94, 3)); K.dot(O[0], O[1], 1, { fill: C.muted }); K.text("origin", O[0] + 2.6, O[1], { size: 2.4, color: C.muted, halo: true }); }
     if (S >= 2){ K.alpha(K.seg(S, 2, 2.08)); K.dot(Q[0], Q[1], 1.9, { fill: C.accent }); label("puppy", Q[0], Q[1], "l", { color: C.accent, halo: true }); }
@@ -4623,7 +4623,7 @@ const SCENES = {
   web(K, S, time){
     const C = K.C, W = 19, WD = 28, G = 9, H = 12, HS0 = 10.5;
     // columns: client, balancer, servers (all W wide), data (WD); equal gaps G; 4..116
-    const CL = 4 + W / 2, LB = CL + W + G, SV = LB + W + G, DT = 116 - WD / 2, sR = SV + W / 2, sL = SV - W / 2, dL = DT - WD / 2, BUS = (sR + dL) / 2;
+    const CL = 4 + W / 2, LB = CL + W + G, SV = LB + W + G, DT = 116 - WD / 2, sR = SV + W / 2, sL = SV - W / 2, dL = DT - WD / 2, BUS = (sR + dL) / 2, FAN = (LB + W / 2 + sL) / 2;
     const grow = K.io(K.seg(S, 4, 4.22)), HS = K.lerp(H, HS0, grow), four = K.seg(S, 4.22, 4.36);
     const mid = K.lerp(46, 32, grow), sy = i => i > 2 ? 53 : K.lerp(18 + i * 28, 11 + i * 14, grow), CA = K.lerp(18, 18, grow), DB = K.lerp(74, 46, grow);
     const cap = (t, a, b) => { K.alpha(K.seg(S, a, a + .12) * (1 - K.seg(S, b - .06, b - .01))); K.text(t, 60, 93, { size: 2.7, align: "center", color: C.accent }); };
@@ -4633,26 +4633,27 @@ const SCENES = {
       let d = K.io(t) * seg.reduce((a, b) => a + b, 0), i = 0;
       while (i < seg.length - 1 && d > seg[i]){ d -= seg[i]; i++; }
       const f = seg[i] ? d / seg[i] : 0;
-      K.dot(K.lerp(pts[i][0], pts[i + 1][0], f), K.lerp(pts[i][1], pts[i + 1][1], f), 1.3, { fill: o.color || C.accent });
+      K.dot(K.lerp(pts[i][0], pts[i + 1][0], f), K.lerp(pts[i][1], pts[i + 1][1], f), o.r || 1.3, { fill: o.color || C.accent });
     };
-    const toData = (i, y) => [[sR, sy(i)], [BUS, sy(i)], [BUS, y], [dL, y]], back = p => p.slice().reverse();
+    const toSrv = i => [[LB + W / 2, mid], [FAN, mid], [FAN, sy(i)], [sL, sy(i)]], toData = (i, y) => [[sR, sy(i)], [BUS, sy(i)], [BUS, y], [dL, y]], back = p => p.slice().reverse();
     const aSrv = K.seg(S, .05, .2), aData = K.seg(S, .15, .32), n = four > 0 ? 4 : 3, wire = { color: C.strong };
     // wires
     K.alpha(1); K.line(CL + W / 2, mid, LB - W / 2, mid, wire);
     for (let i = 0; i < n; i++){
       const a = i === 3 ? four : 1;
-      K.alpha(aSrv * a); K.line(LB + W / 2, mid, sL, sy(i), wire);
+      K.alpha(aSrv * a); K.line(FAN, sy(i), sL, sy(i), wire);
       K.alpha(aData * a); K.line(sR, sy(i), BUS, sy(i), wire);
     }
+    K.alpha(aSrv); K.line(LB + W / 2, mid, FAN, mid, wire); K.line(FAN, sy(0), FAN, sy(2), wire);
     K.alpha(aData); K.line(BUS, Math.min(sy(0), CA), BUS, Math.max(sy(2), DB), wire);
-    if (four > 0){ K.alpha(four); K.line(BUS, sy(2), BUS, sy(3), wire); }
+    if (four > 0){ K.alpha(four); K.line(BUS, sy(2), BUS, sy(3), wire); K.line(FAN, sy(2), FAN, sy(3), wire); }
     K.alpha(aData); K.line(BUS, CA, dL, CA, wire); K.line(BUS, DB, dL, DB, wire);
     // packets run on the wires, under the boxes
     K.alpha(1);
     K.packet(CL + W / 2, mid, LB - W / 2, mid, K.seg(S, .4, .85));
     [0, 1, 2].forEach(i => {
       K.packet(CL + W / 2, mid, LB - W / 2, mid, K.seg(S, 1.02 + i * .24, 1.16 + i * .24));
-      K.packet(LB + W / 2, mid, sL, sy(i), K.seg(S, 1.18 + i * .24, 1.36 + i * .24));
+      along(toSrv(i), K.seg(S, 1.18 + i * .24, 1.36 + i * .24));
     });
     along(toData(0, CA), K.seg(S, 2.05, 2.35)); along(back(toData(0, CA)), K.seg(S, 2.45, 2.75), { color: C.ink });
     along(toData(1, CA), K.seg(S, 3.03, 3.2));
@@ -4660,7 +4661,7 @@ const SCENES = {
     along(toData(1, CA), K.seg(S, 3.7, 3.84), { color: C.ink });
     if (four >= 1) for (let k = 0; k < 8; k++){
       const t = (time * .45 + k / 8) % 1;
-      K.alpha(K.seg(S, 4.36, 4.45)); K.packet(LB + W / 2, mid, sL, sy(k % 4), t, { r: 1 });
+      K.alpha(K.seg(S, 4.36, 4.45)); along(toSrv(k % 4), t, { r: 1 });
       if (k < 4) K.packet(CL + W / 2, mid, LB - W / 2, mid, (time * .9 + k / 4) % 1, { r: 1 });
     }
     // nodes
@@ -4781,10 +4782,10 @@ const SCENES = {
       if (S >= 3 && S < 4){
         const a = seq(3, 3.1) * (1 - seq(3.94, 3.99));
         for (let k = 0; k < 4; k++){ const ph = (time * .25 + k / 4) % 1, e = Math.min(1, ph * 8, (1 - ph) * 8); K.alpha(a * e); K.dot(BX + RW / 2, y + ph * SC, 1.1, { fill: C.ink, stroke: C.bg }); K.dot(AX + ph * SC, y + RW / 2, 1.1, { fill: C.ink, stroke: C.bg }); }
-        const ls = K.lerp(2.31, 1.18, seq(3.1, 3.85)), BW = 24, bx = AX;
+        const ls = K.lerp(2.31, 1.18, seq(3.1, 3.85)), BW = 21, bx = AX;
         K.alpha(a); K.text("training loss", AC, 42, { ...T1, color: C.muted });
         [["start", 2.31, C.strong], ["now", ls, C.accent]].forEach(([t, v, col], i) => {
-          const yy = 49 + i * 7.5; K.text(t, bx, yy, { size: 2.7 }); K.rect(bx + 9, yy - 2, BW * v / 2.31, 4, .6, { fill: col }); K.text(v.toFixed(2), R, yy, { size: 2.7, align: "right", weight: 600, color: i ? C.accent : C.ink });
+          const yy = 49 + i * 7.5; K.text(t, bx, yy, { size: 2.7 }); K.rect(bx + 11, yy - 2, BW * v / 2.31, 4, .6, { fill: col }); K.text(v.toFixed(2), R, yy, { size: 2.7, align: "right", weight: 600, color: i ? C.accent : C.ink });
         });
         K.alpha(a); K.text("rank 8: B·A can only move W along a few directions", 60, 82, T1);
         cap("gradients update only B and A", 3);
@@ -4838,8 +4839,8 @@ const SCENES = {
       grid(32, 8, 56, t, a, img);
       [0, .25, .5, .75, 1].forEach((l, i) => {
         const on = a * (i ? K.seg(t, l - .06, l) : 1), cur = Math.min(4, Math.floor(t * 4 + .001)) === i;
-        if (i){ K.alpha(on); K.arrow(x(i) - G, y + h / 2, x(i), y + h / 2, { color: C.strong, hs: 1.6 }); }
         grid(x(i), y, TW, l, on, img, cur ? { stroke: C.accent, lw: .5 } : {});
+        if (i){ K.alpha(on); K.arrow(x(i) - G, y + h / 2, x(i), y + h / 2, { color: C.strong, hs: 1.6 }); }
         K.alpha(on); lab(`step ${i * 250}`, x(i) + TW / 2, y + h + 4.5, { color: cur ? C.accent : C.muted, size: 2.6 });
       });
       cap("a little noise at every step, until nothing of the image is left", a);
@@ -4869,7 +4870,7 @@ const SCENES = {
       if (mid > 0){
         const pa = K.seg(S, 2.2, 2.32) * mid, ea = K.seg(S, 2.55, 2.65) * mid, pt = "“a lighthouse by the sea at night”", o = { size: 3, weight: 600 }, pw = K.width(pt, o);
         K.alpha(pa); K.rect(26, 77, 68, 9, 2.4, { fill: C.surface, stroke: C.strong }); K.typed([pt], K.seg(S, 2.25, 2.5), 60 - pw / 2, 81.5, 0, o);
-        K.alpha(ea); K.arrow(60, 77, 60, 72.5, { color: C.accent }); K.rect(43, 64.5, 34, 8, 2.4, { fill: C.surface, stroke: C.accent }); lab("text encoder", 60, 68.5, { weight: 600 }); K.arrow(60, 64.5, 60, 57, { color: C.accent });
+        K.alpha(ea); K.rect(43, 63, 34, 8, 2.4, { fill: C.surface, stroke: C.accent }); lab("text encoder", 60, 67, { weight: 600 }); K.arrow(60, 77, 60, 71, { color: C.accent }); K.arrow(60, 63, 60, 57, { color: C.accent });
         if (S < 3) cap("start: pure random noise, no picture hidden in it", vis(2));
         else cap(`denoising step ${k} of ${steps}: predict the noise, remove some of it`, vis(3));
       }
@@ -5023,14 +5024,16 @@ const SCENES = {
         K.alpha(K.seg(S, 1.08 + to[0] * .03, 1.2 + to[0] * .03));
         key(k, cx(nl), K.lerp(slot(j), slot(nj), sp), (k === "kai" && keyOn(2.42, 2.97)) || (walk[k] && keyOn(walk[k], 3.97)));
       }));
-      // step 2: the pointers of the first leaf
+      // a bent pointer: one stroke up to the head, whose tip touches the table
+      const route = (pts, o) => { const [x, y] = pts[pts.length - 1]; K.path([...pts.slice(0, -1), [x + .24 + o.hs * .8, y]], o); K.arrow(x + .24 + o.hs * .8, y, x, y, o); };
+      // step 2: the pointers of the first leaf, each in its own lane
       const pt = K.seg(S, 1.4, 1.55) * (1 - K.seg(S, 1.94, 1.99));
-      if (pt > 0){ K.alpha(pt); ["ana", "bea", "eva"].forEach((k, j) => K.arrow(R0, slot(j), TX + TW, rowY(rows.indexOf(k)), { color: C.accent, lw: .3, hs: 1.3 })); }
+      if (pt > 0){ K.alpha(pt); ["ana", "bea", "eva"].forEach((k, j) => { const x = R0 - 3 * (j + 1), y = rowY(rows.indexOf(k)); route([[R0, slot(j)], [x, slot(j)], [x, y], [TX + TW, y]], { color: C.accent, lw: .3, hs: 1.3 }); }); }
       // step 3: from the leaf to the row
       const go = K.seg(S, 2.48, 2.62) * (1 - K.seg(S, 2.94, 2.99));
       if (go > 0){
         const x = (TX + TW + R0) / 2, y = LY + LH + 4, o = { color: C.accent, lw: .4 };
-        K.alpha(go); K.line(cx(1), LY + LH, cx(1), y, o); K.line(cx(1), y, x, y, o); K.line(x, y, x, rowY(3), o); K.arrow(x, rowY(3), TX + TW, rowY(3), { ...o, hs: 1.4 });
+        K.alpha(go); route([[cx(1), LY + LH], [cx(1), y], [x, y], [x, rowY(3)], [TX + TW, rowY(3)]], { ...o, hs: 1.4 });
       }
       // step 5: jon follows the branch between ivy and mia, and the full leaf splits
       const ja = K.seg(S, 4, 4.08) * (1 - K.seg(S, 4.3, 4.36));
@@ -5059,11 +5062,11 @@ const SCENES = {
     const df = 1 - K.seg(S, 2.94, 2.99);
     if (df > 0){
       const edit = K.seg(S, 2.03, 2.13);
-      K.alpha(df); K.rect(4, T, W, B - T, 2.4, { fill: C.surface, stroke: C.strong }); K.text("Dockerfile", 7, HEAD, { size: 2.7, color: C.muted });
-      K.alpha(df * edit); K.text("you edited app.py", 4 + W - 3, HEAD, { size: 2.6, align: "right", color: C.accent });
+      K.alpha(df); K.rect(4, T, W, B - T, 2.4, { fill: C.surface, stroke: C.strong }); K.text("Dockerfile", 8, HEAD, { size: 2.7, color: C.muted });
+      K.alpha(df * edit); K.text("you edited app.py", 4 + W - 4, HEAD, { size: 2.6, align: "right", color: C.accent });
       steps.forEach((ls, i) => {
         const building = S >= 1.1 && S < 1.9 && i < 4 && S >= 1.1 + i * .16 && S < 1.26 + i * .16, on = building || (i === 3 && edit > 0);
-        if (on){ K.alpha(df * (i === 3 && S > 2 ? edit : 1)); K.rect(5.5, cy(i) - 5.2, W - 3, 10.4, 1.6, { stroke: C.accent, lw: .4 }); }
+        if (on){ K.alpha(df * (i === 3 && S > 2 ? edit : 1)); const h = ls.length > 1 ? 10.4 : 9; K.rect(5.5, cy(i) - h / 2, W - 3, h, 1.6, { stroke: C.accent, lw: .4 }); }
         K.alpha(df); K.text(`${i + 1}`, 8, cy(i), { size: 2.5, mono: true, color: C.muted });
         const p = S >= .85 ? 1 : K.seg(S, -.1 + i * .15, .12 + i * .15);
         K.typed(ls, p, 11.5, cy(i) - (ls.length - 1) * 2.4, 4.8, { size: 2.5, mono: true, color: on ? C.accent : C.ink });
@@ -5079,7 +5082,7 @@ const SCENES = {
         const y = cy(4) + 4.5 - LH / 2 - i * (LH + LG) - (1 - t) * 4, flash = i === 3 && S >= 2.13 && S < 2.6, fresh = i === 3 && S >= 2.6, tagged = K.seg(S, 2.2 + i * .05, 2.3 + i * .05);
         K.alpha(t * df); K.rect(RX, y - LH / 2, W, LH, 2, { fill: C.surface, stroke: flash || fresh ? C.accent : C.strong, lw: flash || fresh ? .5 : .35 });
         K.text(`${i + 1}`, RX + 4, y, { size: 2.5, mono: true, color: C.muted }); K.text(n, RX + 8, y, { size: 2.6 });
-        const right = (s, al, color) => { K.alpha(al * t * df); K.text(s, RX + W - 3, y, { size: 2.4, align: "right", color }); };
+        const right = (s, al, color) => { K.alpha(al * t * df); K.text(s, RX + W - 4, y, { size: 2.4, align: "right", color }); };
         right(size, 1 - K.seg(S, 2, 2.1), C.muted);
         if (i < 3) right("cached", tagged, C.muted); else if (S < 2.6) right("rebuilding", K.seg(S, 2.13, 2.23), C.accent); else right("rebuilt, 2 s", K.seg(S, 2.6, 2.68), C.accent);
       });
@@ -5162,7 +5165,7 @@ const SCENES = {
         K.alpha(tab * seg(t0 + .16, t0 + .22)); K.rect(OX, y - H / 2, OW, H, 2, { fill: C.surface, stroke: C.strong }); K.fit(outs[i][0], OX + 2.8, y - 2.2 * K.io(sc), 24.5, { size: 2.6 });
         if (sc > 0){
           const [, ok, how] = outs[i], cx = OX + OW - 4;
-          K.alpha(tab * seg(2.07 + i * .1, 2.13 + i * .1)); txt(how, OX + 2.8, y + 2.3, 2.2, C.muted, "left", true);
+          K.alpha(tab * seg(2.07 + i * .1, 2.13 + i * .1)); txt(how, OX + 2.8, y + 2.3, 2.3, C.muted, "left", true);
           if (ok) K.check(cx, y, 2.6, C.ink); else { K.line(cx - 1.3, y - 1.3, cx + 1.3, y + 1.3, { color: C.accent, lw: .5 }); K.line(cx + 1.3, y - 1.3, cx - 1.3, y + 1.3, { color: C.accent, lw: .5 }); }
         }
       });
@@ -5175,7 +5178,7 @@ const SCENES = {
     // 4 and 5. the versions, bar by bar; the gate makes the chart shorter and takes the space below it
     if (S >= 3){
       const a = seg(3, 3.06), t = K.io(seg(4.02, 4.12)), B = K.lerp(78, 62, t), H = K.lerp(54, 38, t), GW = 36, BW = 10, gap = 3, ga = seg(4.12, 4.18);
-      const bar = (cx, v, o, lab, g) => { const h = v * H * g; K.rect(cx - BW / 2, B - h, BW, h, 0, o); if (g >= .98) txt(lab, cx, B - 3.4, 2.3, o.stroke ? C.accent : C.ink, "center", true); };
+      const bar = (cx, v, o, lab, g) => { const h = v * H * g; const x = cx - BW / 2, i = o.stroke ? .4 : 0; if (!i) K.rect(x, B - h, BW, h, 0, o); else if (h > i) K.path([[x + i, B], [x + i, B - h + i], [x + BW - i, B - h + i], [x + BW - i, B]], { color: o.stroke, lw: o.lw }); if (g >= .98) txt(lab, cx, B - 3.4, 2.3, o.stroke ? C.accent : C.ink, "center", true); };
       K.alpha(a); txt(t < .5 ? "same 200 cases, two versions" : "same 200 cases, three versions", 60, 9, 2.9, C.ink);
       // legend, centred as one line
       const legend = (items, al) => {
@@ -5192,7 +5195,7 @@ const SCENES = {
       K.alpha(a); K.line(6, B, 114, B, { color: C.strong });
       if (ga > 0){
         const cx = 6 + GW / 2 + BW + gap, y80 = B - .8 * H;
-        K.alpha(ga); bar(cx, .71, v3, "71%", K.ease(seg(4.12, 4.28))); K.line(6, B, 42, B, { color: C.strong }); K.line(6, y80, 42, y80, { color: C.accent, lw: .4, dash: [1.2, .9] });
+        K.alpha(ga); bar(cx, .71, v3, "71%", K.ease(seg(4.12, 4.28))); K.line(6, B, 42, B, { color: C.strong }); K.line(6, y80, 42, y80, { color: C.accent, lw: .4, dash: [1.2, .9] }); K.line(cx - 1.5 * BW - gap, y80, cx - BW / 2 - gap, y80, { color: C.bg, lw: .4, dash: [1.2, .9] });
         const W = 21, G = 8, Y = 81, X = i => 6 + i * (W + G);
         [["commit", C.strong, C.ink], ["run evals", C.strong, C.ink], ["v3: 71%", C.accent, C.accent], ["deploy", C.line, C.muted]].forEach(([n, st, col], i) => {
           K.alpha(seg(4.24 + i * .07, 4.32 + i * .07)); K.rect(X(i), Y - 5, W, 10, 2, { fill: C.surface, stroke: st, lw: i === 2 ? .5 : .35 }); txt(n, X(i) + W / 2, Y, 2.6, col);
