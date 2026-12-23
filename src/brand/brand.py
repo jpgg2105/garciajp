@@ -464,7 +464,8 @@ def overfit(c):
             * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t**3)
         )
     k = np.vstack(k)
-    dots(c, np.c_[X, m(X)], 16, 4, lambda p: min(np.hypot(*(k - p).T).min() - 11, np.hypot(x - p[0], y - p[1]).min() - 35))
+    # the smooth curve runs behind the orange one: one unbroken dotted line, clear only of the points
+    dots(c, np.c_[X, m(X)], 25, 5.5, lambda p: np.hypot(x - p[0], y - p[1]).min() - 35)
     c.line(k, 22, red=True)
     for a, b in zip(x, y):
         c.knock(circle(a, b, 30))

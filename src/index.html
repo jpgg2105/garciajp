@@ -6872,7 +6872,7 @@ const SCENES = {
     if (L2 > 0){
       K.alpha(L2 * head); K.text("what comes out", XR, HY, { size: 2.7, align: "center", color: C.muted });
       const no = S >= 2.72, sp = K.lerp(4.3, 3.5, k), tx = xrE + 2.4;
-      [["search_docs()", ["runs in a sandbox"]], ["read_file()", ["workspace only"]], ["send_email()", no ? ["to: records@lumen…", "no approval: blocked"] : ["needs approval"]]].forEach(([t, sub], i) => {
+      [["search_docs()", ["runs in a sandbox"]], ["read_file()", ["workspace only"]], ["send_email()", no ? k > .01 ? ["no approval: blocked"] : ["to: records@lumen…", "no approval: blocked"] : ["needs approval"]]].forEach(([t, sub], i) => {
         const [y, h] = outC[i], hot = i === 2, n = sub.length;
         K.alpha(L2 * K.seg(S, 2.04 + i * .05, 2.12 + i * .05)); K.rect(xrE, y - h / 2, CW, h, 1.8, { fill: C.surface, stroke: hot ? C.warn : C.strong, lw: hot ? .45 : .35 });
         K.text(t, tx, y - n * sp / 2, { size: 2.3, mono: true, weight: 600 });
@@ -6882,7 +6882,7 @@ const SCENES = {
       K.alpha(1); run([[mR, my], [bR, my], [bR, outC[0][0]], [xrE, outC[0][0]]], K.seg(S, 2.22, 2.42));
       run([[mR, my], [bR, my], [bR, outC[2][0]], [xrE, outC[2][0]]], K.seg(S, 2.5, 2.7), C.warn);
       K.alpha(L2 * K.seg(S, 2.42, 2.48)); K.check(cx, outC[0][0] - sp / 2, 2.4, C.ok);
-      if (no){ const y = outC[2][0] - sp; K.alpha(L2 * K.seg(S, 2.72, 2.78)); K.line(cx - 1.1, y - 1.1, cx + 1.1, y + 1.1, { color: C.warn, lw: .5 }); K.line(cx + 1.1, y - 1.1, cx - 1.1, y + 1.1, { color: C.warn, lw: .5 }); }
+      if (no){ const y = outC[2][0] - (k > .01 ? sp / 2 : sp); K.alpha(L2 * K.seg(S, 2.72, 2.78)); K.line(cx - 1.1, y - 1.1, cx + 1.1, y + 1.1, { color: C.warn, lw: .5 }); K.line(cx + 1.1, y - 1.1, cx - 1.1, y + 1.1, { color: C.warn, lw: .5 }); }
     }
     note("a tool call is a request; the harness decides whether it runs", 2.15, 2.68);
     note("the user never gave that address; in my lab the gate stopped all 12", 2.7, 3);
