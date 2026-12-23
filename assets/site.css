@@ -359,14 +359,14 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
 
 /* drawing */
 .js .plate:not(.done) img{opacity:0}
-.reveal{display:inline-block;padding:.12em .06em .3em 0;margin:-.12em -.06em -.3em 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)))}
+.reveal{display:inline-block;padding:.12em .06em .3em .06em;margin:-.12em -.06em -.3em -.06em;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)))}
 .js [data-draw]:not(.drawn) .reveal{--p:0}
 .js [data-draw]:not(.drawn) .word .stop{transform:scale(0)}
 .drawn .reveal{animation:wipe .9s var(--ease) .3s both}
 .drawn .word .stop{animation:grow .25s var(--ease) var(--stop,2.1s) both}
 /* Opening a page draws everything in the first screen: the header, each line of the opening, the buttons, and
    whatever shows below (.ini, set by initDraw with its delay). Once drawn, .settled takes the masks away. */
-.js .top>.wrap,.drawn:not(.settled)>div:first-child>:not(h1),.drawn:not(.settled) .label,.ini{-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));animation:wipe .8s var(--ease) var(--d,.2s) both}
+.js .top>.wrap,.drawn:not(.settled)>div:first-child>:not(h1,h3),.drawn:not(.settled) .label,.ini{-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));animation:wipe .8s var(--ease) var(--d,.2s) both}
 .js .top>.wrap{--d:.05s;animation-duration:1.1s}
 .js .hero:not(.drawn)>div:first-child>:not(h1),.js .head:not(.drawn)>div:first-child>:not(h1),.js [data-draw]:not(.drawn) .label{visibility:hidden}
 .hero.drawn,.head.drawn{--stop:2.5s}
@@ -374,6 +374,8 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
 .drawn>div:first-child>h1~*+*{--d:1.05s}
 .drawn>div:first-child>h1~*+*+*{--d:1.3s}
 .drawn>div:first-child>h1~*+*+*+*{--d:1.55s}
+/* Letters may reach out of their line box (the tail of a j, the foot of an A): the masks must not cut them there */
+.reveal,.js .top>.wrap,.drawn>div:first-child>*,.label,.ini{-webkit-mask-clip:no-clip;mask-clip:no-clip}
 @keyframes wipe{from{--p:0}to{--p:1}}
 @keyframes grow{from{transform:scale(0)}to{transform:none}}
 .drawn .plate .i{animation-delay:calc(.1s + var(--q)*1.1s)}
