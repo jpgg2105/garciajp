@@ -30,8 +30,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="/assets/site.css?v=6da933e397">
+<script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
+<link rel="stylesheet" href="/assets/site.css?v=d2047814d2">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -55,7 +55,9 @@
         <ol class="steps" id="steps"><li class="step on"><span class="n">1</span><h3>Start with the data</h3><p>First I decide how the data is stored. Each customer's data stays separate, and the tables should still make sense in two years.</p></li><li class="step"><span class="n">2</span><h3>Find the right text</h3><p>The model answers well only if it reads the right thing. I search by keywords and by meaning, sort the results again, and measure each part.</p></li><li class="step"><span class="n">3</span><h3>Split the hard questions</h3><p>Some questions need two searches. An agent splits them and looks for each fact. On 50 questions like that it got 90% right, and a single call got 72%.</p></li><li class="step"><span class="n">4</span><h3>Put it online</h3><p>I put it on a real server, with tests, and leave it documented so your team can carry on.</p></li></ol>
         <div class="screen" aria-hidden="true">
           <div class="bar"><span class="file" id="file">schema.sql</span><span class="sample" id="sampleTag">Sample data</span></div>
-          <div class="layer on" data-l="0"><pre class="code" id="sql"><span class="caret"></span></pre></div>
+          <div class="layer on" data-l="0"><pre class="code" id="sql"><span class="kw">create table </span>documents (
+  id          <span class="kw">uuid primary key</span>,
+  tenant_id   <span class="kw">uui</span><span class="caret"></span></pre></div>
           <div class="layer" data-l="1"><pre class="code" id="api"></pre></div>
           <div class="layer" data-l="2">
   <div class="run">
@@ -163,7 +165,7 @@
         <ol class="process"><li><h3>Intro call</h3><p>15 minutes. You tell me the problem and we see if I'm the right person for it.</p></li><li><h3>Written plan</h3><p>What I'll do, how long it takes and what it costs, in writing.</p></li><li><h3>Weekly demos</h3><p>Every week you see something working.</p></li><li><h3>Handover</h3><p>I leave it running and documented, and go through it with your team.</p></li></ol>
         <div class="open"><h3>Availability</h3><div class="sched" aria-label="Availability"><a href="/book/"><b>December</b><span>Available</span></a><a href="/book/"><b>January</b><span>Available</span></a><a href="/book/"><b>February</b><span>Available</span></a></div></div></section>
       
-  <section class="cta" data-draw="" style="--stop:1.2s">
+  <section class="cta" data-draw="">
     <h2><span class="word" style="--lsb:-0.01em"><span class="reveal">Talk</span><span class="stop"></span></span></h2>
     <p>Want to work together? Write to me and tell me what you're building.</p>
     <div class="row"><a class="btn" href="mailto:jpgarcia2154@gmail.com">Email me</a><a class="btn line" href="/resume/">Read my resume</a><a class="btn line" href="/book/">Schedule a call</a></div>
@@ -178,6 +180,6 @@
 <script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=0f7c2388d4"></script>
+<script src="/assets/site.js?v=f0e3b021f9"></script>
 </body>
 </html>

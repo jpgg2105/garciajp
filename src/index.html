@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
 <style>
 /* The channel's identity, set BlueOrange: ground, ink and accent. No fourth colour, no gradients, glows or shadows.
    Quieter tones are the ink at 55% (small text at 66%, to stay readable) and 30%.
@@ -73,7 +73,7 @@ p{margin:0;text-wrap:pretty}
 .nb{white-space:nowrap}
 
 /* header */
-.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px);border-bottom:var(--rule) solid transparent;transition:border-color .4s var(--ease),background-color .4s var(--ease)}
+.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px);border-bottom:var(--rule) solid transparent;transition:border-color .12s,background-color .12s}
 .top.scrolled{background:var(--bg);border-bottom-color:var(--line)}
 .top .wrap{height:var(--head);display:flex;align-items:center;gap:24px}
 .brand{flex:none;font-family:var(--f-word);font-size:27px;line-height:1.2;text-decoration:none;white-space:nowrap}
@@ -108,7 +108,7 @@ main{padding-bottom:96px;min-height:70vh}
 .head .plate{width:min(100%,320px)}
 .plate{position:relative;justify-self:center;align-self:center;aspect-ratio:1}
 .plate img,.plate svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.plate svg{-webkit-mask:url(/assets/art/grain.webp) 0 0/360px;mask:url(/assets/art/grain.webp) 0 0/360px}
+.plate::after{content:"";position:absolute;inset:0;background:url(/assets/art/gaps.webp) 0 0/360px;will-change:transform}   /* the tiny gaps in the ink, laid over it: a mask would be redone in every frame */
 .i{stroke:var(--ink)}.a{stroke:var(--accent)}.s,.g{fill:none;stroke-linecap:round;stroke-linejoin:round}.b{stroke-linecap:butt;stroke-linejoin:miter}.f{stroke:none}.i.f{fill:var(--ink)}.a.f{fill:var(--accent)}.k{fill:var(--bg);stroke:none}
 
 /* hero */
@@ -389,31 +389,35 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
 /* between pages: ink fades to bare paper, then the next page is drawn */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s;animation-timing-function:var(--ease)}
 
-/* drawing */
-.js .plate:not(.done) img{opacity:0}
-.reveal{display:inline-block;padding:.12em .06em .3em .06em;margin:-.12em -.06em -.3em -.06em;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)))}
-.js [data-draw]:not(.drawn) .reveal{--p:0}
+/* drawing. Nothing that is reached by scrolling is ever empty: its words are always there, and its engraving waits as a faint
+   sketch that is inked as soon as it comes up. Only the opening of a page writes its words. */
+.js .plate:not(.done) img{opacity:.22}
+.js .plate.go img{opacity:0;transition:opacity .2s 1s}
+.reveal{display:inline-block;padding:.12em .06em .3em .06em;margin:-.12em -.06em -.3em -.06em}
+.js .hero .reveal,.js .head .reveal{-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)))}
+.js .hero:not(.drawn) .reveal,.js .head:not(.drawn) .reveal{--p:0}
 .js [data-draw]:not(.drawn) .word .stop{transform:scale(0)}
-.drawn .reveal{animation:wipe .9s var(--ease) .3s both}
-.drawn .word .stop{animation:grow .25s var(--ease) var(--stop,2.1s) both}
-/* Opening a page draws everything in the first screen: the header, each line of the opening, the buttons, and
-   whatever shows below (.ini, set by initDraw with its delay). Once drawn, .settled takes the masks away. */
-.js .top>.wrap,.drawn:not(.settled)>div:first-child>:not(h1,h3),.drawn:not(.settled) .label,.ini{-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));animation:wipe .8s var(--ease) var(--d,.2s) both}
-.js .top>.wrap{--d:.05s;animation-duration:1.1s}
-.js .hero:not(.drawn)>div:first-child>:not(h1),.js .head:not(.drawn)>div:first-child>:not(h1),.js [data-draw]:not(.drawn) .label{visibility:hidden}
-.hero.drawn,.head.drawn{--stop:2.5s}
-.drawn>div:first-child>h1~*{--d:.8s}
-.drawn>div:first-child>h1~*+*{--d:1.05s}
-.drawn>div:first-child>h1~*+*+*{--d:1.3s}
-.drawn>div:first-child>h1~*+*+*+*{--d:1.55s}
+.hero.drawn .reveal,.head.drawn .reveal{animation:wipe .6s var(--ease) .1s both}
+.drawn .word .stop{animation:grow .25s var(--ease) var(--stop,.1s) both}
+/* Opening a page: the header, each line of the opening and whatever shows below it (.ini, set by initDraw with its delay, on
+   large windows). Once drawn, .settled takes the masks away. */
+.js .top>.wrap,.hero.drawn:not(.settled)>div:first-child>:not(h1),.head.drawn:not(.settled)>div:first-child>:not(h1),.hero.drawn:not(.settled) .label,.head.drawn:not(.settled) .label,.ini{-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));animation:wipe .5s var(--ease) var(--d,.05s) both}
+.js .hero:not(.drawn)>div:first-child>:not(h1),.js .head:not(.drawn)>div:first-child>:not(h1),.js .hero:not(.drawn) .label,.js .head:not(.drawn) .label{visibility:hidden}
+.hero.drawn,.head.drawn{--stop:.75s}
+.drawn>div:first-child>h1~*{--d:.3s}
+.drawn>div:first-child>h1~*+*{--d:.42s}
+.drawn>div:first-child>h1~*+*+*{--d:.54s}
+.drawn>div:first-child>h1~*+*+*+*{--d:.66s}
+/* until the script takes over, large windows keep back what .ini will draw, so nothing shows, goes and comes back */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){.js:not(.on) .page>*:not([data-draw]),.js:not(.on) body>footer{visibility:hidden}}
 /* Letters may reach out of their line box (the tail of a j, the foot of an A): the masks must not cut them there */
-.reveal,.js .top>.wrap,.drawn>div:first-child>*,.label,.ini{-webkit-mask-clip:no-clip;mask-clip:no-clip}
+.reveal,.js .top>.wrap,.hero>div:first-child>*,.head>div:first-child>*,.label,.ini{-webkit-mask-clip:no-clip;mask-clip:no-clip}
 @keyframes wipe{from{--p:0}to{--p:1}}
 @keyframes grow{from{transform:scale(0)}to{transform:none}}
-.plate.go .i{animation-delay:calc(.1s + var(--q)*1.1s)}
-.plate.go .a{animation-delay:calc(1.3s + var(--q)*.4s)}
-.plate.go .s{stroke-dasharray:1 2;animation-name:cut;animation-duration:.5s;animation-timing-function:var(--ease);animation-fill-mode:both}
-.plate.go .g,.plate.go .f,.plate.go .k{animation-name:ink;animation-duration:.3s;animation-timing-function:var(--ease);animation-fill-mode:both}
+.plate.go .i{animation-delay:calc(var(--q)*.5s)}
+.plate.go .a{animation-delay:calc(var(--q)*.5s)}   /* the accent is drawn along with the ink, not after it */
+.plate.go .s{stroke-dasharray:1 2;animation-name:cut;animation-duration:.35s;animation-timing-function:var(--ease);animation-fill-mode:both}
+.plate.go .g,.plate.go .f,.plate.go .k{animation-name:ink;animation-duration:.2s;animation-timing-function:var(--ease);animation-fill-mode:both}
 @keyframes cut{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 @keyframes ink{from{opacity:0}to{opacity:1}}
 
@@ -629,13 +633,13 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
 @media (min-width:761px) and (min-height:500px){.measure .short,.flow .arrow:not(.next){display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms !important;animation:none !important;scroll-behavior:auto !important}
-  .js [data-draw]:not(.drawn) .reveal{--p:1}
-  .js .hero:not(.drawn)>div:first-child>*,.js .head:not(.drawn)>div:first-child>*,.js [data-draw]:not(.drawn) .label{visibility:visible !important}
+  .js .hero:not(.drawn) .reveal,.js .head:not(.drawn) .reveal{--p:1}
+  .js .hero:not(.drawn)>div:first-child>*,.js .head:not(.drawn)>div:first-child>*,.js .hero:not(.drawn) .label,.js .head:not(.drawn) .label{visibility:visible !important}
   .js [data-draw]:not(.drawn) .word .stop{transform:none}
   .js .plate:not(.done) img{opacity:1}
   .plate.go .s{stroke-dasharray:none}
 }
-.plate.go .up{animation-name:up;animation-duration:.5s}
+.plate.go .up{animation-name:up;animation-duration:.4s}
 @keyframes up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
 @media (prefers-reduced-motion:reduce){.plate.go .up{animation:none !important}}
 /* phones, upright and on their side */
@@ -4246,8 +4250,8 @@ function initStage(){
     const idx = Math.min(3, Math.floor(p * 4));
     const local = p * 4 - idx;
     bar.style.transform = `scaleX(${p})`;
-    if (idx === 0) sqlEl.innerHTML = typed(SQL, Math.round(sqlLen * Math.min(1, local / .85)), true);
-    if (idx === 1) apiEl.innerHTML = typed(API, Math.round(apiLen * Math.min(1, local / .8)), local < .8);
+    if (idx === 0) sqlEl.innerHTML = typed(SQL, Math.round(sqlLen * Math.min(1, .3 + local / .8)), true);
+    if (idx === 1) apiEl.innerHTML = typed(API, Math.round(apiLen * Math.min(1, .3 + local / .8)), local < .56);
     if (idx > 0 && cur === 0) sqlEl.innerHTML = typed(SQL, sqlLen);
     if (idx === cur) return;
     cur = idx;
@@ -7532,7 +7536,7 @@ function initExplainer(){
     list.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
     list.classList.toggle("fade-top", top > 1); list.classList.toggle("fade-bottom", total > col && top < total - col - 1);
   };
-  let P = 0, Pd = -1, last = 0, cur = -1, raf = 0, visible = true, alive = true, done = false;
+  let P = 0, Pd = -1, last = 0, cur = -1, raf = 0, t1 = 0, visible = true, alive = true, done = false;
   const setP = p => {
     P = Math.min(.9999, Math.max(0, p));
     if (!done && P > .97){ done = true; GA.event("explainer-finished/" + location.pathname.split("/").filter(Boolean).pop()); }
@@ -7547,8 +7551,10 @@ function initExplainer(){
     if (!alive || !visible) { raf = 0; return; }
     if (now - lastC > 300){ C = exColors(); lastC = now; }
     const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
-    Pd = Pd < 0 ? P : Pd + (P - Pd) * (1 - Math.exp(-dt * 10));
-    const S = Pd * N, idx = Math.min(N - 1, Math.floor(S));
+    Pd = Pd < 0 ? P : Pd + (P - Pd) * (1 - Math.exp(-dt * 16));
+    /* Each step draws most of itself in the first part of its scroll, and the first one starts on its own when it comes up */
+    if (!t1 && track.getBoundingClientRect().top < innerHeight * .75) t1 = now;
+    const raw = Pd * N, idx = Math.min(N - 1, Math.floor(raw)), q = raw - idx, S = Math.max(idx + 1 - Math.pow(1 - q, 1.7), t1 ? .55 * Math.min(1, (now - t1) / 1100) : 0);
     if (idx !== cur){ cur = idx; steps.forEach((s, i) => s.classList.toggle("on", i === idx)); follow(idx); }
     bar.style.transform = `scaleX(${Pd})`;
     exDraw(canvas, scene, S, (now - t0) / 1000, C);
@@ -7572,12 +7578,13 @@ function initFigures(){
   figIO = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const c = e.target, t0 = performance.now(); figIO.unobserve(c);
-    const f = now => { if (!c.isConnected) return; const t = (now - t0) / 1000; paint(c, Math.min(.9, .02 + t / 3.6 * .88), t); if (t < 3.7) requestAnimationFrame(f); else c.dataset.done = 1; };
+    const f = now => { if (!c.isConnected) return; const t = (now - t0) / 1000; paint(c, .3 + .6 * Math.min(1, t / 1.4), t); if (t < 1.4) requestAnimationFrame(f); else c.dataset.done = 1; };
     requestAnimationFrame(f);
-  }), { threshold: .55 });
+  }), { rootMargin: "0px 0px -5% 0px" });
+  figs.forEach(c => paint(c, .3, 0));      // half drawn while they wait
   figs.forEach(c => figIO.observe(c));
 }
-addEventListener("resize", () => document.querySelectorAll("canvas.fig[data-done]").forEach(c => exDraw(c, c.dataset.scene, +c.dataset.step + .9, 3.7, exColors())));
+addEventListener("resize", () => document.querySelectorAll("canvas.fig[data-done]").forEach(c => exDraw(c, c.dataset.scene, +c.dataset.step + .9, 1.4, exColors())));
 
 /* ===================== views ===================== */
 const monthKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
@@ -7681,7 +7688,7 @@ const shareHTML = p => {
 };
 const socials = () => [["github","GitHub"],["linkedin","LinkedIn"],["x","X"],["youtube","YouTube"]].filter(([k]) => SITE.links[k]).map(([k, n]) => `<a href="${esc(SITE.links[k])}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${ICONS[k].replace(/(<svg[^>]*>)([\s\S]*)<\/svg>/, '$1<filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale=".9" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#worn)">$2</g></svg>')}</a>`).join("");
 const ctaHTML = () => { const [w, t, mail, cv, call] = T.talk || ["Talk", "Want to work together? Write to me and tell me what you're building.", "Email me", "Read my resume", "Schedule a call"]; return `
-  <section class="cta" data-draw style="--stop:1.2s">
+  <section class="cta" data-draw>
     <h2>${wordHTML(w)}</h2>
     <p>${t}</p>
     <div class="row"><a class="btn" href="mailto:${esc(SITE.email)}">${mail}</a><a class="btn line" href="${url("/resume/")}">${cv}</a><a class="btn line" href="${url("/book/")}">${call}</a></div>
@@ -7951,30 +7958,30 @@ function initDraw(){
   const draw = pl => {
     if (reduce){ pl.classList.add("done", "go"); return; }
     getArt(pl.dataset.art).then(t => {
-      const alt = pl.querySelector("img").alt;
-      pl.innerHTML = t.replace(/ width="[^"]*" height="[^"]*"/, "").replace(/<style>.*?<\/style>/, "").replace("<svg", `<svg ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'}`);
+      const img = pl.querySelector("img"), alt = img.alt; img.alt = ""; img.setAttribute("aria-hidden", "true");   // the sketch stays under the ink until it is done
+      if (!pl.querySelector("svg")) img.insertAdjacentHTML("afterend", t.replace(/ width="[^"]*" height="[^"]*"/, "").replace(/<style>.*?<\/style>/, "").replace("<svg", `<svg ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'}`));
     }).catch(() => pl.classList.add("done")).then(() => pl.classList.add("go"));
   };
   // the rest of the first screen, from top to bottom
-  if (!reduce && !scrollY) document.querySelectorAll(".page>*:not([data-draw]), body>footer").forEach(sec => {
+  document.documentElement.classList.add("on");
+  if (!reduce && !scrollY && innerWidth > 760) document.querySelectorAll(".page>*:not([data-draw]), body>footer").forEach(sec => {
     if (sec.getBoundingClientRect().top >= innerHeight) return;
     const parts = [...sec.children].flatMap(c => c.matches(".toc>ol,.posts,.projs,.offers,.groups,.process,.book,.cv,.about-body,.steps") ? [...c.children] : c.matches(".build") ? [] : [c]);
     parts.forEach(c => {
       const y = c.getBoundingClientRect().top; if (y >= innerHeight * .94) return;
-      c.style.setProperty("--d", (.9 + .9 * y / innerHeight).toFixed(2) + "s"); c.classList.add("ini");
-      setTimeout(() => c.classList.remove("ini"), 3000);
+      c.style.setProperty("--d", (.25 + .45 * y / innerHeight).toFixed(2) + "s"); c.classList.add("ini");
+      setTimeout(() => c.classList.remove("ini"), 1600);
     });
   });
   const textIO = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    const b = e.target.closest("[data-draw]"), pl = b.querySelector(".plate"); textIO.unobserve(e.target);
-    b.classList.add("drawn"); setTimeout(() => b.classList.add("settled"), 3000);
-    if (pl && !reduce) getArt(pl.dataset.art).catch(() => {});   // ready by the time it comes up
-  }), { rootMargin: `0px 0px -${innerWidth < 761 ? 30 : 14}% 0px` });
-  const plateIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ plateIO.unobserve(e.target); draw(e.target); } }), { threshold: .45 });
+    const b = e.target.closest("[data-draw]"); textIO.unobserve(e.target);
+    b.classList.add("drawn"); setTimeout(() => b.classList.add("settled"), 1600);
+  }), { rootMargin: "0px 0px -5% 0px" });
+  const plateIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ plateIO.unobserve(e.target); draw(e.target); } }), { rootMargin: "0px 0px -3% 0px" });
   document.querySelectorAll("[data-draw]").forEach(b => {
     const pl = b.querySelector(".plate"), first = [...b.children].find(c => c !== pl && !c.contains(pl)) || b;
-    textIO.observe(first); if (pl) plateIO.observe(pl);
+    textIO.observe(first); if (pl){ plateIO.observe(pl); if (!reduce) getArt(pl.dataset.art).catch(() => {}); }   // fetched now, so that it can start at once
   });
   drawIO = { disconnect(){ textIO.disconnect(); plateIO.disconnect(); } };
 }

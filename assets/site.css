@@ -41,7 +41,7 @@ p{margin:0;text-wrap:pretty}
 .nb{white-space:nowrap}
 
 /* header */
-.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px);border-bottom:var(--rule) solid transparent;transition:border-color .4s var(--ease),background-color .4s var(--ease)}
+.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px);border-bottom:var(--rule) solid transparent;transition:border-color .12s,background-color .12s}
 .top.scrolled{background:var(--bg);border-bottom-color:var(--line)}
 .top .wrap{height:var(--head);display:flex;align-items:center;gap:24px}
 .brand{flex:none;font-family:var(--f-word);font-size:27px;line-height:1.2;text-decoration:none;white-space:nowrap}
@@ -76,7 +76,7 @@ main{padding-bottom:96px;min-height:70vh}
 .head .plate{width:min(100%,320px)}
 .plate{position:relative;justify-self:center;align-self:center;aspect-ratio:1}
 .plate img,.plate svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.plate svg{-webkit-mask:url(/assets/art/grain.webp) 0 0/360px;mask:url(/assets/art/grain.webp) 0 0/360px}
+.plate::after{content:"";position:absolute;inset:0;background:url(/assets/art/gaps.webp) 0 0/360px;will-change:transform}   /* the tiny gaps in the ink, laid over it: a mask would be redone in every frame */
 .i{stroke:var(--ink)}.a{stroke:var(--accent)}.s,.g{fill:none;stroke-linecap:round;stroke-linejoin:round}.b{stroke-linecap:butt;stroke-linejoin:miter}.f{stroke:none}.i.f{fill:var(--ink)}.a.f{fill:var(--accent)}.k{fill:var(--bg);stroke:none}
 
 /* hero */
@@ -357,31 +357,35 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
 /* between pages: ink fades to bare paper, then the next page is drawn */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s;animation-timing-function:var(--ease)}
 
-/* drawing */
-.js .plate:not(.done) img{opacity:0}
-.reveal{display:inline-block;padding:.12em .06em .3em .06em;margin:-.12em -.06em -.3em -.06em;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)))}
-.js [data-draw]:not(.drawn) .reveal{--p:0}
+/* drawing. Nothing that is reached by scrolling is ever empty: its words are always there, and its engraving waits as a faint
+   sketch that is inked as soon as it comes up. Only the opening of a page writes its words. */
+.js .plate:not(.done) img{opacity:.22}
+.js .plate.go img{opacity:0;transition:opacity .2s 1s}
+.reveal{display:inline-block;padding:.12em .06em .3em .06em;margin:-.12em -.06em -.3em -.06em}
+.js .hero .reveal,.js .head .reveal{-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)))}
+.js .hero:not(.drawn) .reveal,.js .head:not(.drawn) .reveal{--p:0}
 .js [data-draw]:not(.drawn) .word .stop{transform:scale(0)}
-.drawn .reveal{animation:wipe .9s var(--ease) .3s both}
-.drawn .word .stop{animation:grow .25s var(--ease) var(--stop,2.1s) both}
-/* Opening a page draws everything in the first screen: the header, each line of the opening, the buttons, and
-   whatever shows below (.ini, set by initDraw with its delay). Once drawn, .settled takes the masks away. */
-.js .top>.wrap,.drawn:not(.settled)>div:first-child>:not(h1,h3),.drawn:not(.settled) .label,.ini{-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));animation:wipe .8s var(--ease) var(--d,.2s) both}
-.js .top>.wrap{--d:.05s;animation-duration:1.1s}
-.js .hero:not(.drawn)>div:first-child>:not(h1),.js .head:not(.drawn)>div:first-child>:not(h1),.js [data-draw]:not(.drawn) .label{visibility:hidden}
-.hero.drawn,.head.drawn{--stop:2.5s}
-.drawn>div:first-child>h1~*{--d:.8s}
-.drawn>div:first-child>h1~*+*{--d:1.05s}
-.drawn>div:first-child>h1~*+*+*{--d:1.3s}
-.drawn>div:first-child>h1~*+*+*+*{--d:1.55s}
+.hero.drawn .reveal,.head.drawn .reveal{animation:wipe .6s var(--ease) .1s both}
+.drawn .word .stop{animation:grow .25s var(--ease) var(--stop,.1s) both}
+/* Opening a page: the header, each line of the opening and whatever shows below it (.ini, set by initDraw with its delay, on
+   large windows). Once drawn, .settled takes the masks away. */
+.js .top>.wrap,.hero.drawn:not(.settled)>div:first-child>:not(h1),.head.drawn:not(.settled)>div:first-child>:not(h1),.hero.drawn:not(.settled) .label,.head.drawn:not(.settled) .label,.ini{-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));animation:wipe .5s var(--ease) var(--d,.05s) both}
+.js .hero:not(.drawn)>div:first-child>:not(h1),.js .head:not(.drawn)>div:first-child>:not(h1),.js .hero:not(.drawn) .label,.js .head:not(.drawn) .label{visibility:hidden}
+.hero.drawn,.head.drawn{--stop:.75s}
+.drawn>div:first-child>h1~*{--d:.3s}
+.drawn>div:first-child>h1~*+*{--d:.42s}
+.drawn>div:first-child>h1~*+*+*{--d:.54s}
+.drawn>div:first-child>h1~*+*+*+*{--d:.66s}
+/* until the script takes over, large windows keep back what .ini will draw, so nothing shows, goes and comes back */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){.js:not(.on) .page>*:not([data-draw]),.js:not(.on) body>footer{visibility:hidden}}
 /* Letters may reach out of their line box (the tail of a j, the foot of an A): the masks must not cut them there */
-.reveal,.js .top>.wrap,.drawn>div:first-child>*,.label,.ini{-webkit-mask-clip:no-clip;mask-clip:no-clip}
+.reveal,.js .top>.wrap,.hero>div:first-child>*,.head>div:first-child>*,.label,.ini{-webkit-mask-clip:no-clip;mask-clip:no-clip}
 @keyframes wipe{from{--p:0}to{--p:1}}
 @keyframes grow{from{transform:scale(0)}to{transform:none}}
-.plate.go .i{animation-delay:calc(.1s + var(--q)*1.1s)}
-.plate.go .a{animation-delay:calc(1.3s + var(--q)*.4s)}
-.plate.go .s{stroke-dasharray:1 2;animation-name:cut;animation-duration:.5s;animation-timing-function:var(--ease);animation-fill-mode:both}
-.plate.go .g,.plate.go .f,.plate.go .k{animation-name:ink;animation-duration:.3s;animation-timing-function:var(--ease);animation-fill-mode:both}
+.plate.go .i{animation-delay:calc(var(--q)*.5s)}
+.plate.go .a{animation-delay:calc(var(--q)*.5s)}   /* the accent is drawn along with the ink, not after it */
+.plate.go .s{stroke-dasharray:1 2;animation-name:cut;animation-duration:.35s;animation-timing-function:var(--ease);animation-fill-mode:both}
+.plate.go .g,.plate.go .f,.plate.go .k{animation-name:ink;animation-duration:.2s;animation-timing-function:var(--ease);animation-fill-mode:both}
 @keyframes cut{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 @keyframes ink{from{opacity:0}to{opacity:1}}
 
@@ -597,13 +601,13 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
 @media (min-width:761px) and (min-height:500px){.measure .short,.flow .arrow:not(.next){display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms !important;animation:none !important;scroll-behavior:auto !important}
-  .js [data-draw]:not(.drawn) .reveal{--p:1}
-  .js .hero:not(.drawn)>div:first-child>*,.js .head:not(.drawn)>div:first-child>*,.js [data-draw]:not(.drawn) .label{visibility:visible !important}
+  .js .hero:not(.drawn) .reveal,.js .head:not(.drawn) .reveal{--p:1}
+  .js .hero:not(.drawn)>div:first-child>*,.js .head:not(.drawn)>div:first-child>*,.js .hero:not(.drawn) .label,.js .head:not(.drawn) .label{visibility:visible !important}
   .js [data-draw]:not(.drawn) .word .stop{transform:none}
   .js .plate:not(.done) img{opacity:1}
   .plate.go .s{stroke-dasharray:none}
 }
-.plate.go .up{animation-name:up;animation-duration:.5s}
+.plate.go .up{animation-name:up;animation-duration:.4s}
 @keyframes up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
 @media (prefers-reduced-motion:reduce){.plate.go .up{animation:none !important}}
 /* phones, upright and on their side */

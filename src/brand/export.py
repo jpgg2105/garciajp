@@ -95,7 +95,7 @@ for name, art in DRAW.items():
 # paper (background) and grain (tiny gaps in the ink)
 g = cv2.resize(ground("BlueOrange"), (1920, 1080), interpolation=cv2.INTER_AREA)
 Image.fromarray(g).save(ART / "paper.webp", quality=93, method=6)
-a = GRAIN[:480, :480]; Image.fromarray(np.dstack([np.zeros((480, 480, 3), "u1"), a])).save(ART / "grain.webp", quality=60, alpha_quality=60, method=6)
+a = 255 - GRAIN[:480, :480]; Image.fromarray(np.dstack([np.full((480, 480, 3), (18, 44, 78), "u1"), a])).save(ART / "gaps.webp", quality=60, alpha_quality=60, method=6)      # the ground seen through tiny gaps in the ink
 
 # favicons: the whole bell, centred, clear of the edges
 G, I, A = [np.array(v, "f4") for v in PAL["BlueOrange"]]; gr = GRAIN.astype("f4") / 255

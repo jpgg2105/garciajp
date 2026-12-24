@@ -266,8 +266,8 @@ function initStage(){
     const idx = Math.min(3, Math.floor(p * 4));
     const local = p * 4 - idx;
     bar.style.transform = `scaleX(${p})`;
-    if (idx === 0) sqlEl.innerHTML = typed(SQL, Math.round(sqlLen * Math.min(1, local / .85)), true);
-    if (idx === 1) apiEl.innerHTML = typed(API, Math.round(apiLen * Math.min(1, local / .8)), local < .8);
+    if (idx === 0) sqlEl.innerHTML = typed(SQL, Math.round(sqlLen * Math.min(1, .3 + local / .8)), true);
+    if (idx === 1) apiEl.innerHTML = typed(API, Math.round(apiLen * Math.min(1, .3 + local / .8)), local < .56);
     if (idx > 0 && cur === 0) sqlEl.innerHTML = typed(SQL, sqlLen);
     if (idx === cur) return;
     cur = idx;
@@ -3552,7 +3552,7 @@ function initExplainer(){
     list.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
     list.classList.toggle("fade-top", top > 1); list.classList.toggle("fade-bottom", total > col && top < total - col - 1);
   };
-  let P = 0, Pd = -1, last = 0, cur = -1, raf = 0, visible = true, alive = true, done = false;
+  let P = 0, Pd = -1, last = 0, cur = -1, raf = 0, t1 = 0, visible = true, alive = true, done = false;
   const setP = p => {
     P = Math.min(.9999, Math.max(0, p));
     if (!done && P > .97){ done = true; GA.event("explainer-finished/" + location.pathname.split("/").filter(Boolean).pop()); }
@@ -3567,8 +3567,10 @@ function initExplainer(){
     if (!alive || !visible) { raf = 0; return; }
     if (now - lastC > 300){ C = exColors(); lastC = now; }
     const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
-    Pd = Pd < 0 ? P : Pd + (P - Pd) * (1 - Math.exp(-dt * 10));
-    const S = Pd * N, idx = Math.min(N - 1, Math.floor(S));
+    Pd = Pd < 0 ? P : Pd + (P - Pd) * (1 - Math.exp(-dt * 16));
+    /* Each step draws most of itself in the first part of its scroll, and the first one starts on its own when it comes up */
+    if (!t1 && track.getBoundingClientRect().top < innerHeight * .75) t1 = now;
+    const raw = Pd * N, idx = Math.min(N - 1, Math.floor(raw)), q = raw - idx, S = Math.max(idx + 1 - Math.pow(1 - q, 1.7), t1 ? .55 * Math.min(1, (now - t1) / 1100) : 0);
     if (idx !== cur){ cur = idx; steps.forEach((s, i) => s.classList.toggle("on", i === idx)); follow(idx); }
     bar.style.transform = `scaleX(${Pd})`;
     exDraw(canvas, scene, S, (now - t0) / 1000, C);
@@ -3592,12 +3594,13 @@ function initFigures(){
   figIO = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const c = e.target, t0 = performance.now(); figIO.unobserve(c);
-    const f = now => { if (!c.isConnected) return; const t = (now - t0) / 1000; paint(c, Math.min(.9, .02 + t / 3.6 * .88), t); if (t < 3.7) requestAnimationFrame(f); else c.dataset.done = 1; };
+    const f = now => { if (!c.isConnected) return; const t = (now - t0) / 1000; paint(c, .3 + .6 * Math.min(1, t / 1.4), t); if (t < 1.4) requestAnimationFrame(f); else c.dataset.done = 1; };
     requestAnimationFrame(f);
-  }), { threshold: .55 });
+  }), { rootMargin: "0px 0px -5% 0px" });
+  figs.forEach(c => paint(c, .3, 0));      // half drawn while they wait
   figs.forEach(c => figIO.observe(c));
 }
-addEventListener("resize", () => document.querySelectorAll("canvas.fig[data-done]").forEach(c => exDraw(c, c.dataset.scene, +c.dataset.step + .9, 3.7, exColors())));
+addEventListener("resize", () => document.querySelectorAll("canvas.fig[data-done]").forEach(c => exDraw(c, c.dataset.scene, +c.dataset.step + .9, 1.4, exColors())));
 
 /* ===================== views ===================== */
 const monthKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
@@ -3701,7 +3704,7 @@ const shareHTML = p => {
 };
 const socials = () => [["github","GitHub"],["linkedin","LinkedIn"],["x","X"],["youtube","YouTube"]].filter(([k]) => SITE.links[k]).map(([k, n]) => `<a href="${esc(SITE.links[k])}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${ICONS[k].replace(/(<svg[^>]*>)([\s\S]*)<\/svg>/, '$1<filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale=".9" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#worn)">$2</g></svg>')}</a>`).join("");
 const ctaHTML = () => { const [w, t, mail, cv, call] = T.talk || ["Talk", "Want to work together? Write to me and tell me what you're building.", "Email me", "Read my resume", "Schedule a call"]; return `
-  <section class="cta" data-draw style="--stop:1.2s">
+  <section class="cta" data-draw>
     <h2>${wordHTML(w)}</h2>
     <p>${t}</p>
     <div class="row"><a class="btn" href="mailto:${esc(SITE.email)}">${mail}</a><a class="btn line" href="${url("/resume/")}">${cv}</a><a class="btn line" href="${url("/book/")}">${call}</a></div>
@@ -3971,30 +3974,30 @@ function initDraw(){
   const draw = pl => {
     if (reduce){ pl.classList.add("done", "go"); return; }
     getArt(pl.dataset.art).then(t => {
-      const alt = pl.querySelector("img").alt;
-      pl.innerHTML = t.replace(/ width="[^"]*" height="[^"]*"/, "").replace(/<style>.*?<\/style>/, "").replace("<svg", `<svg ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'}`);
+      const img = pl.querySelector("img"), alt = img.alt; img.alt = ""; img.setAttribute("aria-hidden", "true");   // the sketch stays under the ink until it is done
+      if (!pl.querySelector("svg")) img.insertAdjacentHTML("afterend", t.replace(/ width="[^"]*" height="[^"]*"/, "").replace(/<style>.*?<\/style>/, "").replace("<svg", `<svg ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'}`));
     }).catch(() => pl.classList.add("done")).then(() => pl.classList.add("go"));
   };
   // the rest of the first screen, from top to bottom
-  if (!reduce && !scrollY) document.querySelectorAll(".page>*:not([data-draw]), body>footer").forEach(sec => {
+  document.documentElement.classList.add("on");
+  if (!reduce && !scrollY && innerWidth > 760) document.querySelectorAll(".page>*:not([data-draw]), body>footer").forEach(sec => {
     if (sec.getBoundingClientRect().top >= innerHeight) return;
     const parts = [...sec.children].flatMap(c => c.matches(".toc>ol,.posts,.projs,.offers,.groups,.process,.book,.cv,.about-body,.steps") ? [...c.children] : c.matches(".build") ? [] : [c]);
     parts.forEach(c => {
       const y = c.getBoundingClientRect().top; if (y >= innerHeight * .94) return;
-      c.style.setProperty("--d", (.9 + .9 * y / innerHeight).toFixed(2) + "s"); c.classList.add("ini");
-      setTimeout(() => c.classList.remove("ini"), 3000);
+      c.style.setProperty("--d", (.25 + .45 * y / innerHeight).toFixed(2) + "s"); c.classList.add("ini");
+      setTimeout(() => c.classList.remove("ini"), 1600);
     });
   });
   const textIO = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    const b = e.target.closest("[data-draw]"), pl = b.querySelector(".plate"); textIO.unobserve(e.target);
-    b.classList.add("drawn"); setTimeout(() => b.classList.add("settled"), 3000);
-    if (pl && !reduce) getArt(pl.dataset.art).catch(() => {});   // ready by the time it comes up
-  }), { rootMargin: `0px 0px -${innerWidth < 761 ? 30 : 14}% 0px` });
-  const plateIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ plateIO.unobserve(e.target); draw(e.target); } }), { threshold: .45 });
+    const b = e.target.closest("[data-draw]"); textIO.unobserve(e.target);
+    b.classList.add("drawn"); setTimeout(() => b.classList.add("settled"), 1600);
+  }), { rootMargin: "0px 0px -5% 0px" });
+  const plateIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ plateIO.unobserve(e.target); draw(e.target); } }), { rootMargin: "0px 0px -3% 0px" });
   document.querySelectorAll("[data-draw]").forEach(b => {
     const pl = b.querySelector(".plate"), first = [...b.children].find(c => c !== pl && !c.contains(pl)) || b;
-    textIO.observe(first); if (pl) plateIO.observe(pl);
+    textIO.observe(first); if (pl){ plateIO.observe(pl); if (!reduce) getArt(pl.dataset.art).catch(() => {}); }   // fetched now, so that it can start at once
   });
   drawIO = { disconnect(){ textIO.disconnect(); plateIO.disconnect(); } };
 }

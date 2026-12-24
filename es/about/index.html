@@ -30,8 +30,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="/assets/site.css?v=6da933e397">
+<script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
+<link rel="stylesheet" href="/assets/site.css?v=d2047814d2">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -55,7 +55,9 @@
         <ol class="steps" id="steps"><li class="step on"><span class="n">1</span><h3>Empiezo por los datos</h3><p>Primero decido cómo se guardan. Los datos de cada cliente quedan separados, y las tablas se tienen que entender también dentro de dos años.</p></li><li class="step"><span class="n">2</span><h3>Busco el texto justo</h3><p>El modelo responde bien solo si lee lo correcto. Busco por palabras y por significado, reordeno los resultados y mido cada parte.</p></li><li class="step"><span class="n">3</span><h3>Divido las preguntas difíciles</h3><p>Algunas preguntas necesitan dos búsquedas. Un agente las divide y busca cada dato. En 50 preguntas así acertó el 90%, y una sola llamada el 72%.</p></li><li class="step"><span class="n">4</span><h3>Lo pongo en línea</h3><p>Lo subo a un servidor real, con tests, y lo dejo documentado para que tu equipo pueda seguir.</p></li></ol>
         <div class="screen" aria-hidden="true">
           <div class="bar"><span class="file" id="file">schema.sql</span><span class="sample" id="sampleTag">Datos de ejemplo</span></div>
-          <div class="layer on" data-l="0"><pre class="code" id="sql"><span class="caret"></span></pre></div>
+          <div class="layer on" data-l="0"><pre class="code" id="sql"><span class="kw">create table </span>documents (
+  id          <span class="kw">uuid primary key</span>,
+  tenant_id   <span class="kw">uui</span><span class="caret"></span></pre></div>
           <div class="layer" data-l="1"><pre class="code" id="api"></pre></div>
           <div class="layer" data-l="2">
   <div class="run">
@@ -163,7 +165,7 @@
         <ol class="process"><li><h3>Primera llamada</h3><p>15 minutos. Me contás el problema y vemos si soy la persona indicada.</p></li><li><h3>Plan escrito</h3><p>Qué voy a hacer, cuánto tarda y cuánto cuesta, por escrito.</p></li><li><h3>Demos semanales</h3><p>Todas las semanas ves algo funcionando.</p></li><li><h3>Entrega</h3><p>Lo dejo funcionando y documentado, y lo repaso con tu equipo.</p></li></ol>
         <div class="open"><h3>Disponibilidad</h3><div class="sched" aria-label="Disponibilidad"><a href="/es/book/"><b>diciembre</b><span>Disponible</span></a><a href="/es/book/"><b>enero</b><span>Disponible</span></a><a href="/es/book/"><b>febrero</b><span>Disponible</span></a></div></div></section>
       
-  <section class="cta" data-draw="" style="--stop:1.2s">
+  <section class="cta" data-draw="">
     <h2><span class="word" style="--lsb:-0.046em"><span class="reveal">Hablemos</span><span class="stop"></span></span></h2>
     <p>¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.</p>
     <div class="row"><a class="btn" href="mailto:jpgarcia2154@gmail.com">Escribime</a><a class="btn line" href="/es/resume/">Ver mi CV</a><a class="btn line" href="/es/book/">Agendar una llamada</a></div>
@@ -178,6 +180,6 @@
 <script src="/assets/es.js?v=363fce0e73"></script><script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=0f7c2388d4"></script>
+<script src="/assets/site.js?v=f0e3b021f9"></script>
 </body>
 </html>
