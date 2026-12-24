@@ -3594,7 +3594,7 @@ function initFigures(){
     const c = e.target, t0 = performance.now(); figIO.unobserve(c);
     const f = now => { if (!c.isConnected) return; const t = (now - t0) / 1000; paint(c, Math.min(.9, .02 + t / 3.6 * .88), t); if (t < 3.7) requestAnimationFrame(f); else c.dataset.done = 1; };
     requestAnimationFrame(f);
-  }), { threshold: .35 });
+  }), { threshold: .55 });
   figs.forEach(c => figIO.observe(c));
 }
 addEventListener("resize", () => document.querySelectorAll("canvas.fig[data-done]").forEach(c => exDraw(c, c.dataset.scene, +c.dataset.step + .9, 3.7, exColors())));
@@ -3967,27 +3967,36 @@ let drawIO = null;
 function initDraw(){
   if (window.__PRERENDER__) return;
   if (drawIO) drawIO.disconnect();
-  const show = b => {
-    const pl = b.querySelector(".plate"), name = pl && pl.dataset.art;
-    if (!pl || reduce){ if (pl) pl.classList.add("done"); b.classList.add("drawn"); return; }
-    getArt(name).then(t => {
+  /* On a phone the drawing of a block is under its text, so each of the two starts when it is itself on the screen */
+  const draw = pl => {
+    if (reduce){ pl.classList.add("done", "go"); return; }
+    getArt(pl.dataset.art).then(t => {
       const alt = pl.querySelector("img").alt;
       pl.innerHTML = t.replace(/ width="[^"]*" height="[^"]*"/, "").replace(/<style>.*?<\/style>/, "").replace("<svg", `<svg ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'}`);
-    }).catch(() => pl.classList.add("done")).then(() => b.classList.add("drawn"));
+    }).catch(() => pl.classList.add("done")).then(() => pl.classList.add("go"));
   };
   // the rest of the first screen, from top to bottom
   if (!reduce && !scrollY) document.querySelectorAll(".page>*:not([data-draw]), body>footer").forEach(sec => {
     if (sec.getBoundingClientRect().top >= innerHeight) return;
     const parts = [...sec.children].flatMap(c => c.matches(".toc>ol,.posts,.projs,.offers,.groups,.process,.book,.cv,.about-body,.steps") ? [...c.children] : c.matches(".build") ? [] : [c]);
     parts.forEach(c => {
-      const y = c.getBoundingClientRect().top; if (y >= innerHeight) return;
+      const y = c.getBoundingClientRect().top; if (y >= innerHeight * .94) return;
       c.style.setProperty("--d", (.9 + .9 * y / innerHeight).toFixed(2) + "s"); c.classList.add("ini");
       setTimeout(() => c.classList.remove("ini"), 3000);
     });
   });
-  const settle = b => setTimeout(() => b.classList.add("settled"), 3000);
-  drawIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ drawIO.unobserve(e.target); show(e.target); settle(e.target); } }), { threshold:.2 });
-  document.querySelectorAll("[data-draw]").forEach(b => drawIO.observe(b));
+  const textIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const b = e.target.closest("[data-draw]"), pl = b.querySelector(".plate"); textIO.unobserve(e.target);
+    b.classList.add("drawn"); setTimeout(() => b.classList.add("settled"), 3000);
+    if (pl && !reduce) getArt(pl.dataset.art).catch(() => {});   // ready by the time it comes up
+  }), { rootMargin: `0px 0px -${innerWidth < 761 ? 30 : 14}% 0px` });
+  const plateIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ plateIO.unobserve(e.target); draw(e.target); } }), { threshold: .45 });
+  document.querySelectorAll("[data-draw]").forEach(b => {
+    const pl = b.querySelector(".plate"), first = [...b.children].find(c => c !== pl && !c.contains(pl)) || b;
+    textIO.observe(first); if (pl) plateIO.observe(pl);
+  });
+  drawIO = { disconnect(){ textIO.disconnect(); plateIO.disconnect(); } };
 }
 function route(scrollY){
   document.documentElement.lang = lang;
