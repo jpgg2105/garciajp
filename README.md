@@ -16,7 +16,8 @@ Personal site of Juan Pablo García, served by GitHub Pages from the root of `ma
 
 The site uses the identity of the channel, in its BlueOrange set: navy ground, cool white ink, orange accent, and no fourth colour. IM Fell for everything, Courier Prime for code. The fonts are in `assets/fonts/`.
 
-- The engravings, the paper and the favicons come from `src/brand/brand.py`. `src/brand/export.py` turns them into `assets/art/` (run it only when a drawing changes).
+- The bell, the paper and the favicons come from `src/brand/brand.py`, through `src/brand/export.py`.
+- The drawing of each project, article and page is one line in `src/brand/topics.py`, which uses the drawing engine of the YouTube channel. Run it only when a drawing changes.
 - Each project has a `word` and an `art` (the drawing) in the JSON; each post has an `art`.
 - The texts of the home page, in English and Spanish, are in `HOME` near the top of the script.
 - Every page has a Spanish version under `/es/`. The texts are written once, in English, and `src/es.json` holds the Spanish for each one (keys that start with `~` are labels inside the drawings). A text without a translation shows in English.

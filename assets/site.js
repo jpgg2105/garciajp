@@ -3620,8 +3620,8 @@ function schedule(){
     ? `<div class="full"><b>${m.name}</b><span>Booked</span></div>`
     : `<a href="${url("/book/")}"><b>${m.name}</b><span>Available</span></a>`).join("")}</div>`;
 }
-const ART_ALT = { dag:"An engraved graph of agents, with the path a question takes marked", tokens:"Engraved rows of tokens, one of them marked", margin:"Two groups of points on either side of an engraved boundary",
-  sorting:"Engraved bars that rise with more data, one marked", convolve:"An engraved grid of schools with a window over part of it", sun:"Engraved rays going out from one centre", bell:"An engraved normal distribution with its mean marked" };
+const ART_ALT = { agents:"Four agents in a loop, with a magnifying glass", stages:"A funnel of four stages that leaves the best results", shielded:"A shield that stops a bug", crossover:"Two lines of measured results that almost meet as the examples grow", dashboard:"A window with a bar chart and a line chart", chats:"Three speech bubbles of a conversation",
+  bell:"An engraved normal distribution with its mean marked" };
 const projRow = (p, i) => `
   <a class="proj" data-draw href="${url(`/projects/${p.slug}/`)}">
     <div><h3><span class="label">${esc((T.labels || {})[p.slug] || p.label)}<i>${i + 1}</i></span>${wordHTML(p.word)}</h3><p>${esc((T.summaries || {})[p.slug] || p.summary)}</p><p class="meta">${esc(p.client)} · ${esc(p.when)}</p><span class="more-link">${T.read}</span></div>
@@ -3778,7 +3778,7 @@ const V = {
 
   projects: () => `
     <div class="page">
-      ${pageHead("Client work and personal", SITE.projects.length, "Projects", "Each page covers the problem, how the system works and what changed.", "graph")}
+      ${pageHead("Client work and personal", SITE.projects.length, "Projects", "Each page covers the problem, how the system works and what changed.", "gears")}
       <section><h2 class="chapter">Everything here</h2><div class="projs">${SITE.projects.map(projRow).join("")}</div></section>
       ${ctaHTML()}
     </div>`,
@@ -3819,7 +3819,7 @@ const V = {
 
   about: () => `
     <div class="page">
-      ${pageHead("Juan Pablo García", "", "About", "Why I do this, how I check that what I build works, and what it's like to work with me.", "stairs")}
+      ${pageHead("Juan Pablo García", "", "About", "Why I do this, how I check that what I build works, and what it's like to work with me.", "person")}
       <nav class="toc" aria-label="On this page"><ol>${aboutToc().map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></nav>
       ${T.about ? `<section id="why">${chapterN("why")}<div class="about-body">${SITE.about.map(t => `<p>${inl(t)}</p>`).join("")}</div></section>` : ""}
       <section class="tour" id="how-i-build">${chapterN("how-i-build")}${buildStage()}</section>
@@ -3842,7 +3842,7 @@ const V = {
     const job = j => `<div class="job"><span class="muted num">${esc(j.when)}</span><div><h3>${esc(j.role)}</h3><span class="at">${esc(j.at)}</span>${j.points ? `<ul>${j.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></div>`;
     return `
     <div class="page">
-      ${pageHead(R.title.split(" · ")[0], new Date().getFullYear(), "Resume", esc(R.summary), "ellipse", SITE.resumePdf ? `<div class="row"><a class="btn" href="${asset(SITE.resumePdf)}" target="_blank" rel="noopener">Open the PDF <span class="arr">${ICONS.ext}</span></a></div>` : "")}
+      ${pageHead(R.title.split(" · ")[0], new Date().getFullYear(), "Resume", esc(R.summary), "cv", SITE.resumePdf ? `<div class="row"><a class="btn" href="${asset(SITE.resumePdf)}" target="_blank" rel="noopener">Open the PDF <span class="arr">${ICONS.ext}</span></a></div>` : "")}
       <section>
         <div class="cv">
           <h2>Experience</h2><div>${R.jobs.map(job).join("")}</div>
@@ -3863,7 +3863,7 @@ const V = {
     const btns = tab => opts.map(([k,l]) => `<button type="button" ${tab ? `data-f="${k}" aria-pressed="${filter===k}"` : 'tabindex="-1" aria-hidden="true"'}>${l}<span class="num">${counts[k]||0}</span></button>`).join("");
     return `
     <div class="page">
-      ${pageHead("Explainers and articles", main.length, "Writing", "How AI systems work, drawn step by step with their sources, and what I found when I measured them.", "attention")}
+      ${pageHead("Explainers and articles", main.length, "Writing", "How AI systems work, drawn step by step with their sources, and what I found when I measured them.", "book")}
       <section>
           ${opts.length > 2 ? `<div class="seg" id="seg" role="group" aria-label="Filter by label"><div class="seg-row">${btns(true)}</div></div>` : ""}
         <div class="posts" id="posts">${listHTML()}</div>
@@ -3905,7 +3905,7 @@ const V = {
     const tz = new Date().getTimezoneOffset() === 180 ? "" : (Intl.DateTimeFormat().resolvedOptions().timeZone || "").replace(/_/g," ");
     return `
     <div class="page">
-      ${pageHead("Fifteen minutes, or", "60", "Talk", `Pick a meeting and a day. ${SITE.calUser ? "You choose the exact time on the next screen." : "I'll reply with times that work for both of us."} I'm in ${esc(SITE.location)}${tz ? `, you're in ${esc(tz)}` : ""}.`, "bayes")}
+      ${pageHead("Fifteen minutes, or", "60", "Talk", `Pick a meeting and a day. ${SITE.calUser ? "You choose the exact time on the next screen." : "I'll reply with times that work for both of us."} I'm in ${esc(SITE.location)}${tz ? `, you're in ${esc(tz)}` : ""}.`, "calendar")}
       <section>
         <div class="book">
           <div><h2>Meeting</h2><div class="types">${SITE.meetings.map((x,i) => `<button type="button" data-m="${i}" aria-pressed="${i===meet}"><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><span class="len num">${x.mins} min</span></button>`).join("")}</div></div>
@@ -3920,7 +3920,7 @@ const V = {
   },
 
   notfound: () => `
-    <div class="page">${pageHead("Page", "404", "Lost", "This page doesn't exist. The link may be old or mistyped.", "diffusion", `<div class="row"><a class="btn" href="${url("/")}">Go to the home page</a><a class="btn line" href="${url("/projects/")}">See my projects</a></div>`)}</div>`,
+    <div class="page">${pageHead("Page", "404", "Lost", "This page doesn't exist. The link may be old or mistyped.", "compass", `<div class="row"><a class="btn" href="${url("/")}">Go to the home page</a><a class="btn line" href="${url("/projects/")}">See my projects</a></div>`)}</div>`,
 };
 
 /* ===================== state + router ===================== */

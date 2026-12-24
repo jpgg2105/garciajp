@@ -59,24 +59,24 @@
         <div class="projs">
   <a class="proj" data-draw="" href="/es/projects/research-agent/">
     <div><h3><span class="label">Agente investigador y benchmark<i>1</i></span><span class="word" style="--lsb:0.017em"><span class="reveal">Agentes</span><span class="stop"></span></span></h3><p>Un servicio de RAG, un loop de cuatro agentes que investiga y un benchmark que prueba si el loop le gana a una sola llamada al LLM. En 100 preguntas de varios pasos acertó el 86% contra el 78% de una sola llamada con las mismas instrucciones, y el 90% contra el 72% en las que necesitan otra búsqueda.</p><p class="meta">Proyecto personal · 2026</p><span class="more-link">Leer el proyecto</span></div>
-    <div class="plate" data-art="dag"><img src="/assets/art/dag.svg" alt="Un grafo de agentes grabado, con el camino de una pregunta marcado" width="640" height="640"></div>
+    <div class="plate" data-art="agents"><img src="/assets/art/agents.svg" alt="Cuatro agentes en un ciclo, con una lupa" width="640" height="640"></div>
   </a>
   <a class="proj" data-draw="" href="/es/projects/retrieval-ablation/">
     <div><h3><span class="label">Ablación de la búsqueda<i>2</i></span><span class="word" style="--lsb:-0.05em"><span class="reveal">Recall</span><span class="stop"></span></span></h3><p>Medí cada etapa de la búsqueda de mi servicio de RAG con 1.008 preguntas etiquetadas. La mejora más grande fue corregir una línea del tokenizer. La fusión solo ayudó cuando BM25 ya estaba arreglado, y el reranker se llevaba más del 95% del tiempo de cada consulta.</p><p class="meta">Proyecto personal · 2026</p><span class="more-link">Leer el proyecto</span></div>
-    <div class="plate" data-art="tokens"><img src="/assets/art/tokens.svg" alt="Filas de tokens grabadas, con uno marcado" width="640" height="640"></div>
+    <div class="plate" data-art="stages"><img src="/assets/art/stages.svg" alt="Un embudo de cuatro etapas que deja los mejores resultados" width="640" height="640"></div>
   </a>
   <a class="proj" data-draw="" href="/es/projects/agent-injection-lab/">
     <div><h3><span class="label">Laboratorio de prompt injection<i>3</i></span><span class="word" style="--lsb:-0.033em"><span class="reveal">Inyección</span><span class="stop"></span></span></h3><p>Planté 36 inyecciones de prompt en los documentos de un asistente que usa herramientas y probé cuatro defensas, solas y combinadas. Una advertencia bajó los ataques del 42% al 6%, y una falsa actualización de políticas le ganó a todas las defensas que probé.</p><p class="meta">Proyecto personal · 2026</p><span class="more-link">Leer el proyecto</span></div>
-    <div class="plate" data-art="margin"><img src="/assets/art/margin.svg" alt="Dos grupos de puntos a cada lado de una frontera grabada" width="640" height="640"></div>
+    <div class="plate" data-art="shielded"><img src="/assets/art/shielded.svg" alt="Un escudo que frena a un bicho" width="640" height="640"></div>
   </a>
   <a class="proj" data-draw="" href="/es/projects/lora-vs-prompting/">
     <div><h3><span class="label">LoRA contra prompting<i>4</i></span><span class="word" style="--lsb:-0.037em"><span class="reveal">LoRA</span><span class="stop"></span></span></h3><p>Un modelo de 1.5B ajustado con LoRA contra un modelo más grande con ejemplos en el prompt, con los mismos datos etiquetados. Con 100 ejemplos el prompt ganó por más de 20 puntos, en parte porque solo el prompt listaba las etiquetas. Con 2.000, el modelo chico quedó a 2 puntos, dentro del ruido.</p><p class="meta">Proyecto personal · 2026</p><span class="more-link">Leer el proyecto</span></div>
-    <div class="plate" data-art="sorting"><img src="/assets/art/sorting.svg" alt="Barras grabadas que suben con más datos, una marcada" width="640" height="640"></div>
+    <div class="plate" data-art="crossover"><img src="/assets/art/crossover.svg" alt="Dos líneas de resultados medidos que casi se juntan al sumar ejemplos" width="640" height="640"></div>
   </a></div>
         <div class="clients"><a href="/es/projects/schools-analytics-dashboard/"><h3>Dashboard para cientos de escuelas</h3><p>Un dashboard en React y FastAPI, en producción, que sigue la asistencia, el rendimiento y el riesgo en cientos de escuelas.</p></a><a href="/es/projects/chatbots-and-outreach/"><h3>Chatbots y un pipeline de contacto</h3><p>Chatbots con LLM que responden con el contenido del cliente, y un pipeline que busca contactos y les escribe por WhatsApp.</p></a></div>
         <a class="all" href="/es/projects/">Todos los proyectos</a>
       </section>
-      <section><h2 class="chapter">Artículos recientes</h2><div class="posts"><a class="post" href="/es/writing/lora-vs-prompting/"><img src="/assets/art/sorting.svg" alt="" width="92" height="92" loading="lazy"><h3>¿Cuándo le gana LoRA a un buen prompt? Medí el punto de cruce</h3><p>El mismo problema con 100, 500 y 2.000 ejemplos etiquetados. Con pocos datos gana el prompt, y con 2.000 el modelo chico empata usando 1/29 de los tokens de entrada.</p><span class="d"><span class="tag article">Artículo</span>1 de nov de 2026</span></a><a class="post" href="/es/writing/what-stops-prompt-injection/"><img src="/assets/art/margin.svg" alt="" width="92" height="92" loading="lazy"><h3>¿Qué frena de verdad una inyección de prompt? Probé cuatro defensas</h3><p>Sin defensas funcionó el 42% de los ataques. Un párrafo de advertencia los bajó al 6%.</p><span class="d"><span class="tag article">Artículo</span>1 de nov de 2026</span></a><a class="post" href="/es/writing/does-hybrid-search-pay-for-itself/"><img src="/assets/art/tokens.svg" alt="" width="92" height="92" loading="lazy"><h3>¿Valen la pena la búsqueda híbrida y el reranking? Medí mi pipeline de RAG</h3><p>Desarmé mi servicio etapa por etapa con 1.008 preguntas. La mejora más grande fue una línea del tokenizer.</p><span class="d"><span class="tag article">Artículo</span>1 de nov de 2026</span></a></div><a class="all" href="/es/writing/">Todos los artículos</a></section>
+      <section><h2 class="chapter">Artículos recientes</h2><div class="posts"><a class="post" href="/es/writing/lora-vs-prompting/"><img src="/assets/art/crossover.svg" alt="" width="92" height="92" loading="lazy"><h3>¿Cuándo le gana LoRA a un buen prompt? Medí el punto de cruce</h3><p>El mismo problema con 100, 500 y 2.000 ejemplos etiquetados. Con pocos datos gana el prompt, y con 2.000 el modelo chico empata usando 1/29 de los tokens de entrada.</p><span class="d"><span class="tag article">Artículo</span>1 de nov de 2026</span></a><a class="post" href="/es/writing/what-stops-prompt-injection/"><img src="/assets/art/shielded.svg" alt="" width="92" height="92" loading="lazy"><h3>¿Qué frena de verdad una inyección de prompt? Probé cuatro defensas</h3><p>Sin defensas funcionó el 42% de los ataques. Un párrafo de advertencia los bajó al 6%.</p><span class="d"><span class="tag article">Artículo</span>1 de nov de 2026</span></a><a class="post" href="/es/writing/does-hybrid-search-pay-for-itself/"><img src="/assets/art/stages.svg" alt="" width="92" height="92" loading="lazy"><h3>¿Valen la pena la búsqueda híbrida y el reranking? Medí mi pipeline de RAG</h3><p>Desarmé mi servicio etapa por etapa con 1.008 preguntas. La mejora más grande fue una línea del tokenizer.</p><span class="d"><span class="tag article">Artículo</span>1 de nov de 2026</span></a></div><a class="all" href="/es/writing/">Todos los artículos</a></section>
       
       
   <section class="cta" data-draw="" style="--stop:1.2s">
@@ -91,9 +91,9 @@
 <!-- ===================== CONTENT =====================
      Everything on the site comes from this JSON. Edit it, then run `python build.py`.
      See README.md for what each field does. -->
-<script src="/assets/es.js?v=82f06e4391"></script><script src="/assets/content.js?v=c951cbb4e5"></script>
+<script src="/assets/es.js?v=363fce0e73"></script><script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=e94fe8e78f"></script>
+<script src="/assets/site.js?v=0f7c2388d4"></script>
 </body>
 </html>

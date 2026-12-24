@@ -1014,7 +1014,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
         ]
       ],
       "word": "Agents",
-      "art": "dag",
+      "art": "agents",
       "label": "Research agent and benchmark"
     },
     {
@@ -1111,7 +1111,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
         ]
       },
       "word": "Recall",
-      "art": "tokens",
+      "art": "stages",
       "label": "Retrieval ablation"
     },
     {
@@ -1211,7 +1211,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
         ]
       },
       "word": "Injection",
-      "art": "margin",
+      "art": "shielded",
       "label": "Prompt injection lab"
     },
     {
@@ -1304,7 +1304,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
         ]
       },
       "word": "LoRA",
-      "art": "sorting",
+      "art": "crossover",
       "label": "LoRA vs prompting"
     },
     {
@@ -1398,7 +1398,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
         ]
       },
       "word": "Schools",
-      "art": "convolve",
+      "art": "dashboard",
       "label": "Analytics dashboard"
     },
     {
@@ -1486,7 +1486,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
         ]
       },
       "word": "Outreach",
-      "art": "sun",
+      "art": "chats",
       "label": "Chatbots and outreach"
     }
   ],
@@ -1826,7 +1826,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://github.com/jpgg2105/research-agent/blob/main/src/research_agent/orchestrator.py"
         ]
       ],
-      "art": "target"
+      "art": "helm"
     },
     {
       "slug": "how-agent-loops-work",
@@ -1891,7 +1891,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://github.com/jpgg2105/research-agent/blob/main/src/research_agent/orchestrator.py"
         ]
       ],
-      "art": "spiral"
+      "art": "loop"
     },
     {
       "slug": "how-agent-graphs-work",
@@ -1952,7 +1952,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://github.com/jpgg2105/agent-benchmark/blob/main/RESULTS.md"
         ]
       ],
-      "art": "graph"
+      "art": "steps"
     },
     {
       "slug": "lora-vs-prompting",
@@ -2048,7 +2048,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
         },
         "One task with short, well-defined labels, which suits fine-tuning; open-ended extraction would favor the bigger model more. One seed at 500 and 2,000, LoRA settings not tuned, and the API model is Flash-Lite, not the largest available. Giving the fine-tuned model the label list, or constraining its output to the schema, would probably fix most of its early errors; that's the next experiment, not a result. Every prediction and the code are in [lora-vs-prompting on GitHub](https://github.com/jpgg2105/lora-vs-prompting/blob/main/RESULTS.md); how LoRA itself works is in the explainer [How fine-tuning with LoRA works](/writing/how-lora-fine-tuning-works/)."
       ],
-      "art": "sorting"
+      "art": "crossover"
     },
     {
       "slug": "what-stops-prompt-injection",
@@ -2169,7 +2169,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
         },
         "One small model, fixed attacks and one run per case. Attackers who adapt to a defense do much better against prompt-level defenses (Debenedetti et al., 2024), so the warning's 6% is a floor on risk, not a guarantee; the guarantees come from design, by limiting what the agent can do. Every trace, the review of each verdict and the code are in [agent-injection-lab on GitHub](https://github.com/jpgg2105/agent-injection-lab/blob/main/RESULTS.md), and the animated version is the explainer [How prompt injection works](/writing/how-prompt-injection-works/)."
       ],
-      "art": "margin"
+      "art": "shielded"
     },
     {
       "slug": "does-hybrid-search-pay-for-itself",
@@ -2291,7 +2291,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
         },
         "Sixty questions over one documentation site give wide intervals, and that corpus is full of identifiers, which favors keyword search; the two benchmarks cover other kinds of text. Both models are small. The fixed-hybrid run was added after the first results, so it tests an obvious fix rather than a pre-registered one. Everything is reproducible, with every per-query score, in [retrieval-ablation on GitHub](https://github.com/jpgg2105/retrieval-ablation/blob/main/RESULTS.md)."
       ],
-      "art": "tokens"
+      "art": "stages"
     },
     {
       "slug": "does-an-agent-beat-a-single-llm-call",
@@ -2405,7 +2405,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
         },
         "One hundred questions give intervals of about ±9 points per system, so the overall gain is borderline and the bridge-question gain is clear. It's one small model on Wikipedia-style questions with short answers. I reran only the single call, so part of its 4-point change may be the model's own run-to-run variation. Everything is reproducible: the code, the question sample, every answer and the second grader's grades are in [agent-benchmark on GitHub](https://github.com/jpgg2105/agent-benchmark/blob/main/RESULTS.md)."
       ],
-      "art": "dag"
+      "art": "agents"
     },
     {
       "slug": "how-prompt-injection-works",
@@ -2479,7 +2479,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
         ]
       ],
-      "art": "confusion"
+      "art": "infected"
     },
     {
       "slug": "how-hybrid-search-works",
@@ -2545,7 +2545,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://arxiv.org/abs/2104.08663"
         ]
       ],
-      "art": "bayes"
+      "art": "hybrid"
     },
     {
       "slug": "how-llm-inference-works",
@@ -2619,7 +2619,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://arxiv.org/abs/2211.17192"
         ]
       ],
-      "art": "cube"
+      "art": "cache"
     },
     {
       "slug": "how-structured-outputs-work",
@@ -2685,7 +2685,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://openai.com/index/introducing-structured-outputs-in-the-api/"
         ]
       ],
-      "art": "maze"
+      "art": "schema"
     },
     {
       "slug": "long-context-vs-rag",
@@ -2751,7 +2751,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://arxiv.org/abs/2407.16833"
         ]
       ],
-      "art": "waves"
+      "art": "longorrag"
     },
     {
       "slug": "how-rag-works",
@@ -2812,7 +2812,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://arxiv.org/abs/2004.04906"
         ]
       ],
-      "art": "clusters"
+      "art": "search"
     },
     {
       "slug": "how-ai-agents-work",
@@ -2865,7 +2865,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://www.anthropic.com/engineering/building-effective-agents"
         ]
       ],
-      "art": "sun"
+      "art": "tools"
     },
     {
       "slug": "how-transformers-work",
@@ -2921,7 +2921,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://arxiv.org/abs/1904.09751"
         ]
       ],
-      "art": "attention"
+      "art": "arcs"
     },
     {
       "slug": "how-neural-networks-learn",
@@ -2973,7 +2973,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://arxiv.org/abs/1412.6980"
         ]
       ],
-      "art": "neurons"
+      "art": "net"
     },
     {
       "slug": "how-vector-search-works",
@@ -3021,7 +3021,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://arxiv.org/abs/1603.09320"
         ]
       ],
-      "art": "vectors"
+      "art": "fan"
     },
     {
       "slug": "how-a-web-request-is-served",
@@ -3073,7 +3073,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           null
         ]
       ],
-      "art": "residual"
+      "art": "request"
     },
     {
       "slug": "how-lora-fine-tuning-works",
@@ -3130,7 +3130,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://github.com/jpgg2105/lora-vs-prompting/blob/main/RESULTS.md"
         ]
       ],
-      "art": "ellipse"
+      "art": "lowrank"
     },
     {
       "slug": "how-diffusion-models-work",
@@ -3191,7 +3191,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://arxiv.org/abs/2301.13188"
         ]
       ],
-      "art": "diffusion"
+      "art": "noise"
     },
     {
       "slug": "how-mcp-works",
@@ -3244,7 +3244,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://www.anthropic.com/news/model-context-protocol"
         ]
       ],
-      "art": "hexes"
+      "art": "plug"
     },
     {
       "slug": "how-database-indexes-work",
@@ -3299,7 +3299,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://use-the-index-luke.com"
         ]
       ],
-      "art": "heap"
+      "art": "btree"
     },
     {
       "slug": "how-docker-containers-work",
@@ -3356,7 +3356,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://man7.org/linux/man-pages/man7/cgroups.7.html"
         ]
       ],
-      "art": "stack"
+      "art": "ship"
     },
     {
       "slug": "how-to-evaluate-llm-apps",
@@ -3413,7 +3413,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://hamel.dev/blog/posts/evals/"
         ]
       ],
-      "art": "overfit"
+      "art": "measure"
     },
     {
       "slug": "how-to-break-down-a-problem",
@@ -3462,7 +3462,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           null
         ]
       ],
-      "art": "recursion"
+      "art": "puzzle"
     },
     {
       "slug": "how-to-find-the-root-cause",
@@ -3515,7 +3515,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           null
         ]
       ],
-      "art": "stairs"
+      "art": "dominoes"
     },
     {
       "slug": "how-to-find-what-broke-by-halving",
@@ -3568,7 +3568,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           null
         ]
       ],
-      "art": "heap"
+      "art": "halving"
     },
     {
       "slug": "how-to-find-the-bottleneck",
@@ -3621,7 +3621,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           null
         ]
       ],
-      "art": "hourglass"
+      "art": "sand"
     },
     {
       "slug": "how-to-decide-what-to-fix-first",
@@ -3670,7 +3670,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           null
         ]
       ],
-      "art": "sorting"
+      "art": "causes"
     },
     {
       "slug": "how-to-solve-problems-with-small-experiments",
@@ -3723,7 +3723,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           null
         ]
       ],
-      "art": "bell"
+      "art": "flask"
     },
     {
       "slug": "how-ai-is-changing-software-development",
@@ -3786,7 +3786,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://arxiv.org/abs/2309.06180"
         ]
       ],
-      "art": "convolve"
+      "art": "code"
     },
     {
       "slug": "how-rlhf-works",
@@ -3855,7 +3855,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
           "https://arxiv.org/abs/2212.08073"
         ]
       ],
-      "art": "descent"
+      "art": "trophy"
     },
     {
       "slug": "how-dpo-works",
@@ -3938,7 +3938,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
         "link": "DPO vs. RLHF: Comparison and when to use each",
         "url": "https://www.mercor.com/resources/experts/dpo-vs-rlhf/"
       },
-      "art": "margin"
+      "art": "choice"
     }
   ],
   "servicesTour": [
@@ -7600,8 +7600,8 @@ function schedule(){
     ? `<div class="full"><b>${m.name}</b><span>Booked</span></div>`
     : `<a href="${url("/book/")}"><b>${m.name}</b><span>Available</span></a>`).join("")}</div>`;
 }
-const ART_ALT = { dag:"An engraved graph of agents, with the path a question takes marked", tokens:"Engraved rows of tokens, one of them marked", margin:"Two groups of points on either side of an engraved boundary",
-  sorting:"Engraved bars that rise with more data, one marked", convolve:"An engraved grid of schools with a window over part of it", sun:"Engraved rays going out from one centre", bell:"An engraved normal distribution with its mean marked" };
+const ART_ALT = { agents:"Four agents in a loop, with a magnifying glass", stages:"A funnel of four stages that leaves the best results", shielded:"A shield that stops a bug", crossover:"Two lines of measured results that almost meet as the examples grow", dashboard:"A window with a bar chart and a line chart", chats:"Three speech bubbles of a conversation",
+  bell:"An engraved normal distribution with its mean marked" };
 const projRow = (p, i) => `
   <a class="proj" data-draw href="${url(`/projects/${p.slug}/`)}">
     <div><h3><span class="label">${esc((T.labels || {})[p.slug] || p.label)}<i>${i + 1}</i></span>${wordHTML(p.word)}</h3><p>${esc((T.summaries || {})[p.slug] || p.summary)}</p><p class="meta">${esc(p.client)} · ${esc(p.when)}</p><span class="more-link">${T.read}</span></div>
@@ -7758,7 +7758,7 @@ const V = {
 
   projects: () => `
     <div class="page">
-      ${pageHead("Client work and personal", SITE.projects.length, "Projects", "Each page covers the problem, how the system works and what changed.", "graph")}
+      ${pageHead("Client work and personal", SITE.projects.length, "Projects", "Each page covers the problem, how the system works and what changed.", "gears")}
       <section><h2 class="chapter">Everything here</h2><div class="projs">${SITE.projects.map(projRow).join("")}</div></section>
       ${ctaHTML()}
     </div>`,
@@ -7799,7 +7799,7 @@ const V = {
 
   about: () => `
     <div class="page">
-      ${pageHead("Juan Pablo García", "", "About", "Why I do this, how I check that what I build works, and what it's like to work with me.", "stairs")}
+      ${pageHead("Juan Pablo García", "", "About", "Why I do this, how I check that what I build works, and what it's like to work with me.", "person")}
       <nav class="toc" aria-label="On this page"><ol>${aboutToc().map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></nav>
       ${T.about ? `<section id="why">${chapterN("why")}<div class="about-body">${SITE.about.map(t => `<p>${inl(t)}</p>`).join("")}</div></section>` : ""}
       <section class="tour" id="how-i-build">${chapterN("how-i-build")}${buildStage()}</section>
@@ -7822,7 +7822,7 @@ const V = {
     const job = j => `<div class="job"><span class="muted num">${esc(j.when)}</span><div><h3>${esc(j.role)}</h3><span class="at">${esc(j.at)}</span>${j.points ? `<ul>${j.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></div>`;
     return `
     <div class="page">
-      ${pageHead(R.title.split(" · ")[0], new Date().getFullYear(), "Resume", esc(R.summary), "ellipse", SITE.resumePdf ? `<div class="row"><a class="btn" href="${asset(SITE.resumePdf)}" target="_blank" rel="noopener">Open the PDF <span class="arr">${ICONS.ext}</span></a></div>` : "")}
+      ${pageHead(R.title.split(" · ")[0], new Date().getFullYear(), "Resume", esc(R.summary), "cv", SITE.resumePdf ? `<div class="row"><a class="btn" href="${asset(SITE.resumePdf)}" target="_blank" rel="noopener">Open the PDF <span class="arr">${ICONS.ext}</span></a></div>` : "")}
       <section>
         <div class="cv">
           <h2>Experience</h2><div>${R.jobs.map(job).join("")}</div>
@@ -7843,7 +7843,7 @@ const V = {
     const btns = tab => opts.map(([k,l]) => `<button type="button" ${tab ? `data-f="${k}" aria-pressed="${filter===k}"` : 'tabindex="-1" aria-hidden="true"'}>${l}<span class="num">${counts[k]||0}</span></button>`).join("");
     return `
     <div class="page">
-      ${pageHead("Explainers and articles", main.length, "Writing", "How AI systems work, drawn step by step with their sources, and what I found when I measured them.", "attention")}
+      ${pageHead("Explainers and articles", main.length, "Writing", "How AI systems work, drawn step by step with their sources, and what I found when I measured them.", "book")}
       <section>
           ${opts.length > 2 ? `<div class="seg" id="seg" role="group" aria-label="Filter by label"><div class="seg-row">${btns(true)}</div></div>` : ""}
         <div class="posts" id="posts">${listHTML()}</div>
@@ -7885,7 +7885,7 @@ const V = {
     const tz = new Date().getTimezoneOffset() === 180 ? "" : (Intl.DateTimeFormat().resolvedOptions().timeZone || "").replace(/_/g," ");
     return `
     <div class="page">
-      ${pageHead("Fifteen minutes, or", "60", "Talk", `Pick a meeting and a day. ${SITE.calUser ? "You choose the exact time on the next screen." : "I'll reply with times that work for both of us."} I'm in ${esc(SITE.location)}${tz ? `, you're in ${esc(tz)}` : ""}.`, "bayes")}
+      ${pageHead("Fifteen minutes, or", "60", "Talk", `Pick a meeting and a day. ${SITE.calUser ? "You choose the exact time on the next screen." : "I'll reply with times that work for both of us."} I'm in ${esc(SITE.location)}${tz ? `, you're in ${esc(tz)}` : ""}.`, "calendar")}
       <section>
         <div class="book">
           <div><h2>Meeting</h2><div class="types">${SITE.meetings.map((x,i) => `<button type="button" data-m="${i}" aria-pressed="${i===meet}"><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><span class="len num">${x.mins} min</span></button>`).join("")}</div></div>
@@ -7900,7 +7900,7 @@ const V = {
   },
 
   notfound: () => `
-    <div class="page">${pageHead("Page", "404", "Lost", "This page doesn't exist. The link may be old or mistyped.", "diffusion", `<div class="row"><a class="btn" href="${url("/")}">Go to the home page</a><a class="btn line" href="${url("/projects/")}">See my projects</a></div>`)}</div>`,
+    <div class="page">${pageHead("Page", "404", "Lost", "This page doesn't exist. The link may be old or mistyped.", "compass", `<div class="row"><a class="btn" href="${url("/")}">Go to the home page</a><a class="btn line" href="${url("/projects/")}">See my projects</a></div>`)}</div>`,
 };
 
 /* ===================== state + router ===================== */

@@ -1,4 +1,4 @@
-"""Exports the engravings of brand.py for the website. Run only when a drawing changes:
+"""Exports the bell, the textures and the favicons (the other drawings come from topics.py). Run only when a drawing changes:
 
     cd src/brand && python export.py      (needs what brand.py needs: numpy, opencv-python, pillow, cairocffi, gcc)
 
@@ -25,10 +25,7 @@ def bell_ink(c):
 def bell(c):
     c.poly(bar(0), red=True); bell_ink(c)      # the outline goes over the mean, so the joints are exact
 
-DRAW = dict(bell=bell, ellipse=ellipse, attention=attention, heap=heap, bayes=bayes, overfit=overfit, diffusion=diffusion,
-    neurons=neurons, descent=descent, clusters=clusters, margin=margin, convolve=convolve, vectors=vectors, tokens=tokens,
-    maze=maze, recursion=recursion, graph=graph, cube=cube, sorting=sorting, stack=stack, target=target, hourglass=hourglass,
-    stairs=stairs, dag=dag, confusion=confusion, spiral=spiral, residual=residual, waves=waves, sun=sun, hexes=hexes)
+DRAW = dict(bell=bell)        # the drawings of the topics are in topics.py
 
 n1 = lambda v: f"{v:.1f}".rstrip("0").rstrip(".")
 n2 = lambda v: f"{v:.2f}".rstrip("0").rstrip(".")
