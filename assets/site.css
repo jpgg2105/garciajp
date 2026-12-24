@@ -357,10 +357,9 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
 /* between pages: ink fades to bare paper, then the next page is drawn */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s;animation-timing-function:var(--ease)}
 
-/* drawing. Nothing that is reached by scrolling is ever empty: its words are always there, and its engraving waits as a faint
-   sketch that is inked as soon as it comes up. Only the opening of a page writes its words. */
-.js .plate:not(.done) img{opacity:.22}
-.js .plate.go img{opacity:0;transition:opacity .2s 1s}
+/* drawing. Nothing that is reached by scrolling is ever empty: its words are always there, and its engraving
+   is drawn from nothing, quickly, from the moment its edge comes up. Only the opening of a page writes its words. */
+.js .plate:not(.done) img{opacity:0}
 .reveal{display:inline-block;padding:.12em .06em .3em .06em;margin:-.12em -.06em -.3em -.06em}
 .js .hero .reveal,.js .head .reveal{-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)));mask-image:linear-gradient(90deg,#000 calc(var(--p)*(100% + 24px) - 24px),transparent calc(var(--p)*(100% + 24px)))}
 .js .hero:not(.drawn) .reveal,.js .head:not(.drawn) .reveal{--p:0}
@@ -382,9 +381,10 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
 .reveal,.js .top>.wrap,.hero>div:first-child>*,.head>div:first-child>*,.label,.ini{-webkit-mask-clip:no-clip;mask-clip:no-clip}
 @keyframes wipe{from{--p:0}to{--p:1}}
 @keyframes grow{from{transform:scale(0)}to{transform:none}}
-.plate.go .i{animation-delay:calc(var(--q)*.5s)}
-.plate.go .a{animation-delay:calc(var(--q)*.5s)}   /* the accent is drawn along with the ink, not after it */
-.plate.go .s{stroke-dasharray:1 2;animation-name:cut;animation-duration:.35s;animation-timing-function:var(--ease);animation-fill-mode:both}
+.hero .plate{--k:2}   /* the bell is built at half the speed */
+.plate.go .i{animation-delay:calc(var(--q)*var(--k,1)*.45s)}
+.plate.go .a{animation-delay:calc(var(--q)*var(--k,1)*.45s)}   /* the accent is drawn along with the ink, not after it */
+.plate.go .s{stroke-dasharray:1 2;animation-name:cut;animation-duration:.3s;animation-timing-function:var(--ease);animation-fill-mode:both}
 .plate.go .g,.plate.go .f,.plate.go .k{animation-name:ink;animation-duration:.2s;animation-timing-function:var(--ease);animation-fill-mode:both}
 @keyframes cut{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 @keyframes ink{from{opacity:0}to{opacity:1}}

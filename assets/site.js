@@ -3594,10 +3594,9 @@ function initFigures(){
   figIO = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const c = e.target, t0 = performance.now(); figIO.unobserve(c);
-    const f = now => { if (!c.isConnected) return; const t = (now - t0) / 1000; paint(c, .3 + .6 * Math.min(1, t / 1.4), t); if (t < 1.4) requestAnimationFrame(f); else c.dataset.done = 1; };
+    const f = now => { if (!c.isConnected) return; const t = (now - t0) / 1000; paint(c, .9 * Math.min(1, t / 1.4), t); if (t < 1.4) requestAnimationFrame(f); else c.dataset.done = 1; };
     requestAnimationFrame(f);
-  }), { rootMargin: "0px 0px -5% 0px" });
-  figs.forEach(c => paint(c, .3, 0));      // half drawn while they wait
+  }), { rootMargin: "0px 0px -2% 0px" });
   figs.forEach(c => figIO.observe(c));
 }
 addEventListener("resize", () => document.querySelectorAll("canvas.fig[data-done]").forEach(c => exDraw(c, c.dataset.scene, +c.dataset.step + .9, 1.4, exColors())));
@@ -3775,7 +3774,6 @@ const V = {
         <a class="all" href="${url("/projects/")}">${T.allProjects}</a>
       </section>
       <section><h2 class="chapter">${T.writing}</h2><div class="posts">${(SITE.featured || []).map(s => SITE.posts.find(p => p.slug === s && !p.notes)).filter(Boolean).slice(0,3).map(postHTML).join("")}</div><a class="all" href="${url("/writing/")}">${T.allWriting}</a></section>
-      ${T.about ? `<section><h2 class="chapter">${T.about}</h2><div class="about-body">${SITE.about.map(t => `<p>${inl(t)}</p>`).join("")}</div><a class="all" href="${url("/about/")}">${T.aboutLink}</a></section>` : ""}
       ${ctaHTML()}
     </div>`,
 
@@ -3974,7 +3972,7 @@ function initDraw(){
   const draw = pl => {
     if (reduce){ pl.classList.add("done", "go"); return; }
     getArt(pl.dataset.art).then(t => {
-      const img = pl.querySelector("img"), alt = img.alt; img.alt = ""; img.setAttribute("aria-hidden", "true");   // the sketch stays under the ink until it is done
+      const img = pl.querySelector("img"), alt = img.alt; img.alt = ""; img.setAttribute("aria-hidden", "true");
       if (!pl.querySelector("svg")) img.insertAdjacentHTML("afterend", t.replace(/ width="[^"]*" height="[^"]*"/, "").replace(/<style>.*?<\/style>/, "").replace("<svg", `<svg ${alt ? `role="img" aria-label="${esc(alt)}"` : 'aria-hidden="true"'}`));
     }).catch(() => pl.classList.add("done")).then(() => pl.classList.add("go"));
   };
@@ -3994,7 +3992,10 @@ function initDraw(){
     const b = e.target.closest("[data-draw]"); textIO.unobserve(e.target);
     b.classList.add("drawn"); setTimeout(() => b.classList.add("settled"), 1600);
   }), { rootMargin: "0px 0px -5% 0px" });
-  const plateIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ plateIO.unobserve(e.target); draw(e.target); } }), { rootMargin: "0px 0px -3% 0px" });
+  const plateIO = new IntersectionObserver(es => es.forEach(e => {
+    // the bell that opens the home waits until it is almost whole on the screen; on a phone it starts below the buttons
+    if (e.isIntersecting && e.intersectionRatio >= (e.target.closest(".hero") ? .72 : .3)){ plateIO.unobserve(e.target); draw(e.target); }
+  }), { threshold: [.3, .72] });
   document.querySelectorAll("[data-draw]").forEach(b => {
     const pl = b.querySelector(".plate"), first = [...b.children].find(c => c !== pl && !c.contains(pl)) || b;
     textIO.observe(first); if (pl){ plateIO.observe(pl); if (!reduce) getArt(pl.dataset.art).catch(() => {}); }   // fetched now, so that it can start at once
