@@ -351,26 +351,15 @@ ul ::marker{color:var(--accent)}
 .chip.prod{color:var(--ink)}
 
 /* booking */
-.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px}
-.book h2{font-size:29px;margin-bottom:16px}
-.types{display:flex;flex-direction:column}
-.types button{text-align:left;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:0 8px;padding:16px 0;border:0;border-bottom:var(--rule) solid var(--line);background:transparent}
-.types button::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);margin-top:8px}
-.types button[aria-pressed="true"]::before{background:var(--accent);border-color:var(--accent)}
-.types b{font-family:var(--f-word);font-size:24px;line-height:1.25}
-.types small{grid-column:2/4;grid-row:2;color:var(--muted);font-size:18px}
-.types .len{grid-column:3;grid-row:1;font-style:italic;color:var(--muted);font-size:18px}
-.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.days button{cursor:pointer;border:2px solid var(--line);background:transparent;min-height:92px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:border-color .3s var(--ease),background-color .3s var(--ease),color .3s var(--ease)}
-@media (hover:hover) and (pointer:fine){.days button:hover{border-color:var(--ink)}}
-.days button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-.days .dn{font-family:var(--f-word);font-size:34px;line-height:1.05}
-.days small{font-style:italic;font-size:17px;line-height:1.25}
-.confirm{margin-top:26px;padding-block:22px;border-block:var(--rule) solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.confirm b{font-family:var(--f-word);font-size:24px}
-.copyrow{margin-top:20px;display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;color:var(--muted)}
-.copyrow code{font:17px var(--f-code);color:var(--ink);user-select:all;word-break:break-all}
-.copyrow button{border:0;background:transparent;min-height:44px;padding:0 4px;cursor:pointer;font-family:var(--f-sc);color:var(--ink);text-decoration:underline;text-decoration-thickness:var(--rule);text-underline-offset:5px}
+.contact{list-style:none;margin:34px 0 0;padding:0;max-width:560px;border-top:var(--rule) solid var(--line)}
+.contact li{display:flex;align-items:center;gap:16px;border-bottom:var(--rule) solid var(--line)}
+.contact a{display:flex;align-items:center;gap:18px;flex:1;min-width:0;min-height:64px;font-family:var(--f-word);font-size:clamp(17px,5.4vw,21px);line-height:1.2;text-decoration:none}
+.contact svg{flex:none;width:28px;height:28px;display:block}
+.contact span{min-width:0;overflow-wrap:anywhere}
+.contact button{border:0;background:transparent;min-height:44px;padding:0 0 0 4px;cursor:pointer;font-family:var(--f-sc);font-size:20px;color:var(--accent)}
+@media (min-width:761px){.contact a{font-size:27px}}
+@media (max-width:360px){.contact a{gap:12px}.contact li{gap:6px}}
+@media (hover:hover) and (pointer:fine){.contact a:hover{color:var(--accent)}}
 
 /* the end screen */
 .cta{padding-top:24px}
@@ -466,7 +455,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
   .run-score{font-size:44px}
   .ship{gap:14px}.log,.ship-url{font-size:14.5px}
   .process{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .book,.measure{grid-template-columns:minmax(0,1fr);gap:40px}
+  .measure{grid-template-columns:minmax(0,1fr);gap:40px}
 }
 @media (max-width:760px),(max-width:820px) and (max-height:499px){
   .hero,.head,.proj,.proj:nth-child(even),.clients,.offer{grid-template-columns:minmax(0,1fr)}
@@ -498,7 +487,6 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
   /* keep the row label in view while the numbers scroll */
   .tbl th:first-child,.tbl td:first-child{position:sticky;left:0;background:var(--bg)}
   .tbl .tnote{position:sticky;left:0;max-width:calc(100vw - 2*var(--gut))}
-  .days{gap:6px}.days .dn{font-size:27px}.days small{font-size:15px}
   .measure pre{font-size:13px}
   .chapter{margin-bottom:32px}
 }
@@ -540,9 +528,6 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
   .cv h2{padding-top:20px}
   .job{align-items:baseline}
   .job>.muted{padding-top:0}
-  .types b,.types .len{align-self:baseline}
-  .days .dn{margin-bottom:5px}
-  .days button{height:100px}
   /* a chart as tall as the code beside it: the code's size follows the column's width */
   .measure{--col:calc((min(100vw,var(--wrap)) - 2*var(--gut) - 56px)/2);grid-template-rows:auto auto auto;row-gap:0}
   .measure>div{display:grid;grid-row:span 3;grid-template-rows:subgrid}
@@ -557,11 +542,6 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
   .toc ol:has(>li:nth-child(5):last-child){display:flex;justify-content:space-between;column-gap:0;border-bottom:var(--rule) solid var(--line)}
   .toc ol:has(>li:nth-child(5):last-child) li{border-bottom:0}
   .toc ol:has(>li:nth-child(5):last-child) a{gap:12px;font-size:clamp(21px,2.1vw,25px);white-space:nowrap}
-  /* the last rule of the meetings is the rule above the request */
-  .types{min-height:calc(210px + 26px + var(--rule))}
-  .types button{padding:12.1px 0;flex:1 1 auto;align-content:start}
-  .types button:first-child{padding-top:0;flex-grow:0}
-  .types b{line-height:30px}.types small{line-height:27px}
 }
 /* tall windows (a tablet upright): the stage stands in the middle of the space below the header */
 @media (min-width:961px) and (max-width:1799px) and (min-height:1180px){.pin{top:calc(50vh - 400px + var(--head)/2);max-height:800px}}
@@ -702,12 +682,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
   .nav{margin-inline:0;gap:7px;justify-content:space-between}
   .nav a{padding-inline:0;font-size:clamp(16px,4.3vw,18px);letter-spacing:.01em}
   .nav a:first-child{display:none}
-  .confirm{display:grid;grid-template-columns:minmax(0,1fr)}
   .offer .btn{display:flex}
-  .confirm{gap:18px}
-  .copyrow{display:grid;grid-template-columns:minmax(0,1fr) auto}
-  .copyrow code,.copyrow button{grid-row:2}
-  .copyrow button{padding-right:0}
   .head h1.long{font-size:clamp(34px,10.2vw,40px)}
   .tbl table{min-width:0;font-size:16px}
   .tbl th{font-size:16px}
@@ -864,7 +839,6 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
       "Vector search"
     ]
   },
-  "calUser": "",
   "analytics": {
     "goatcounter": "jpgarcia2154"
   },
@@ -1497,7 +1471,6 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
   "offers": [
     {
       "name": "Add AI to your product",
-      "meeting": 1,
       "text": "An assistant or a search that answers from your own documents. You also get a way to check that the answers are good.",
       "items": [
         "Finds the right part of your documents",
@@ -1507,7 +1480,6 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
     },
     {
       "name": "Build the whole product",
-      "meeting": 1,
       "text": "For when you need one person to do all of it, from the database to the screen people use.",
       "items": [
         "Database, API, users and permissions",
@@ -1517,7 +1489,6 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
     },
     {
       "name": "Automate repetitive work",
-      "meeting": 0,
       "text": "I connect the tools you already use, so the repetitive part gets done by itself.",
       "items": [
         "Finding leads and writing to them",
@@ -1737,26 +1708,6 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
     "nginx",
     "PHP",
     "SQL"
-  ],
-  "meetings": [
-    {
-      "slug": "15min",
-      "name": "Intro call",
-      "mins": 15,
-      "desc": "Get to know each other and see if there's a fit"
-    },
-    {
-      "slug": "30min",
-      "name": "Deeper conversation",
-      "mins": 30,
-      "desc": "A role, a project or an idea, in more detail"
-    },
-    {
-      "slug": "60min",
-      "name": "Technical deep dive",
-      "mins": 60,
-      "desc": "RAG, agents, evaluation or architecture, in depth"
-    }
   ],
   "labels": {
     "explainer": "Explainers",
@@ -4062,8 +4013,7 @@ const ICONS = {
 };
 
 /* What the templates write, put into Spanish: whole text nodes first, then the few that carry a number. Links stay inside /es/. */
-const PATS = [[/^(\d+) steps$/, "$1 pasos"], [/^(\d+) steps, scroll to play$/, "$1 pasos, avanzá con el scroll"], [/^(.+), (\d+) min read$/, "$1, $2 min de lectura"], [/^(\d+) min$/, "$1 min"],
-  [/^(.+), (\d+) minutes$/, "$1, $2 minutos"], [/^Pick a meeting and a day\. I'll reply with times that work for both of us\. I'm in (.+?)(?:, you're in (.+))?\.$/, (m, a, b) => `Elegí una reunión y un día. Te respondo con horarios que nos sirvan a los dos. Estoy en ${a}${b ? ` y vos en ${b}` : ""}.`]];
+const PATS = [[/^(\d+) steps$/, "$1 pasos"], [/^(\d+) steps, scroll to play$/, "$1 pasos, avanzá con el scroll"], [/^(.+), (\d+) min read$/, "$1, $2 min de lectura"], [/^(\d+) min$/, "$1 min"]];
 const say = t => { const k = t.trim(); if (!k) return t; let v = ES[k]; if (v == null) for (const [r, w] of PATS) if (r.test(k)){ v = k.replace(r, w); break; } return v == null ? t : t.replace(k, () => v); };
 function inSpanish(html){
   if (lang !== "es") return html;
@@ -4188,7 +4138,7 @@ const HOME = {
     posts:{ "lora-vs-prompting":["¿Cuándo le gana LoRA a un buen prompt? Medí el punto de cruce","El mismo problema con 100, 500 y 2.000 ejemplos etiquetados. Con pocos datos gana el prompt, y con 2.000 el modelo chico empata usando 1/29 de los tokens de entrada."],
       "what-stops-prompt-injection":["¿Qué frena de verdad una inyección de prompt? Probé cuatro defensas","Sin defensas funcionó el 42% de los ataques. Un párrafo de advertencia los bajó al 6%."],
       "does-hybrid-search-pay-for-itself":["¿Valen la pena la búsqueda híbrida y el reranking? Medí mi pipeline de RAG","Desarmé mi servicio etapa por etapa con 1.008 preguntas. La mejora más grande fue una línea del tokenizer."] },
-    talk:["Hablemos","¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.","Escribime","Ver mi CV","Agendar una llamada"],
+    talk:["Hablemos","¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.","Escribime","Ver mi CV"],
   },
 };
 let T = HOME[lang];
@@ -7685,12 +7635,14 @@ const shareHTML = p => {
     </div>
     <p class="share-note">Teaching this to a class or a new teammate? Send them the link.</p>`;
 };
-const socials = () => [["github","GitHub"],["linkedin","LinkedIn"],["x","X"],["youtube","YouTube"]].filter(([k]) => SITE.links[k]).map(([k, n]) => `<a href="${esc(SITE.links[k])}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${ICONS[k].replace(/(<svg[^>]*>)([\s\S]*)<\/svg>/, '$1<filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale=".9" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#worn)">$2</g></svg>')}</a>`).join("");
-const ctaHTML = () => { const [w, t, mail, cv, call] = T.talk || ["Talk", "Want to work together? Write to me and tell me what you're building.", "Email me", "Read my resume", "Schedule a call"]; return `
+const SOCIAL = [["github","GitHub"],["linkedin","LinkedIn"],["x","X"],["youtube","YouTube"]];
+const worn = svg => svg.replace(/(<svg[^>]*>)([\s\S]*)<\/svg>/, '$1<filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale=".9" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#worn)">$2</g></svg>');
+const socials = () => SOCIAL.filter(([k]) => SITE.links[k]).map(([k, n]) => `<a href="${esc(SITE.links[k])}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${worn(ICONS[k])}</a>`).join("");
+const ctaHTML = () => { const [w, t, mail, cv] = T.talk || ["Talk", "Want to work together? Write to me and tell me what you're building.", "Email me", "Read my resume"]; return `
   <section class="cta" data-draw>
     <h2>${wordHTML(w)}</h2>
     <p>${t}</p>
-    <div class="row"><a class="btn" href="mailto:${esc(SITE.email)}">${mail}</a><a class="btn line" href="${url("/resume/")}">${cv}</a><a class="btn line" href="${url("/book/")}">${call}</a></div>
+    <div class="row"><a class="btn" href="mailto:${esc(SITE.email)}">${mail}</a><a class="btn line" href="${url("/resume/")}">${cv}</a></div>
     <div class="socials">${socials()}</div>
   </section>`; };
 
@@ -7814,7 +7766,7 @@ const V = {
         <div class="groups">${SITE.stack.map(g => `<div class="group"><h3>${esc(g.group)}</h3><div class="chips">${g.items.map(n => SITE.shipped.includes(n) ? `<span class="chip prod">${stop(n)}</span>` : `<span class="chip">${esc(n)}</span>`).join("")}</div></div>`).join("")}</div></section>
       <section id="what-i-do">${chapterN("what-i-do")}
         <p class="sub-note">We talk first. Then we agree on what I'll do and what it costs.</p>
-        <div class="offers">${SITE.offers.map((o, i) => `<div class="offer"><div><h3>${esc(o.name)}</h3><p>${esc(o.text)}</p><ul>${o.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul><a class="btn line" href="${url("/book/")}" data-meet="${o.meeting}">Talk about this</a></div><canvas class="fig" data-scene="services" data-step="${i}" role="img" aria-label="${esc(SITE.servicesTour[i][1])}"></canvas></div>`).join("")}</div></section>
+        <div class="offers">${SITE.offers.map((o, i) => `<div class="offer"><div><h3>${esc(o.name)}</h3><p>${esc(o.text)}</p><ul>${o.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul><a class="btn line" href="${url("/book/")}">Talk about this</a></div><canvas class="fig" data-scene="services" data-step="${i}" role="img" aria-label="${esc(SITE.servicesTour[i][1])}"></canvas></div>`).join("")}</div></section>
       <section id="how-i-work">${chapterN("how-i-work")}
         <p class="sub-note">You get a written plan and a price before I start.</p>
         <ol class="process">${SITE.process.map(([t,d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>
@@ -7875,41 +7827,17 @@ const V = {
     ${ctaHTML()}</div>`;
   },
 
-  book: () => {
-    const days = []; const d = new Date(); d.setHours(12,0,0,0);
-    while (days.length < 10){ d.setDate(d.getDate()+1); if (d.getDay() % 6) days.push(new Date(d)); }
-    const iso = x => `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
-    if (!day || !days.some(x => iso(x) === day)) day = iso(days[0]);
-    const m = SITE.meetings[meet];
-    const pretty = new Date(day+"T12:00:00").toLocaleDateString(LOC,{weekday:"long",month:"long",day:"numeric"});
-    const subject = encodeURIComponent(lang === "es" ? `${m.name} (${m.mins} min), ${pretty}` : `${m.name} (${m.mins} min) on ${pretty}`);
-    const bodyTxt = encodeURIComponent(lang === "es" ? `Hola Juan Pablo:\n\nMe gustaría reunirme el ${pretty} (${m.name.toLowerCase()}). Horarios que me sirven, con mi zona horaria:\n\n\nDe qué me gustaría hablar:\n\n` : `Hi Juan Pablo,\n\nI'd like a ${m.name.toLowerCase()} on ${pretty}. Times that work for me, with my time zone:\n\n\nWhat I'd like to talk about:\n\n`);
-    const action = SITE.calUser
-      ? `<a class="btn" target="_blank" rel="noopener" href="https://cal.com/${encodeURIComponent(SITE.calUser)}/${m.slug}?date=${day}">Choose a time <span class="arr">${ICONS.ext}</span></a>`
-      : `<a class="btn" href="mailto:${esc(SITE.email)}?subject=${subject}&body=${bodyTxt}">Request this day ${ICONS.mail}</a>`;
-    const tz = new Date().getTimezoneOffset() === 180 ? "" : (Intl.DateTimeFormat().resolvedOptions().timeZone || "").replace(/_/g," ");
-    return `
+  book: () => `
     <div class="page">
-      ${pageHead("Fifteen minutes, or", "60", "Talk", `Pick a meeting and a day. ${SITE.calUser ? "You choose the exact time on the next screen." : "I'll reply with times that work for both of us."} I'm in ${esc(SITE.location)}${tz ? `, you're in ${esc(tz)}` : ""}.`, "calendar")}
-      <section>
-        <div class="book">
-          <div><h2>Meeting</h2><div class="types">${SITE.meetings.map((x,i) => `<button type="button" data-m="${i}" aria-pressed="${i===meet}"><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><span class="len num">${x.mins} min</span></button>`).join("")}</div></div>
-          <div><h2>Day</h2>
-            <div class="days">${days.map(x => `<button type="button" data-d="${iso(x)}" aria-pressed="${iso(x)===day}" aria-label="${x.toLocaleDateString(LOC,{weekday:"long",month:"long",day:"numeric"})}"><small>${x.toLocaleDateString(LOC,{weekday:"short"})}</small><span class="dn num">${x.getDate()}</span><small>${x.toLocaleDateString(LOC,{month:"short"})}</small></button>`).join("")}</div>
-            <div class="confirm" id="confirm"><div><b>${esc(m.name)}, ${m.mins} minutes</b><br><span class="muted">${pretty}</span></div>${action}</div>
-            <div class="copyrow">Or write to <code id="em">${esc(SITE.email)}</code><button type="button" id="copyEm">Copy</button></div>
-          </div>
-        </div>
-      </section>
-    </div>`;
-  },
+      ${pageHead("", "", "Talk", "", "chats", `<ul class="contact"><li><a href="mailto:${esc(SITE.email)}">${ICONS.mail}<span id="em">${esc(SITE.email)}</span></a><button type="button" id="copyEm">Copy</button></li>${SOCIAL.filter(([k]) => SITE.links[k]).map(([k, n]) => `<li><a href="${esc(SITE.links[k])}" target="_blank" rel="noopener">${worn(ICONS[k])}<span>${n}</span></a></li>`).join("")}</ul>`)}
+    </div>`,
 
   notfound: () => `
     <div class="page">${pageHead("Page", "404", "Lost", "This page doesn't exist. The link may be old or mistyped.", "compass", `<div class="row"><a class="btn" href="${url("/")}">Go to the home page</a><a class="btn line" href="${url("/projects/")}">See my projects</a></div>`)}</div>`,
 };
 
 /* ===================== state + router ===================== */
-let filter = "all", meet = 0, day = null;
+let filter = "all";
 try { filter = localStorage.getItem("filter") || "all"; } catch(e){}
 const view = $("#view");
 
@@ -7919,10 +7847,6 @@ function listHTML(){
     <dl>${Object.keys(SITE.labels).map(k => `<dt>${tagHTML(k)}</dt><dd>${esc((SITE.labelHelp||{})[k] || "")}</dd>`).join("")}</dl></div>`;
   const list = sorted().filter(p => filter === "all" || p.kind === filter);
   return list.map(postHTML).join("") || `<p class="muted" style="padding:24px 0">Nothing with this label yet.</p>`;
-}
-function rerender(html){   // only the chosen parts change; the drawing at the top stays
-  const t = document.createElement("template"); t.innerHTML = inSpanish(html);
-  view.querySelector(".book").replaceWith(t.content.querySelector(".book"));
 }
 
 function currentPath(){
@@ -7964,7 +7888,7 @@ function initDraw(){
   document.documentElement.classList.add("on");
   if (!reduce && !scrollY && innerWidth > 760) document.querySelectorAll(".page>*:not([data-draw]), body>footer").forEach(sec => {
     if (sec.getBoundingClientRect().top >= innerHeight) return;
-    const parts = [...sec.children].flatMap(c => c.matches(".toc>ol,.posts,.projs,.offers,.groups,.process,.book,.cv,.about-body,.steps") ? [...c.children] : c.matches(".build") ? [] : [c]);
+    const parts = [...sec.children].flatMap(c => c.matches(".toc>ol,.posts,.projs,.offers,.groups,.process,.cv,.about-body,.steps") ? [...c.children] : c.matches(".build") ? [] : [c]);
     parts.forEach(c => {
       const y = c.getBoundingClientRect().top; if (y >= innerHeight * .94) return;
       c.style.setProperty("--d", (.25 + .45 * y / innerHeight).toFixed(2) + "s"); c.classList.add("ini");
@@ -8033,11 +7957,6 @@ view.addEventListener("click", e => {
     if (M && !reduce && SITE.posts.length) M.animate(posts.children, { opacity:[0,1] }, { duration:.35, ease:"easeInOut" });
     return;
   }
-  const mt = e.target.closest("[data-meet]"); if (mt){ meet = +mt.dataset.meet; return; }
-  const mb = e.target.closest("[data-m]");
-  if (mb){ meet = +mb.dataset.m; rerender(V.book()); return; }
-  const db = e.target.closest("[data-d]");
-  if (db){ day = db.dataset.d; rerender(V.book()); return; }
   const sh = e.target.closest("[data-share]");
   if (sh){
     const link = sh.dataset.share, label = sh.querySelector("span");

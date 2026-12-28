@@ -78,8 +78,7 @@ const ICONS = {
 };
 
 /* What the templates write, put into Spanish: whole text nodes first, then the few that carry a number. Links stay inside /es/. */
-const PATS = [[/^(\d+) steps$/, "$1 pasos"], [/^(\d+) steps, scroll to play$/, "$1 pasos, avanzá con el scroll"], [/^(.+), (\d+) min read$/, "$1, $2 min de lectura"], [/^(\d+) min$/, "$1 min"],
-  [/^(.+), (\d+) minutes$/, "$1, $2 minutos"], [/^Pick a meeting and a day\. I'll reply with times that work for both of us\. I'm in (.+?)(?:, you're in (.+))?\.$/, (m, a, b) => `Elegí una reunión y un día. Te respondo con horarios que nos sirvan a los dos. Estoy en ${a}${b ? ` y vos en ${b}` : ""}.`]];
+const PATS = [[/^(\d+) steps$/, "$1 pasos"], [/^(\d+) steps, scroll to play$/, "$1 pasos, avanzá con el scroll"], [/^(.+), (\d+) min read$/, "$1, $2 min de lectura"], [/^(\d+) min$/, "$1 min"]];
 const say = t => { const k = t.trim(); if (!k) return t; let v = ES[k]; if (v == null) for (const [r, w] of PATS) if (r.test(k)){ v = k.replace(r, w); break; } return v == null ? t : t.replace(k, () => v); };
 function inSpanish(html){
   if (lang !== "es") return html;
@@ -204,7 +203,7 @@ const HOME = {
     posts:{ "lora-vs-prompting":["¿Cuándo le gana LoRA a un buen prompt? Medí el punto de cruce","El mismo problema con 100, 500 y 2.000 ejemplos etiquetados. Con pocos datos gana el prompt, y con 2.000 el modelo chico empata usando 1/29 de los tokens de entrada."],
       "what-stops-prompt-injection":["¿Qué frena de verdad una inyección de prompt? Probé cuatro defensas","Sin defensas funcionó el 42% de los ataques. Un párrafo de advertencia los bajó al 6%."],
       "does-hybrid-search-pay-for-itself":["¿Valen la pena la búsqueda híbrida y el reranking? Medí mi pipeline de RAG","Desarmé mi servicio etapa por etapa con 1.008 preguntas. La mejora más grande fue una línea del tokenizer."] },
-    talk:["Hablemos","¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.","Escribime","Ver mi CV","Agendar una llamada"],
+    talk:["Hablemos","¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.","Escribime","Ver mi CV"],
   },
 };
 let T = HOME[lang];
@@ -3701,12 +3700,14 @@ const shareHTML = p => {
     </div>
     <p class="share-note">Teaching this to a class or a new teammate? Send them the link.</p>`;
 };
-const socials = () => [["github","GitHub"],["linkedin","LinkedIn"],["x","X"],["youtube","YouTube"]].filter(([k]) => SITE.links[k]).map(([k, n]) => `<a href="${esc(SITE.links[k])}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${ICONS[k].replace(/(<svg[^>]*>)([\s\S]*)<\/svg>/, '$1<filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale=".9" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#worn)">$2</g></svg>')}</a>`).join("");
-const ctaHTML = () => { const [w, t, mail, cv, call] = T.talk || ["Talk", "Want to work together? Write to me and tell me what you're building.", "Email me", "Read my resume", "Schedule a call"]; return `
+const SOCIAL = [["github","GitHub"],["linkedin","LinkedIn"],["x","X"],["youtube","YouTube"]];
+const worn = svg => svg.replace(/(<svg[^>]*>)([\s\S]*)<\/svg>/, '$1<filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale=".9" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#worn)">$2</g></svg>');
+const socials = () => SOCIAL.filter(([k]) => SITE.links[k]).map(([k, n]) => `<a href="${esc(SITE.links[k])}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${worn(ICONS[k])}</a>`).join("");
+const ctaHTML = () => { const [w, t, mail, cv] = T.talk || ["Talk", "Want to work together? Write to me and tell me what you're building.", "Email me", "Read my resume"]; return `
   <section class="cta" data-draw>
     <h2>${wordHTML(w)}</h2>
     <p>${t}</p>
-    <div class="row"><a class="btn" href="mailto:${esc(SITE.email)}">${mail}</a><a class="btn line" href="${url("/resume/")}">${cv}</a><a class="btn line" href="${url("/book/")}">${call}</a></div>
+    <div class="row"><a class="btn" href="mailto:${esc(SITE.email)}">${mail}</a><a class="btn line" href="${url("/resume/")}">${cv}</a></div>
     <div class="socials">${socials()}</div>
   </section>`; };
 
@@ -3830,7 +3831,7 @@ const V = {
         <div class="groups">${SITE.stack.map(g => `<div class="group"><h3>${esc(g.group)}</h3><div class="chips">${g.items.map(n => SITE.shipped.includes(n) ? `<span class="chip prod">${stop(n)}</span>` : `<span class="chip">${esc(n)}</span>`).join("")}</div></div>`).join("")}</div></section>
       <section id="what-i-do">${chapterN("what-i-do")}
         <p class="sub-note">We talk first. Then we agree on what I'll do and what it costs.</p>
-        <div class="offers">${SITE.offers.map((o, i) => `<div class="offer"><div><h3>${esc(o.name)}</h3><p>${esc(o.text)}</p><ul>${o.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul><a class="btn line" href="${url("/book/")}" data-meet="${o.meeting}">Talk about this</a></div><canvas class="fig" data-scene="services" data-step="${i}" role="img" aria-label="${esc(SITE.servicesTour[i][1])}"></canvas></div>`).join("")}</div></section>
+        <div class="offers">${SITE.offers.map((o, i) => `<div class="offer"><div><h3>${esc(o.name)}</h3><p>${esc(o.text)}</p><ul>${o.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul><a class="btn line" href="${url("/book/")}">Talk about this</a></div><canvas class="fig" data-scene="services" data-step="${i}" role="img" aria-label="${esc(SITE.servicesTour[i][1])}"></canvas></div>`).join("")}</div></section>
       <section id="how-i-work">${chapterN("how-i-work")}
         <p class="sub-note">You get a written plan and a price before I start.</p>
         <ol class="process">${SITE.process.map(([t,d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>
@@ -3891,41 +3892,17 @@ const V = {
     ${ctaHTML()}</div>`;
   },
 
-  book: () => {
-    const days = []; const d = new Date(); d.setHours(12,0,0,0);
-    while (days.length < 10){ d.setDate(d.getDate()+1); if (d.getDay() % 6) days.push(new Date(d)); }
-    const iso = x => `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
-    if (!day || !days.some(x => iso(x) === day)) day = iso(days[0]);
-    const m = SITE.meetings[meet];
-    const pretty = new Date(day+"T12:00:00").toLocaleDateString(LOC,{weekday:"long",month:"long",day:"numeric"});
-    const subject = encodeURIComponent(lang === "es" ? `${m.name} (${m.mins} min), ${pretty}` : `${m.name} (${m.mins} min) on ${pretty}`);
-    const bodyTxt = encodeURIComponent(lang === "es" ? `Hola Juan Pablo:\n\nMe gustaría reunirme el ${pretty} (${m.name.toLowerCase()}). Horarios que me sirven, con mi zona horaria:\n\n\nDe qué me gustaría hablar:\n\n` : `Hi Juan Pablo,\n\nI'd like a ${m.name.toLowerCase()} on ${pretty}. Times that work for me, with my time zone:\n\n\nWhat I'd like to talk about:\n\n`);
-    const action = SITE.calUser
-      ? `<a class="btn" target="_blank" rel="noopener" href="https://cal.com/${encodeURIComponent(SITE.calUser)}/${m.slug}?date=${day}">Choose a time <span class="arr">${ICONS.ext}</span></a>`
-      : `<a class="btn" href="mailto:${esc(SITE.email)}?subject=${subject}&body=${bodyTxt}">Request this day ${ICONS.mail}</a>`;
-    const tz = new Date().getTimezoneOffset() === 180 ? "" : (Intl.DateTimeFormat().resolvedOptions().timeZone || "").replace(/_/g," ");
-    return `
+  book: () => `
     <div class="page">
-      ${pageHead("Fifteen minutes, or", "60", "Talk", `Pick a meeting and a day. ${SITE.calUser ? "You choose the exact time on the next screen." : "I'll reply with times that work for both of us."} I'm in ${esc(SITE.location)}${tz ? `, you're in ${esc(tz)}` : ""}.`, "calendar")}
-      <section>
-        <div class="book">
-          <div><h2>Meeting</h2><div class="types">${SITE.meetings.map((x,i) => `<button type="button" data-m="${i}" aria-pressed="${i===meet}"><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><span class="len num">${x.mins} min</span></button>`).join("")}</div></div>
-          <div><h2>Day</h2>
-            <div class="days">${days.map(x => `<button type="button" data-d="${iso(x)}" aria-pressed="${iso(x)===day}" aria-label="${x.toLocaleDateString(LOC,{weekday:"long",month:"long",day:"numeric"})}"><small>${x.toLocaleDateString(LOC,{weekday:"short"})}</small><span class="dn num">${x.getDate()}</span><small>${x.toLocaleDateString(LOC,{month:"short"})}</small></button>`).join("")}</div>
-            <div class="confirm" id="confirm"><div><b>${esc(m.name)}, ${m.mins} minutes</b><br><span class="muted">${pretty}</span></div>${action}</div>
-            <div class="copyrow">Or write to <code id="em">${esc(SITE.email)}</code><button type="button" id="copyEm">Copy</button></div>
-          </div>
-        </div>
-      </section>
-    </div>`;
-  },
+      ${pageHead("", "", "Talk", "", "chats", `<ul class="contact"><li><a href="mailto:${esc(SITE.email)}">${ICONS.mail}<span id="em">${esc(SITE.email)}</span></a><button type="button" id="copyEm">Copy</button></li>${SOCIAL.filter(([k]) => SITE.links[k]).map(([k, n]) => `<li><a href="${esc(SITE.links[k])}" target="_blank" rel="noopener">${worn(ICONS[k])}<span>${n}</span></a></li>`).join("")}</ul>`)}
+    </div>`,
 
   notfound: () => `
     <div class="page">${pageHead("Page", "404", "Lost", "This page doesn't exist. The link may be old or mistyped.", "compass", `<div class="row"><a class="btn" href="${url("/")}">Go to the home page</a><a class="btn line" href="${url("/projects/")}">See my projects</a></div>`)}</div>`,
 };
 
 /* ===================== state + router ===================== */
-let filter = "all", meet = 0, day = null;
+let filter = "all";
 try { filter = localStorage.getItem("filter") || "all"; } catch(e){}
 const view = $("#view");
 
@@ -3935,10 +3912,6 @@ function listHTML(){
     <dl>${Object.keys(SITE.labels).map(k => `<dt>${tagHTML(k)}</dt><dd>${esc((SITE.labelHelp||{})[k] || "")}</dd>`).join("")}</dl></div>`;
   const list = sorted().filter(p => filter === "all" || p.kind === filter);
   return list.map(postHTML).join("") || `<p class="muted" style="padding:24px 0">Nothing with this label yet.</p>`;
-}
-function rerender(html){   // only the chosen parts change; the drawing at the top stays
-  const t = document.createElement("template"); t.innerHTML = inSpanish(html);
-  view.querySelector(".book").replaceWith(t.content.querySelector(".book"));
 }
 
 function currentPath(){
@@ -3980,7 +3953,7 @@ function initDraw(){
   document.documentElement.classList.add("on");
   if (!reduce && !scrollY && innerWidth > 760) document.querySelectorAll(".page>*:not([data-draw]), body>footer").forEach(sec => {
     if (sec.getBoundingClientRect().top >= innerHeight) return;
-    const parts = [...sec.children].flatMap(c => c.matches(".toc>ol,.posts,.projs,.offers,.groups,.process,.book,.cv,.about-body,.steps") ? [...c.children] : c.matches(".build") ? [] : [c]);
+    const parts = [...sec.children].flatMap(c => c.matches(".toc>ol,.posts,.projs,.offers,.groups,.process,.cv,.about-body,.steps") ? [...c.children] : c.matches(".build") ? [] : [c]);
     parts.forEach(c => {
       const y = c.getBoundingClientRect().top; if (y >= innerHeight * .94) return;
       c.style.setProperty("--d", (.25 + .45 * y / innerHeight).toFixed(2) + "s"); c.classList.add("ini");
@@ -4049,11 +4022,6 @@ view.addEventListener("click", e => {
     if (M && !reduce && SITE.posts.length) M.animate(posts.children, { opacity:[0,1] }, { duration:.35, ease:"easeInOut" });
     return;
   }
-  const mt = e.target.closest("[data-meet]"); if (mt){ meet = +mt.dataset.meet; return; }
-  const mb = e.target.closest("[data-m]");
-  if (mb){ meet = +mb.dataset.m; rerender(V.book()); return; }
-  const db = e.target.closest("[data-d]");
-  if (db){ day = db.dataset.d; rerender(V.book()); return; }
   const sh = e.target.closest("[data-share]");
   if (sh){
     const link = sh.dataset.share, label = sh.querySelector("span");

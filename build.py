@@ -112,8 +112,8 @@ pages = {
     "/writing/": (f"Writing · {name}", "Articles, interviews and notes on building with AI.", [
         {"@type": "Blog", "url": f"{domain}/writing/", "name": f"{name} · Writing", "author": person},
     ]),
-    "/book/": (f"Let's talk · {name}", "Schedule a 15-minute intro call, a longer conversation or a technical deep dive.", [
-        {"@type": "ContactPage", "url": f"{domain}/book/", "name": "Book a call", "about": person},
+    "/book/": (f"Let's talk · {name}", "My email and where to find me: GitHub, LinkedIn, X and YouTube.", [
+        {"@type": "ContactPage", "url": f"{domain}/book/", "name": "Contact", "about": person},
     ]),
 }
 for p in site["projects"]:
@@ -137,7 +137,7 @@ TABS_ES = {"/projects/": "Proyectos", "/resume/": "CV", "/about/": "Sobre mí", 
 DESC_ES = {"/": "Juan Pablo García, desarrollador de IA en Argentina. Construyo sistemas de RAG y agentes, y mido si funcionan.",
            "/projects/": "Proyectos de IA de Juan Pablo García, con RAG, agentes, evaluación y los productos alrededor.",
            "/about/": "Cómo hago sistemas de IA, cómo compruebo que funcionan, qué herramientas uso y cómo es trabajar conmigo.",
-           "/writing/": "Explicaciones animadas y artículos sobre cómo construir con IA.", "/book/": "Agendá una primera llamada de 15 minutos, una charla más larga o una charla técnica."}
+           "/writing/": "Explicaciones animadas y artículos sobre cómo construir con IA.", "/book/": "Mi email y dónde encontrarme: GitHub, LinkedIn, X y YouTube."}
 def _es(o):
     return es.get(o, o) if isinstance(o, str) else [_es(x) for x in o] if isinstance(o, list) else {k: (v if k in ("url", "@id", "@type", "sameAs") else _es(v)) for k, v in o.items()} if isinstance(o, dict) else o
 for path, (title, desc, ld) in list(pages.items()):
@@ -245,7 +245,7 @@ x = html.escape
 def _line(title, path, note):
     return f"- [{title}]({domain}{path}): {note}"
 llms = [f"# {name}", "", f"> {site['resume']['summary']}", "",
-        f"Contact: {site['email']} · Book a call: {domain}/book/ · Resume (PDF): {domain}/{site['resumePdf'].split('?')[0]}",
+        f"Contact: {site['email']} · All my links: {domain}/book/ · Resume (PDF): {domain}/{site['resumePdf'].split('?')[0]}",
         "Profiles: " + " · ".join(u for u in site["links"].values() if u), "",
         "## Main pages",
         _line("Projects", "/projects/", "the problem, the system and the result of each one"),
