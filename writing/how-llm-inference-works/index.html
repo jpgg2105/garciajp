@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
-<link rel="stylesheet" href="/assets/site.css?v=b79acfc55a">
+<link rel="stylesheet" href="/assets/site.css?v=8d305efc8a">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -53,12 +53,12 @@
       </section>
       
       <section class="build explainer" id="ex" data-scene="serving" aria-label="How an LLM request is served: prefill, decode and the KV cache, step by step">
-        <div class="build-track" style="height:calc(450vh/var(--z,1))">
+        <div class="build-track" style="--n:5">
           <div class="pin t0">
             <ol class="steps"><li class="step on"><span class="n">1</span><h3>Prefill: the whole prompt at once</h3><p>The model reads every prompt token in one forward pass, in parallel. That pass is usually limited by the GPU's arithmetic, grows with the prompt's length, and ends with the first output token: the time to first token.</p></li><li class="step"><span class="n">2</span><h3>Decode: one token at a time</h3><p>Each new token needs another full pass through the model, for a single position. Most of that pass is spent reading the weights from memory, so memory bandwidth sets the speed and the output streams at a steady time per token.</p></li><li class="step"><span class="n">3</span><h3>The KV cache</h3><p>Attention looks back at the keys and values of every earlier token. Keeping them saves recomputing the sequence at every step, but the cache grows with each token: about 0.5 MB per token for Llama 2 7B in 16-bit, so a 4,096-token conversation holds 2 GB. Grouped-query attention shares keys and values across heads and cuts that by 4× in Llama 3 8B.</p></li><li class="step"><span class="n">4</span><h3>Batching</h3><p>Because decode waits on memory, serving many requests together costs little more than serving one: each weight read is shared by the whole batch. Continuous batching (Orca) swaps finished requests out and waiting ones in at every step, and PagedAttention (vLLM) stores each cache in small blocks so memory isn't reserved for tokens never written.</p></li><li class="step"><span class="n">5</span><h3>Quantization and cost</h3><p>Storing weights in 8 or 4 bits halves or quarters the bytes read per token, which speeds up decode and fits larger models on one GPU, usually with a small loss in accuracy. Prices follow the same split: output tokens, made one pass at a time, usually cost several times more than input tokens.</p></li></ol>
             <div class="screen" aria-hidden="true">
               <div class="bar"><span class="file">How an LLM request is served: prefill, decode and the KV cache</span><span class="sample">Illustration</span></div>
-              <canvas width="612" height="538"></canvas>
+              <canvas data-s="0.000" width="612" height="538"></canvas>
             </div>
             <div class="ex-stills"><div class="ex-still"><h3>Prefill: the whole prompt at once</h3><p>The model reads every prompt token in one forward pass, in parallel. That pass is usually limited by the GPU's arithmetic, grows with the prompt's length, and ends with the first output token: the time to first token.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Decode: one token at a time</h3><p>Each new token needs another full pass through the model, for a single position. Most of that pass is spent reading the weights from memory, so memory bandwidth sets the speed and the output streams at a steady time per token.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>The KV cache</h3><p>Attention looks back at the keys and values of every earlier token. Keeping them saves recomputing the sequence at every step, but the cache grows with each token: about 0.5 MB per token for Llama 2 7B in 16-bit, so a 4,096-token conversation holds 2 GB. Grouped-query attention shares keys and values across heads and cuts that by 4× in Llama 3 8B.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Batching</h3><p>Because decode waits on memory, serving many requests together costs little more than serving one: each weight read is shared by the whole batch. Continuous batching (Orca) swaps finished requests out and waiting ones in at every step, and PagedAttention (vLLM) stores each cache in small blocks so memory isn't reserved for tokens never written.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Quantization and cost</h3><p>Storing weights in 8 or 4 bits halves or quarters the bytes read per token, which speeds up decode and fits larger models on one GPU, usually with a small loss in accuracy. Prices follow the same split: output tokens, made one pass at a time, usually cost several times more than input tokens.</p><canvas aria-hidden="true"></canvas></div></div>
             <div class="progress"><i style="transform: scaleX(0);"></i></div>
@@ -93,6 +93,6 @@
 <script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=774bc50a90"></script>
+<script src="/assets/site.js?v=8bf2723cfb"></script>
 </body>
 </html>

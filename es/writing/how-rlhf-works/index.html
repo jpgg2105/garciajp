@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
-<link rel="stylesheet" href="/assets/site.css?v=b79acfc55a">
+<link rel="stylesheet" href="/assets/site.css?v=8d305efc8a">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -53,12 +53,12 @@
       </section>
       
       <section class="build explainer" id="ex" data-scene="rlhf" aria-label="Cómo funciona RLHF, step by step">
-        <div class="build-track" style="height:calc(450vh/var(--z,1))">
+        <div class="build-track" style="--n:5">
           <div class="pin t0">
             <ol class="steps"><li class="step on"><span class="n">1</span><h3>Empezar con fine-tuning supervisado</h3><p>Ajustar el modelo con demostraciones escritas por personas, un prompt y una respuesta ideal, le enseña a seguir instrucciones. Este modelo SFT es el punto de partida y, más adelante, la referencia.</p></li><li class="step"><span class="n">2</span><h3>Juntar comparaciones humanas</h3><p>Para cada prompt el modelo escribe varias respuestas y una persona las ordena. Comparar dos respuestas es más fácil y más parejo que puntuar una en una escala absoluta.</p></li><li class="step"><span class="n">3</span><h3>Entrenar un modelo de recompensa</h3><p>Un modelo que parte del SFT, muchas veces más chico que la política, recibe una salida de un solo número y aprende a puntuar más alto las respuestas preferidas. El modelo de Bradley–Terry convierte la diferencia de puntaje en una probabilidad, P(A ≻ B) = σ(r(A) − r(B)), y el entrenamiento minimiza su −log.</p></li><li class="step"><span class="n">4</span><h3>Optimizar con PPO y una correa KL</h3><p>La política genera respuestas, el modelo de recompensa congelado las puntúa y PPO actualiza la política. Una penalidad KL contra el modelo SFT congelado la mantiene cerca del texto que el modelo de recompensa sabe juzgar. PPO también entrena un modelo de valor, así que cuatro modelos comparten las GPUs.</p></li><li class="step"><span class="n">5</span><h3>Parar antes de hackear la recompensa</h3><p>El modelo de recompensa es solo una aproximación. Si lo optimizás demasiado, la política encuentra sus puntos ciegos, y el puntaje sigue subiendo mientras la calidad real baja (Gao et al., 2023). Los equipos ajustan β, paran antes y actualizan el modelo de recompensa con comparaciones nuevas.</p></li></ol>
             <div class="screen" aria-hidden="true">
               <div class="bar"><span class="file">Cómo funciona RLHF</span><span class="sample">Ilustración</span></div>
-              <canvas width="612" height="538"></canvas>
+              <canvas data-s="0.000" width="612" height="538"></canvas>
             </div>
             <div class="ex-stills"><div class="ex-still"><h3>Empezar con fine-tuning supervisado</h3><p>Ajustar el modelo con demostraciones escritas por personas, un prompt y una respuesta ideal, le enseña a seguir instrucciones. Este modelo SFT es el punto de partida y, más adelante, la referencia.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Juntar comparaciones humanas</h3><p>Para cada prompt el modelo escribe varias respuestas y una persona las ordena. Comparar dos respuestas es más fácil y más parejo que puntuar una en una escala absoluta.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Entrenar un modelo de recompensa</h3><p>Un modelo que parte del SFT, muchas veces más chico que la política, recibe una salida de un solo número y aprende a puntuar más alto las respuestas preferidas. El modelo de Bradley–Terry convierte la diferencia de puntaje en una probabilidad, P(A ≻ B) = σ(r(A) − r(B)), y el entrenamiento minimiza su −log.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Optimizar con PPO y una correa KL</h3><p>La política genera respuestas, el modelo de recompensa congelado las puntúa y PPO actualiza la política. Una penalidad KL contra el modelo SFT congelado la mantiene cerca del texto que el modelo de recompensa sabe juzgar. PPO también entrena un modelo de valor, así que cuatro modelos comparten las GPUs.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Parar antes de hackear la recompensa</h3><p>El modelo de recompensa es solo una aproximación. Si lo optimizás demasiado, la política encuentra sus puntos ciegos, y el puntaje sigue subiendo mientras la calidad real baja (Gao et al., 2023). Los equipos ajustan β, paran antes y actualizan el modelo de recompensa con comparaciones nuevas.</p><canvas aria-hidden="true"></canvas></div></div>
             <div class="progress"><i style="transform: scaleX(0);"></i></div>
@@ -93,6 +93,6 @@
 <script src="/assets/es.js?v=a7d2abfa69"></script><script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=774bc50a90"></script>
+<script src="/assets/site.js?v=8bf2723cfb"></script>
 </body>
 </html>

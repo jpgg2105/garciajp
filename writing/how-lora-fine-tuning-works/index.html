@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
-<link rel="stylesheet" href="/assets/site.css?v=b79acfc55a">
+<link rel="stylesheet" href="/assets/site.css?v=8d305efc8a">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -53,12 +53,12 @@
       </section>
       
       <section class="build explainer" id="ex" data-scene="lora" aria-label="How fine-tuning with LoRA works, step by step">
-        <div class="build-track" style="height:calc(450vh/var(--z,1))">
+        <div class="build-track" style="--n:5">
           <div class="pin t0">
             <ol class="steps"><li class="step on"><span class="n">1</span><h3>Start from a pretrained model</h3><p>A language model is mostly large weight matrices. This one, W, has 4096 × 4096 entries, about 16.8 million numbers, and it already knows language.</p></li><li class="step"><span class="n">2</span><h3>Full fine-tuning changes everything</h3><p>Classic fine-tuning updates every weight. The optimizer also keeps extra state per weight, so memory and cost grow with the whole model.</p></li><li class="step"><span class="n">3</span><h3>Freeze W, add two thin matrices</h3><p>LoRA leaves W untouched and adds B (4096 × 8) and A (8 × 4096). Their product has W's shape but only 65,536 trainable numbers. B starts at zero, so training begins exactly at the pretrained model.</p></li><li class="step"><span class="n">4</span><h3>Train only A and B</h3><p>Gradients flow to A and B alone. The change B·A can only express a few directions, its rank, which is usually enough for a new task.</p></li><li class="step"><span class="n">5</span><h3>Merge or swap</h3><p>Add B·A into W for zero extra cost when serving, or keep adapters separate and swap them per task on one base model.</p></li></ol>
             <div class="screen" aria-hidden="true">
               <div class="bar"><span class="file">How fine-tuning with LoRA works</span><span class="sample">Illustration</span></div>
-              <canvas width="612" height="538"></canvas>
+              <canvas data-s="0.000" width="612" height="538"></canvas>
             </div>
             <div class="ex-stills"><div class="ex-still"><h3>Start from a pretrained model</h3><p>A language model is mostly large weight matrices. This one, W, has 4096 × 4096 entries, about 16.8 million numbers, and it already knows language.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Full fine-tuning changes everything</h3><p>Classic fine-tuning updates every weight. The optimizer also keeps extra state per weight, so memory and cost grow with the whole model.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Freeze W, add two thin matrices</h3><p>LoRA leaves W untouched and adds B (4096 × 8) and A (8 × 4096). Their product has W's shape but only 65,536 trainable numbers. B starts at zero, so training begins exactly at the pretrained model.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Train only A and B</h3><p>Gradients flow to A and B alone. The change B·A can only express a few directions, its rank, which is usually enough for a new task.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Merge or swap</h3><p>Add B·A into W for zero extra cost when serving, or keep adapters separate and swap them per task on one base model.</p><canvas aria-hidden="true"></canvas></div></div>
             <div class="progress"><i style="transform: scaleX(0);"></i></div>
@@ -93,6 +93,6 @@
 <script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=774bc50a90"></script>
+<script src="/assets/site.js?v=8bf2723cfb"></script>
 </body>
 </html>

@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
-<link rel="stylesheet" href="/assets/site.css?v=b79acfc55a">
+<link rel="stylesheet" href="/assets/site.css?v=8d305efc8a">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -53,12 +53,12 @@
       </section>
       
       <section class="build explainer" id="ex" data-scene="graph" aria-label="How agent graphs work: nodes, edges and safe cycles, step by step">
-        <div class="build-track" style="height:calc(450vh/var(--z,1))">
+        <div class="build-track" style="--n:5">
           <div class="pin t0">
             <ol class="steps"><li class="step on"><span class="n">1</span><h3>Nodes, edges and state</h3><p>A node is one step: a plain function, a model call, an agent or a person. An edge says which step may run next. The state is the record every node reads from and writes to; in my research agent that's the question, the plan, the findings, the critiques and the report.</p></li><li class="step"><span class="n">2</span><h3>Fan out, then join</h3><p>The planner splits the question into sub-questions, and one researcher per sub-question searches and reads at the same time. The critic waits until all of them are back. AutoGen's GraphFlow names the two join rules: wait for all incoming edges, or run as soon as any arrives.</p></li><li class="step"><span class="n">3</span><h3>Conditional edges</h3><p>Some edges carry a condition. The critic's verdict picks the next step: if the findings are sufficient, the synthesizer writes the answer; if there are gaps, the critic's follow-up questions go back to the researchers.</p></li><li class="step"><span class="n">4</span><h3>Cycles with exits, and checkpoints</h3><p>That back edge is a loop, and a graph makes its exit part of the design: in my agent, two rounds at most, then synthesize whatever was found. Frameworks such as LangGraph also save the state at each step, so a run that crashes can resume where it stopped, and a person can inspect or change the state before it continues.</p></li><li class="step"><span class="n">5</span><h3>When not to draw one</h3><p>Anthropic separates workflows, where code fixes the paths, from agents, where the model decides its next step, and recommends the simplest option that works. A graph earns its place when there are real branches, parallel work, approvals or recovery paths. If the path changes with every task, a fixed graph freezes your guesses; run a simpler agent first and draw the paths that keep repeating in its traces.</p></li></ol>
             <div class="screen" aria-hidden="true">
               <div class="bar"><span class="file">How agent graphs work: nodes, edges and safe cycles</span><span class="sample">Illustration</span></div>
-              <canvas width="612" height="538"></canvas>
+              <canvas data-s="0.000" width="612" height="538"></canvas>
             </div>
             <div class="ex-stills"><div class="ex-still"><h3>Nodes, edges and state</h3><p>A node is one step: a plain function, a model call, an agent or a person. An edge says which step may run next. The state is the record every node reads from and writes to; in my research agent that's the question, the plan, the findings, the critiques and the report.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Fan out, then join</h3><p>The planner splits the question into sub-questions, and one researcher per sub-question searches and reads at the same time. The critic waits until all of them are back. AutoGen's GraphFlow names the two join rules: wait for all incoming edges, or run as soon as any arrives.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Conditional edges</h3><p>Some edges carry a condition. The critic's verdict picks the next step: if the findings are sufficient, the synthesizer writes the answer; if there are gaps, the critic's follow-up questions go back to the researchers.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Cycles with exits, and checkpoints</h3><p>That back edge is a loop, and a graph makes its exit part of the design: in my agent, two rounds at most, then synthesize whatever was found. Frameworks such as LangGraph also save the state at each step, so a run that crashes can resume where it stopped, and a person can inspect or change the state before it continues.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>When not to draw one</h3><p>Anthropic separates workflows, where code fixes the paths, from agents, where the model decides its next step, and recommends the simplest option that works. A graph earns its place when there are real branches, parallel work, approvals or recovery paths. If the path changes with every task, a fixed graph freezes your guesses; run a simpler agent first and draw the paths that keep repeating in its traces.</p><canvas aria-hidden="true"></canvas></div></div>
             <div class="progress"><i style="transform: scaleX(0);"></i></div>
@@ -93,6 +93,6 @@
 <script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=774bc50a90"></script>
+<script src="/assets/site.js?v=8bf2723cfb"></script>
 </body>
 </html>

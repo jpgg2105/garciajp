@@ -3552,7 +3552,8 @@ function initExplainer(){
     list.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
     list.classList.toggle("fade-top", top > 1); list.classList.toggle("fade-bottom", total > col && top < total - col - 1);
   };
-  let P = 0, Pd = -1, last = 0, cur = -1, raf = 0, t1 = 0, visible = true, alive = true, done = false;
+  const PACE = .7, REST0 = .16, REST1 = .97;   // steps per second, and the part of a step where the drawing may stop
+  let S = 0, vel = 0, P = 0, Pd = -1, last = 0, cur = -1, raf = 0, t1 = 0, visible = true, alive = true, done = false;
   const setP = p => {
     P = Math.min(.9999, Math.max(0, p));
     if (!done && P > .97){ done = true; GA.event("explainer-finished/" + location.pathname.split("/").filter(Boolean).pop()); }
@@ -3568,9 +3569,14 @@ function initExplainer(){
     if (now - lastC > 300){ C = exColors(); lastC = now; }
     const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
     Pd = Pd < 0 ? P : Pd + (P - Pd) * (1 - Math.exp(-dt * 16));
-    /* Each step draws most of itself in the first part of its scroll, and the first one starts on its own when it comes up */
-    if (!t1 && track.getBoundingClientRect().top < innerHeight * .75) t1 = now;
-    const raw = Pd * N, idx = Math.min(N - 1, Math.floor(raw)), q = raw - idx, S = Math.max(idx + 1 - Math.pow(1 - q, 1.7), t1 ? .55 * Math.min(1, (now - t1) / 1100) : 0);
+    /* The scroll says where the drawing has to get to, and the drawing goes there at its own pace: a small scroll never
+       plays a whole step at once. It never rests on the change from one step to the next, where the paper can be empty.
+       The first step waits until the drawing itself is on the screen, and then starts on its own. */
+    if (!t1){ const c = canvas.getBoundingClientRect(); if (Math.min(c.bottom, innerHeight) - Math.max(c.top, 0) > Math.min(c.height, innerHeight) * .6) t1 = now; }
+    const raw = P * N, idx = cur >= 0 && Math.abs(raw - cur - .5) < .53 ? cur : Math.min(N - 1, Math.floor(raw)), q = Math.min(1, Math.max(0, raw - idx));
+    const goal = t1 ? Math.max(idx + REST0 + (REST1 - REST0) * q, .55) : 0, gap = goal - S, top = Math.max(PACE, Math.abs(gap) * 1.6);
+    vel += (Math.max(-top, Math.min(top, gap * 7)) - vel) * (1 - Math.exp(-dt * 14));
+    S = Math.min(N - .0001, Math.max(0, S + vel * dt)); canvas.dataset.s = S.toFixed(3);
     if (idx !== cur){ cur = idx; steps.forEach((s, i) => s.classList.toggle("on", i === idx)); follow(idx); }
     bar.style.transform = `scaleX(${Pd})`;
     exDraw(canvas, scene, S, (now - t0) / 1000, C);
@@ -3596,7 +3602,7 @@ function initFigures(){
     const c = e.target, t0 = performance.now(); figIO.unobserve(c);
     const f = now => { if (!c.isConnected) return; const t = (now - t0) / 1000; paint(c, .9 * Math.min(1, t / 1.4), t); if (t < 1.4) requestAnimationFrame(f); else c.dataset.done = 1; };
     requestAnimationFrame(f);
-  }), { rootMargin: "0px 0px -2% 0px" });
+  }), { threshold: .35 });
   figs.forEach(c => figIO.observe(c));
 }
 addEventListener("resize", () => document.querySelectorAll("canvas.fig[data-done]").forEach(c => exDraw(c, c.dataset.scene, +c.dataset.step + .9, 1.4, exColors())));
@@ -3636,7 +3642,7 @@ const otherNotes = () => [...SITE.posts].filter(p => p.notes).sort((a,b) => b.da
 const postHTML = p => { const es = (T.posts || {})[p.slug]; return `<a class="post" href="${url(`/writing/${p.slug}/`)}"><img src="/assets/art/${p.art}.svg" alt="" width="92" height="92" loading="lazy"><h3>${esc(es ? es[0] : p.title)}</h3><p>${esc(es ? es[1] : p.excerpt)}</p><span class="d">${tagHTML(p.kind)}${p.kind === "explainer" ? `${p.steps.length} steps` : fmt(p.date)}</span></a>`; };
 const exStage = (scene, title, steps) => `
       <section class="build explainer" id="ex" data-scene="${esc(scene)}" aria-label="${esc(title)}, step by step">
-        <div class="build-track" style="height:calc(${steps.length * 90}vh/var(--z,1))">
+        <div class="build-track" style="--n:${steps.length}">
           <div class="pin">
             <ol class="steps">${steps.map(([t, d], i) => `<li class="step${i ? "" : " on"}"><span class="n">${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>
             <div class="screen" aria-hidden="true">

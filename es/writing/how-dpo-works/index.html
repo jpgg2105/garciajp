@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
-<link rel="stylesheet" href="/assets/site.css?v=b79acfc55a">
+<link rel="stylesheet" href="/assets/site.css?v=8d305efc8a">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -53,12 +53,12 @@
       </section>
       
       <section class="build explainer" id="ex" data-scene="dpo" aria-label="Cómo funciona DPO y cuándo usarlo en lugar de RLHF, step by step">
-        <div class="build-track" style="height:calc(450vh/var(--z,1))">
+        <div class="build-track" style="--n:5">
           <div class="pin t0">
             <ol class="steps"><li class="step on"><span class="n">1</span><h3>Una pérdida en lugar de dos etapas</h3><p>RLHF entrena un modelo de recompensa y después corre PPO con cuatro modelos en memoria. DPO (Rafailov et al., 2023) busca el mismo óptimo con una sola pérdida al estilo clasificación, usando solo la política y una referencia congelada.</p></li><li class="step"><span class="n">2</span><h3>La política es en secreto un modelo de recompensa</h3><p>El objetivo de RLHF con regularización KL tiene un óptimo con fórmula cerrada. Si se despeja la recompensa queda r = β·log(π/π_ref) + β·log Z(x), y Z(x) se cancela al comparar dos respuestas al mismo prompt.</p></li><li class="step"><span class="n">3</span><h3>La pérdida de DPO</h3><p>Poné esa recompensa implícita en el modelo de Bradley–Terry y queda una sola pérdida, que sube la razón de log-probabilidad de la respuesta elegida respecto de la rechazada. Empieza en log 2 ≈ 0,69 y baja a medida que crece el margen.</p></li><li class="step"><span class="n">4</span><h3>β y la trampa de los datos fijos</h3><p>β define cuánto tira la referencia, y con un β más chico el modelo se puede alejar más. Como DPO entrena con datos fijos, el modelo puede irse a zonas que sus pares de preferencias nunca cubrieron.</p></li><li class="step"><span class="n">5</span><h3>Cómo elegir entre los dos</h3><p>Usá DPO para un proceso simple y estable con pares que ya existen. Usá RLHF o RL en línea cuando necesites muestras nuevas, un modelo de recompensa reutilizable o recompensas verificables. Variantes de la familia como IPO, KTO, ORPO y SimPO cambian la pérdida o los datos. GRPO, detrás de modelos de razonamiento recientes, es RL en línea sin modelo de valor, casi siempre con recompensas verificables.</p></li></ol>
             <div class="screen" aria-hidden="true">
               <div class="bar"><span class="file">Cómo funciona DPO y cuándo usarlo en lugar de RLHF</span><span class="sample">Ilustración</span></div>
-              <canvas width="612" height="538"></canvas>
+              <canvas data-s="0.000" width="612" height="538"></canvas>
             </div>
             <div class="ex-stills"><div class="ex-still"><h3>Una pérdida en lugar de dos etapas</h3><p>RLHF entrena un modelo de recompensa y después corre PPO con cuatro modelos en memoria. DPO (Rafailov et al., 2023) busca el mismo óptimo con una sola pérdida al estilo clasificación, usando solo la política y una referencia congelada.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>La política es en secreto un modelo de recompensa</h3><p>El objetivo de RLHF con regularización KL tiene un óptimo con fórmula cerrada. Si se despeja la recompensa queda r = β·log(π/π_ref) + β·log Z(x), y Z(x) se cancela al comparar dos respuestas al mismo prompt.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>La pérdida de DPO</h3><p>Poné esa recompensa implícita en el modelo de Bradley–Terry y queda una sola pérdida, que sube la razón de log-probabilidad de la respuesta elegida respecto de la rechazada. Empieza en log 2 ≈ 0,69 y baja a medida que crece el margen.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>β y la trampa de los datos fijos</h3><p>β define cuánto tira la referencia, y con un β más chico el modelo se puede alejar más. Como DPO entrena con datos fijos, el modelo puede irse a zonas que sus pares de preferencias nunca cubrieron.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Cómo elegir entre los dos</h3><p>Usá DPO para un proceso simple y estable con pares que ya existen. Usá RLHF o RL en línea cuando necesites muestras nuevas, un modelo de recompensa reutilizable o recompensas verificables. Variantes de la familia como IPO, KTO, ORPO y SimPO cambian la pérdida o los datos. GRPO, detrás de modelos de razonamiento recientes, es RL en línea sin modelo de valor, casi siempre con recompensas verificables.</p><canvas aria-hidden="true"></canvas></div></div>
             <div class="progress"><i style="transform: scaleX(0);"></i></div>
@@ -93,6 +93,6 @@
 <script src="/assets/es.js?v=a7d2abfa69"></script><script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=774bc50a90"></script>
+<script src="/assets/site.js?v=8bf2723cfb"></script>
 </body>
 </html>

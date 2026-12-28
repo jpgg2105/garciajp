@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
-<link rel="stylesheet" href="/assets/site.css?v=b79acfc55a">
+<link rel="stylesheet" href="/assets/site.css?v=8d305efc8a">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -53,12 +53,12 @@
       </section>
       
       <section class="build explainer" id="ex" data-scene="harness" aria-label="How an agent harness works, step by step">
-        <div class="build-track" style="height:calc(450vh/var(--z,1))">
+        <div class="build-track" style="--n:5">
           <div class="pin t0">
             <ol class="steps"><li class="step on"><span class="n">1</span><h3>Take the model out of the diagram</h3><p>A model turns text into text. It can't read a file, call an API, remember yesterday or ask for permission. Each of those is code around the model, and all of it together is the harness: the system prompt, the tools, the workspace, the memory, the permission rules and the logs.</p></li><li class="step"><span class="n">2</span><h3>What goes in: context</h3><p>Before every call the harness decides what goes into the context window: instructions, tool descriptions, retrieved documents, memory and the state of the task. The model knows only that. In my research agent, the citations come from the search tool, not from the model, so a cited source always exists.</p></li><li class="step"><span class="n">3</span><h3>What comes out: actions, with permissions</h3><p>A tool call is a request; the harness decides whether it runs. Searches run in a sandbox, file access stays inside the workspace, and risky actions wait for approval. In my prompt-injection lab, an approval gate on email stopped all 12 hijacking attempts, although the model tried 5 times: it doesn't depend on the model obeying.</p></li><li class="step"><span class="n">4</span><h3>What survives: state between sessions</h3><p>A context window ends; long tasks don't. Anthropic found that compaction alone wasn't enough for coding agents that work across many sessions. Their harness has a first session write a feature list, a progress file and an initial git commit; every later session reads them, works on one feature, and commits.</p></li><li class="step"><span class="n">5</span><h3>What you can see: traces and checks</h3><p>The harness logs every model call, tool input and output, tokens and time, and runs deterministic checks such as tests or a linter. Without that trace you can't tell whether a run failed because of the model, or because the harness gave it the wrong context or a broken tool.</p></li></ol>
             <div class="screen" aria-hidden="true">
               <div class="bar"><span class="file">How an agent harness works</span><span class="sample">Illustration</span></div>
-              <canvas width="612" height="538"></canvas>
+              <canvas data-s="0.000" width="612" height="538"></canvas>
             </div>
             <div class="ex-stills"><div class="ex-still"><h3>Take the model out of the diagram</h3><p>A model turns text into text. It can't read a file, call an API, remember yesterday or ask for permission. Each of those is code around the model, and all of it together is the harness: the system prompt, the tools, the workspace, the memory, the permission rules and the logs.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>What goes in: context</h3><p>Before every call the harness decides what goes into the context window: instructions, tool descriptions, retrieved documents, memory and the state of the task. The model knows only that. In my research agent, the citations come from the search tool, not from the model, so a cited source always exists.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>What comes out: actions, with permissions</h3><p>A tool call is a request; the harness decides whether it runs. Searches run in a sandbox, file access stays inside the workspace, and risky actions wait for approval. In my prompt-injection lab, an approval gate on email stopped all 12 hijacking attempts, although the model tried 5 times: it doesn't depend on the model obeying.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>What survives: state between sessions</h3><p>A context window ends; long tasks don't. Anthropic found that compaction alone wasn't enough for coding agents that work across many sessions. Their harness has a first session write a feature list, a progress file and an initial git commit; every later session reads them, works on one feature, and commits.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>What you can see: traces and checks</h3><p>The harness logs every model call, tool input and output, tokens and time, and runs deterministic checks such as tests or a linter. Without that trace you can't tell whether a run failed because of the model, or because the harness gave it the wrong context or a broken tool.</p><canvas aria-hidden="true"></canvas></div></div>
             <div class="progress"><i style="transform: scaleX(0);"></i></div>
@@ -93,6 +93,6 @@
 <script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=774bc50a90"></script>
+<script src="/assets/site.js?v=8bf2723cfb"></script>
 </body>
 </html>

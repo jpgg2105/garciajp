@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
-<link rel="stylesheet" href="/assets/site.css?v=b79acfc55a">
+<link rel="stylesheet" href="/assets/site.css?v=8d305efc8a">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -53,12 +53,12 @@
       </div><div class="plate" data-art="agents"><img src="/assets/art/agents.svg" alt="Cuatro agentes en un ciclo, con una lupa" width="640" height="640"></div></section>
       <section class="tour"><h2 class="chapter">Miralo funcionar</h2>
       <section class="build explainer" id="ex" data-scene="proj_research" aria-label="Un agente investigador con su propio benchmark, step by step">
-        <div class="build-track" style="height:calc(450vh/var(--z,1))">
+        <div class="build-track" style="--n:5">
           <div class="pin t0">
             <ol class="steps"><li class="step on"><span class="n">1</span><h3>Una pregunta, dos rivales</h3><p>El proyecto se hace una pregunta simple. Ante las mismas preguntas, ¿un loop de cuatro agentes responde mejor que una sola llamada al LLM?</p></li><li class="step"><span class="n">2</span><h3>El servicio de RAG encuentra la evidencia</h3><p>ai-document-analyst busca por palabras (BM25) y por significado (vectores densos), junta los candidatos y los reordena con un cross-encoder.</p></li><li class="step"><span class="n">3</span><h3>Cuatro roles trabajan en un loop</h3><p>Un planner planifica la investigación, un researcher junta evidencia con una herramienta de búsqueda (el servicio de RAG en el sistema completo, un índice BM25 local en el benchmark), un critic revisa lo encontrado, dice qué falta y repregunta, y un synthesizer escribe la respuesta.</p></li><li class="step"><span class="n">4</span><h3>El benchmark corre los dos</h3><p>agent-benchmark manda las mismas preguntas al loop de agentes y a una sola llamada, los dos buscando en el mismo índice BM25 local, y evalúa todas las respuestas igual. En 100 preguntas de varios pasos de HotpotQA el loop acertó el 86% y la llamada única el 78%, con toda la mejora en las que necesitan otra búsqueda.</p></li><li class="step"><span class="n">5</span><h3>Cualquiera puede repetirlo</h3><p>La integración continua y los tests corren sin claves de API, así que cualquiera puede clonar el proyecto y reproducirlo.</p></li></ol>
             <div class="screen" aria-hidden="true">
               <div class="bar"><span class="file">Un agente investigador con su propio benchmark</span><span class="sample">Ilustración</span></div>
-              <canvas width="612" height="538"></canvas>
+              <canvas data-s="0.000" width="612" height="538"></canvas>
             </div>
             <div class="ex-stills"><div class="ex-still"><h3>Una pregunta, dos rivales</h3><p>El proyecto se hace una pregunta simple. Ante las mismas preguntas, ¿un loop de cuatro agentes responde mejor que una sola llamada al LLM?</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>El servicio de RAG encuentra la evidencia</h3><p>ai-document-analyst busca por palabras (BM25) y por significado (vectores densos), junta los candidatos y los reordena con un cross-encoder.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Cuatro roles trabajan en un loop</h3><p>Un planner planifica la investigación, un researcher junta evidencia con una herramienta de búsqueda (el servicio de RAG en el sistema completo, un índice BM25 local en el benchmark), un critic revisa lo encontrado, dice qué falta y repregunta, y un synthesizer escribe la respuesta.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>El benchmark corre los dos</h3><p>agent-benchmark manda las mismas preguntas al loop de agentes y a una sola llamada, los dos buscando en el mismo índice BM25 local, y evalúa todas las respuestas igual. En 100 preguntas de varios pasos de HotpotQA el loop acertó el 86% y la llamada única el 78%, con toda la mejora en las que necesitan otra búsqueda.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Cualquiera puede repetirlo</h3><p>La integración continua y los tests corren sin claves de API, así que cualquiera puede clonar el proyecto y reproducirlo.</p><canvas aria-hidden="true"></canvas></div></div>
             <div class="progress"><i style="transform: scaleX(0);"></i></div>
@@ -92,6 +92,6 @@
 <script src="/assets/es.js?v=a7d2abfa69"></script><script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=774bc50a90"></script>
+<script src="/assets/site.js?v=8bf2723cfb"></script>
 </body>
 </html>

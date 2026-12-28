@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
-<link rel="stylesheet" href="/assets/site.css?v=b79acfc55a">
+<link rel="stylesheet" href="/assets/site.css?v=8d305efc8a">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -53,12 +53,12 @@
       </section>
       
       <section class="build explainer" id="ex" data-scene="loops" aria-label="How agent loops work: the loops around the loop, step by step">
-        <div class="build-track" style="height:calc(450vh/var(--z,1))">
+        <div class="build-track" style="--n:5">
           <div class="pin t0">
             <ol class="steps"><li class="step on"><span class="n">1</span><h3>The agent loop</h3><p>The model gets the task and either answers or asks for tools. The harness runs the tools, appends the results, and calls the model again. The loop ends on a final answer or at a turn limit: OpenAI's Agents SDK raises an error once max_turns is exceeded, rather than letting it run on.</p></li><li class="step"><span class="n">2</span><h3>The verification loop</h3><p>A grader checks the output against something outside the model: tests, a schema, whether the citations exist, or a rubric. A failure goes back with feedback and the agent tries again. In my research agent the grader is a critic that reads the findings and asks follow-up questions; it sent 26 of 100 benchmark questions back for a second round.</p></li><li class="step"><span class="n">3</span><h3>Stop on evidence, not confidence</h3><p>Every loop needs a rule for stopping: the check passes, a maximum number of rounds, a budget, or a hand-off to a person. “The agent says it's done” isn't one; Anthropic saw long-running coding agents declare projects finished too early. My research loop stops when the critic is satisfied, has no follow-ups, or after two rounds, so a strict critic can't loop forever.</p></li><li class="step"><span class="n">4</span><h3>Loops started by events</h3><p>An agent doesn't have to wait for someone to type. A schedule, a webhook or a new document can start each run, and the agent becomes one component running inside a larger system, which is why its stop rules and budgets matter more.</p></li><li class="step"><span class="n">5</span><h3>The improvement loop</h3><p>Read the traces of past runs, find where they fail, change the harness (a prompt, a tool, a limit) and run the same test set again. LangChain calls this hill climbing. Without a fixed test set, a version that feels better can be worse.</p></li></ol>
             <div class="screen" aria-hidden="true">
               <div class="bar"><span class="file">How agent loops work: the loops around the loop</span><span class="sample">Illustration</span></div>
-              <canvas width="612" height="538"></canvas>
+              <canvas data-s="0.000" width="612" height="538"></canvas>
             </div>
             <div class="ex-stills"><div class="ex-still"><h3>The agent loop</h3><p>The model gets the task and either answers or asks for tools. The harness runs the tools, appends the results, and calls the model again. The loop ends on a final answer or at a turn limit: OpenAI's Agents SDK raises an error once max_turns is exceeded, rather than letting it run on.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>The verification loop</h3><p>A grader checks the output against something outside the model: tests, a schema, whether the citations exist, or a rubric. A failure goes back with feedback and the agent tries again. In my research agent the grader is a critic that reads the findings and asks follow-up questions; it sent 26 of 100 benchmark questions back for a second round.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Stop on evidence, not confidence</h3><p>Every loop needs a rule for stopping: the check passes, a maximum number of rounds, a budget, or a hand-off to a person. “The agent says it's done” isn't one; Anthropic saw long-running coding agents declare projects finished too early. My research loop stops when the critic is satisfied, has no follow-ups, or after two rounds, so a strict critic can't loop forever.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Loops started by events</h3><p>An agent doesn't have to wait for someone to type. A schedule, a webhook or a new document can start each run, and the agent becomes one component running inside a larger system, which is why its stop rules and budgets matter more.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>The improvement loop</h3><p>Read the traces of past runs, find where they fail, change the harness (a prompt, a tool, a limit) and run the same test set again. LangChain calls this hill climbing. Without a fixed test set, a version that feels better can be worse.</p><canvas aria-hidden="true"></canvas></div></div>
             <div class="progress"><i style="transform: scaleX(0);"></i></div>
@@ -93,6 +93,6 @@
 <script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=774bc50a90"></script>
+<script src="/assets/site.js?v=8bf2723cfb"></script>
 </body>
 </html>

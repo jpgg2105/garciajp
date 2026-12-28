@@ -107,7 +107,7 @@ main{padding-bottom:96px;min-height:70vh}
 .sub-note{text-align:center;font-style:italic;color:var(--muted);max-width:56ch;margin:-22px auto 36px}
 
 /* THE STAGE: steps on the left, the drawing on the right, straight on the paper */
-.build-track{height:420vh}
+.build-track{height:calc((var(--n,4)*85 + 100)*1vh)}   /* --n steps, .85 of a window of scroll for each */
 .pin{position:sticky;top:calc(var(--head) + env(safe-area-inset-top,0px) + 12px);height:calc(100vh - var(--head) - 28px);height:calc(100svh - var(--head) - env(safe-area-inset-top,0px) - 28px);min-height:540px;max-height:800px;border-block:var(--rule) solid var(--line);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:minmax(0,1fr);gap:48px;padding:32px 0 44px;overflow:hidden}
 .steps{display:flex;flex-direction:column;justify-content:safe center;gap:4px;min-width:0;list-style:none;margin:0;padding:0;overflow:hidden}
 /* the open paragraph animates as a grid row (0fr to 1fr), so opening one step and closing the other take the same time and the column's height stays steady */
@@ -415,7 +415,6 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
   /* fade the right edge while more tabs are hidden, so Contact reads as scrollable-to */
   .nav.more{-webkit-mask-image:linear-gradient(to right,#000 84%,transparent);mask-image:linear-gradient(to right,#000 84%,transparent)}
   .page{gap:76px;padding-top:28px}
-  .build-track{height:380vh}
   .pin{top:max(calc(var(--hh,64px) + 6px), calc(50svh - 390px + var(--hh,64px) / 2));height:calc(100vh - var(--hh,64px) - 14px);height:calc(100svh - var(--hh,64px) - 14px);min-height:0;max-height:780px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;padding:16px 0 30px}
   .steps{display:grid;justify-content:stretch;gap:0}
   .step,.step.on{grid-template-rows:auto auto}
@@ -594,7 +593,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
     body{zoom:var(--z)}
     .hero{min-height:min(calc(100vh/var(--z) - var(--head) - 60px),820px)}
     main{min-height:calc(70vh/var(--z))}
-    .build-track{height:calc(420vh/var(--z))}
+    .build-track{height:calc((var(--n,4)*85 + 100)*1vh/var(--z))}
   }
 }
 @media (max-width:760px),(max-height:499px){.measure .tall,.flow .arrow.next{display:none}}

@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
-<link rel="stylesheet" href="/assets/site.css?v=b79acfc55a">
+<link rel="stylesheet" href="/assets/site.css?v=8d305efc8a">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -53,12 +53,12 @@
       </section>
       
       <section class="build explainer" id="ex" data-scene="lora" aria-label="Cómo funciona el fine-tuning con LoRA, step by step">
-        <div class="build-track" style="height:calc(450vh/var(--z,1))">
+        <div class="build-track" style="--n:5">
           <div class="pin t0">
             <ol class="steps"><li class="step on"><span class="n">1</span><h3>Partir de un modelo entrenado</h3><p>Un modelo de lenguaje es, en su mayoría, matrices grandes de pesos. Esta, W, tiene 4096 × 4096 valores, unos 16,8 millones de números, y ya sabe de lenguaje.</p></li><li class="step"><span class="n">2</span><h3>El fine-tuning completo cambia todo</h3><p>El fine-tuning clásico actualiza todos los pesos. El optimizador además guarda datos extra por cada peso, así que la memoria y el costo crecen con el modelo entero.</p></li><li class="step"><span class="n">3</span><h3>Congelar W y sumar dos matrices finas</h3><p>LoRA no toca W y le suma B (4096 × 8) y A (8 × 4096). Su producto tiene la forma de W pero solo 65.536 números entrenables. B empieza en cero, así que el entrenamiento arranca exactamente en el modelo original.</p></li><li class="step"><span class="n">4</span><h3>Entrenar solo A y B</h3><p>Los gradientes llegan solo a A y B. El cambio B·A puede expresar pocas direcciones, su rango, que suelen alcanzar para una tarea nueva.</p></li><li class="step"><span class="n">5</span><h3>Fusionar o intercambiar</h3><p>Sumá B·A a W y usarlo no cuesta nada extra, o dejá los adaptadores separados y cambialos según la tarea sobre un mismo modelo base.</p></li></ol>
             <div class="screen" aria-hidden="true">
               <div class="bar"><span class="file">Cómo funciona el fine-tuning con LoRA</span><span class="sample">Ilustración</span></div>
-              <canvas width="612" height="538"></canvas>
+              <canvas data-s="0.000" width="612" height="538"></canvas>
             </div>
             <div class="ex-stills"><div class="ex-still"><h3>Partir de un modelo entrenado</h3><p>Un modelo de lenguaje es, en su mayoría, matrices grandes de pesos. Esta, W, tiene 4096 × 4096 valores, unos 16,8 millones de números, y ya sabe de lenguaje.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>El fine-tuning completo cambia todo</h3><p>El fine-tuning clásico actualiza todos los pesos. El optimizador además guarda datos extra por cada peso, así que la memoria y el costo crecen con el modelo entero.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Congelar W y sumar dos matrices finas</h3><p>LoRA no toca W y le suma B (4096 × 8) y A (8 × 4096). Su producto tiene la forma de W pero solo 65.536 números entrenables. B empieza en cero, así que el entrenamiento arranca exactamente en el modelo original.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Entrenar solo A y B</h3><p>Los gradientes llegan solo a A y B. El cambio B·A puede expresar pocas direcciones, su rango, que suelen alcanzar para una tarea nueva.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Fusionar o intercambiar</h3><p>Sumá B·A a W y usarlo no cuesta nada extra, o dejá los adaptadores separados y cambialos según la tarea sobre un mismo modelo base.</p><canvas aria-hidden="true"></canvas></div></div>
             <div class="progress"><i style="transform: scaleX(0);"></i></div>
@@ -93,6 +93,6 @@
 <script src="/assets/es.js?v=a7d2abfa69"></script><script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=774bc50a90"></script>
+<script src="/assets/site.js?v=8bf2723cfb"></script>
 </body>
 </html>

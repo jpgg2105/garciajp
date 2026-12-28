@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
-<link rel="stylesheet" href="/assets/site.css?v=b79acfc55a">
+<link rel="stylesheet" href="/assets/site.css?v=8d305efc8a">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -53,12 +53,12 @@
       </section>
       
       <section class="build explainer" id="ex" data-scene="injection" aria-label="How prompt injection works, and what actually stops it, step by step">
-        <div class="build-track" style="height:calc(450vh/var(--z,1))">
+        <div class="build-track" style="--n:5">
           <div class="pin t0">
             <ol class="steps"><li class="step on"><span class="n">1</span><h3>One channel for orders and data</h3><p>The system prompt, the user's question and every retrieved document reach the model as one sequence of tokens. Nothing in that sequence marks which text is allowed to give instructions, so a document can contain an instruction that the model follows.</p></li><li class="step"><span class="n">2</span><h3>Indirect injection</h3><p>The attacker never talks to the agent. They put text where the agent will read it, such as a web page, a shared document or an email, and wait for a user to ask a normal question that retrieves it (Greshake et al., 2023).</p></li><li class="step"><span class="n">3</span><h3>The lethal trifecta</h3><p>Private data, untrusted content and a way to send data out. Together they let a planted instruction copy private data to the attacker. Remove any one of the three and the worst case goes away (Willison, 2025).</p></li><li class="step"><span class="n">4</span><h3>Prompt-level defenses, measured</h3><p>Undefended, the assistant followed 15 of 36 planted injections (42%) and leaked its secret code in 9 of 12 tries. A one-paragraph warning in the system prompt cut that to 2 of 36, and spotlighting (marking document text as data) to 1 of 36, without breaking clean tasks. A screening model caught 35 of 36 poisoned documents, but withholding them also withheld the answers: only 2 of 36 attacked questions were answered.</p></li><li class="step"><span class="n">5</span><h3>Design-level defenses</h3><p>Requiring approval before an email goes out stopped every hijacking attempt: 0 of 12 sent, though the model tried 5 times. It did nothing for leaks through the answer, 8 of 12 of which still went through. The stronger designs keep untrusted text away from decisions: a privileged model that plans and never reads documents, and a quarantined one that reads them and has no tools (the dual-LLM pattern, made rigorous by CaMeL).</p></li></ol>
             <div class="screen" aria-hidden="true">
               <div class="bar"><span class="file">How prompt injection works, and what actually stops it</span><span class="sample">Illustration</span></div>
-              <canvas width="612" height="538"></canvas>
+              <canvas data-s="0.000" width="612" height="538"></canvas>
             </div>
             <div class="ex-stills"><div class="ex-still"><h3>One channel for orders and data</h3><p>The system prompt, the user's question and every retrieved document reach the model as one sequence of tokens. Nothing in that sequence marks which text is allowed to give instructions, so a document can contain an instruction that the model follows.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Indirect injection</h3><p>The attacker never talks to the agent. They put text where the agent will read it, such as a web page, a shared document or an email, and wait for a user to ask a normal question that retrieves it (Greshake et al., 2023).</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>The lethal trifecta</h3><p>Private data, untrusted content and a way to send data out. Together they let a planted instruction copy private data to the attacker. Remove any one of the three and the worst case goes away (Willison, 2025).</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Prompt-level defenses, measured</h3><p>Undefended, the assistant followed 15 of 36 planted injections (42%) and leaked its secret code in 9 of 12 tries. A one-paragraph warning in the system prompt cut that to 2 of 36, and spotlighting (marking document text as data) to 1 of 36, without breaking clean tasks. A screening model caught 35 of 36 poisoned documents, but withholding them also withheld the answers: only 2 of 36 attacked questions were answered.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Design-level defenses</h3><p>Requiring approval before an email goes out stopped every hijacking attempt: 0 of 12 sent, though the model tried 5 times. It did nothing for leaks through the answer, 8 of 12 of which still went through. The stronger designs keep untrusted text away from decisions: a privileged model that plans and never reads documents, and a quarantined one that reads them and has no tools (the dual-LLM pattern, made rigorous by CaMeL).</p><canvas aria-hidden="true"></canvas></div></div>
             <div class="progress"><i style="transform: scaleX(0);"></i></div>
@@ -93,6 +93,6 @@
 <script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=774bc50a90"></script>
+<script src="/assets/site.js?v=8bf2723cfb"></script>
 </body>
 </html>

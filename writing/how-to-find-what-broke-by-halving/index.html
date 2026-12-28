@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
-<link rel="stylesheet" href="/assets/site.css?v=b79acfc55a">
+<link rel="stylesheet" href="/assets/site.css?v=8d305efc8a">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -53,12 +53,12 @@
       </section>
       
       <section class="build explainer" id="ex" data-scene="bisect" aria-label="How to find what broke by halving, step by step">
-        <div class="build-track" style="height:calc(450vh/var(--z,1))">
+        <div class="build-track" style="--n:5">
           <div class="pin t0">
             <ol class="steps"><li class="step on"><span class="n">1</span><h3>Find one good state and one bad one</h3><p>You need a point where it worked and a point where it doesn't. Everything that changed in between is a suspect.</p></li><li class="step"><span class="n">2</span><h3>Test the middle</h3><p>Go back to the state halfway between and check it. If it works, the cause is in the second half.</p></li><li class="step"><span class="n">3</span><h3>Throw away the half that's fine</h3><p>Each test cuts the suspects in half, whichever way it comes out. Both results are useful.</p></li><li class="step"><span class="n">4</span><h3>Repeat until one is left</h3><p>Keep testing the middle of what's left. Sixteen suspects take four tests.</p></li><li class="step"><span class="n">5</span><h3>Count the tests</h3><p>Halving grows slowly: a thousand suspects take about ten tests, a million about twenty.</p></li></ol>
             <div class="screen" aria-hidden="true">
               <div class="bar"><span class="file">How to find what broke by halving</span><span class="sample">Illustration</span></div>
-              <canvas width="612" height="538"></canvas>
+              <canvas data-s="0.000" width="612" height="538"></canvas>
             </div>
             <div class="ex-stills"><div class="ex-still"><h3>Find one good state and one bad one</h3><p>You need a point where it worked and a point where it doesn't. Everything that changed in between is a suspect.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Test the middle</h3><p>Go back to the state halfway between and check it. If it works, the cause is in the second half.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Throw away the half that's fine</h3><p>Each test cuts the suspects in half, whichever way it comes out. Both results are useful.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Repeat until one is left</h3><p>Keep testing the middle of what's left. Sixteen suspects take four tests.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Count the tests</h3><p>Halving grows slowly: a thousand suspects take about ten tests, a million about twenty.</p><canvas aria-hidden="true"></canvas></div></div>
             <div class="progress"><i style="transform: scaleX(0);"></i></div>
@@ -93,6 +93,6 @@
 <script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=774bc50a90"></script>
+<script src="/assets/site.js?v=8bf2723cfb"></script>
 </body>
 </html>

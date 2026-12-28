@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
-<link rel="stylesheet" href="/assets/site.css?v=b79acfc55a">
+<link rel="stylesheet" href="/assets/site.css?v=8d305efc8a">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -53,12 +53,12 @@
       </section>
       
       <section class="build explainer" id="ex" data-scene="rag" aria-label="Cómo funciona RAG, step by step">
-        <div class="build-track" style="height:calc(540vh/var(--z,1))">
+        <div class="build-track" style="--n:6">
           <div class="pin t0">
             <ol class="steps"><li class="step on"><span class="n">1</span><h3>Dividir los documentos</h3><p>Los documentos largos se cortan en chunks, de unos pocos párrafos cada uno, así el sistema puede traer solo la parte que responde una pregunta.</p></li><li class="step"><span class="n">2</span><h3>Convertir los chunks en vectores</h3><p>Un modelo de embeddings convierte cada chunk en una lista de números. Los que tienen un significado parecido quedan cerca en ese espacio.</p></li><li class="step"><span class="n">3</span><h3>Convertir la pregunta</h3><p>La pregunta pasa por el mismo modelo de embeddings, así que cae en el mismo espacio que los chunks.</p></li><li class="step"><span class="n">4</span><h3>Encontrar los chunks más cercanos</h3><p>Una búsqueda aproximada de vecinos devuelve los chunks más cercanos a la pregunta. Es rápida, pero la cercanía en ese espacio es solo una idea aproximada de la relevancia.</p></li><li class="step"><span class="n">5</span><h3>Reordenar</h3><p>Un reranker, casi siempre un cross-encoder, lee la pregunta y cada candidato juntos y puntúa qué tan bien la responde. El orden cambia.</p></li><li class="step"><span class="n">6</span><h3>Responder con fuentes</h3><p>Los mejores chunks van al prompt. El modelo responde con ellos y cita el chunk que respalda cada afirmación.</p></li></ol>
             <div class="screen" aria-hidden="true">
               <div class="bar"><span class="file">Cómo funciona RAG</span><span class="sample">Ilustración</span></div>
-              <canvas width="612" height="538"></canvas>
+              <canvas data-s="0.000" width="612" height="538"></canvas>
             </div>
             <div class="ex-stills"><div class="ex-still"><h3>Dividir los documentos</h3><p>Los documentos largos se cortan en chunks, de unos pocos párrafos cada uno, así el sistema puede traer solo la parte que responde una pregunta.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Convertir los chunks en vectores</h3><p>Un modelo de embeddings convierte cada chunk en una lista de números. Los que tienen un significado parecido quedan cerca en ese espacio.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Convertir la pregunta</h3><p>La pregunta pasa por el mismo modelo de embeddings, así que cae en el mismo espacio que los chunks.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Encontrar los chunks más cercanos</h3><p>Una búsqueda aproximada de vecinos devuelve los chunks más cercanos a la pregunta. Es rápida, pero la cercanía en ese espacio es solo una idea aproximada de la relevancia.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Reordenar</h3><p>Un reranker, casi siempre un cross-encoder, lee la pregunta y cada candidato juntos y puntúa qué tan bien la responde. El orden cambia.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Responder con fuentes</h3><p>Los mejores chunks van al prompt. El modelo responde con ellos y cita el chunk que respalda cada afirmación.</p><canvas aria-hidden="true"></canvas></div></div>
             <div class="progress"><i style="transform: scaleX(0);"></i></div>
@@ -93,6 +93,6 @@
 <script src="/assets/es.js?v=a7d2abfa69"></script><script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=774bc50a90"></script>
+<script src="/assets/site.js?v=8bf2723cfb"></script>
 </body>
 </html>

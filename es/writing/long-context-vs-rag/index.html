@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
-<link rel="stylesheet" href="/assets/site.css?v=b79acfc55a">
+<link rel="stylesheet" href="/assets/site.css?v=8d305efc8a">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -53,12 +53,12 @@
       </section>
       
       <section class="build explainer" id="ex" data-scene="longctx" aria-label="¿Contexto largo o RAG? Qué usan de verdad los modelos, step by step">
-        <div class="build-track" style="height:calc(450vh/var(--z,1))">
+        <div class="build-track" style="--n:5">
           <div class="pin t0">
             <ol class="steps"><li class="step on"><span class="n">1</span><h3>Dos formas de darle tus documentos a un modelo</h3><p>Con un modelo de contexto largo podés pegar todo en el prompt. Con RAG buscás los pocos pasajes que coinciden con la pregunta y mandás solo esos. Los dos responden con tus documentos, y se diferencian en cuánto tiene que leer el modelo.</p></li><li class="step"><span class="n">2</span><h3>La posición importa</h3><p>Los modelos no usan un contexto largo de forma pareja. En las pruebas de Liu et al. con 20 documentos en el prompt, el acierto fue mayor cuando la respuesta estaba en los primeros o los últimos y cayó en el medio, y para un modelo quedó por debajo de responder sin documentos.</p></li><li class="step"><span class="n">3</span><h3>El largo anunciado no es el largo útil</h3><p>Encontrar una frase plantada, la prueba de la “aguja en el pajar”, sigue siendo fácil para la mayoría de los modelos con textos largos. Las tareas que siguen o combinan muchos datos se degradan mucho antes. En RULER, solo cerca de la mitad de los modelos que decían aceptar 32K tokens o más rindió bien con 32K.</p></li><li class="step"><span class="n">4</span><h3>Costo y latencia</h3><p>Un prompt largo se vuelve a leer en cada pregunta. 150.000 tokens en lugar de 3.000 son 50 veces más entrada para pagar, un primer token más lento y una caché KV más grande. La caché de prompts abarata un prefijo repetido, no la primera lectura.</p></li><li class="step"><span class="n">5</span><h3>Cómo elegir</h3><p>El contexto largo sirve para un documento largo, un conjunto chico y fijo o tareas que necesitan todo el texto. RAG sirve para colecciones grandes o que cambian, respuestas con fuentes, control de acceso y presupuestos ajustados. Muchos sistemas los combinan, con una búsqueda generosa y un modelo de contexto largo que lee más de cada resultado.</p></li></ol>
             <div class="screen" aria-hidden="true">
               <div class="bar"><span class="file">¿Contexto largo o RAG? Qué usan de verdad los modelos</span><span class="sample">Ilustración</span></div>
-              <canvas width="612" height="538"></canvas>
+              <canvas data-s="0.000" width="612" height="538"></canvas>
             </div>
             <div class="ex-stills"><div class="ex-still"><h3>Dos formas de darle tus documentos a un modelo</h3><p>Con un modelo de contexto largo podés pegar todo en el prompt. Con RAG buscás los pocos pasajes que coinciden con la pregunta y mandás solo esos. Los dos responden con tus documentos, y se diferencian en cuánto tiene que leer el modelo.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>La posición importa</h3><p>Los modelos no usan un contexto largo de forma pareja. En las pruebas de Liu et al. con 20 documentos en el prompt, el acierto fue mayor cuando la respuesta estaba en los primeros o los últimos y cayó en el medio, y para un modelo quedó por debajo de responder sin documentos.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>El largo anunciado no es el largo útil</h3><p>Encontrar una frase plantada, la prueba de la “aguja en el pajar”, sigue siendo fácil para la mayoría de los modelos con textos largos. Las tareas que siguen o combinan muchos datos se degradan mucho antes. En RULER, solo cerca de la mitad de los modelos que decían aceptar 32K tokens o más rindió bien con 32K.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Costo y latencia</h3><p>Un prompt largo se vuelve a leer en cada pregunta. 150.000 tokens en lugar de 3.000 son 50 veces más entrada para pagar, un primer token más lento y una caché KV más grande. La caché de prompts abarata un prefijo repetido, no la primera lectura.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Cómo elegir</h3><p>El contexto largo sirve para un documento largo, un conjunto chico y fijo o tareas que necesitan todo el texto. RAG sirve para colecciones grandes o que cambian, respuestas con fuentes, control de acceso y presupuestos ajustados. Muchos sistemas los combinan, con una búsqueda generosa y un modelo de contexto largo que lee más de cada resultado.</p><canvas aria-hidden="true"></canvas></div></div>
             <div class="progress"><i style="transform: scaleX(0);"></i></div>
@@ -93,6 +93,6 @@
 <script src="/assets/es.js?v=a7d2abfa69"></script><script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=774bc50a90"></script>
+<script src="/assets/site.js?v=8bf2723cfb"></script>
 </body>
 </html>

@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/im-fell-double-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/im-fell-dw-pica-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("on")},2500)</script>
-<link rel="stylesheet" href="/assets/site.css?v=b79acfc55a">
+<link rel="stylesheet" href="/assets/site.css?v=8d305efc8a">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -53,12 +53,12 @@
       </div><div class="plate" data-art="crossover"><img src="/assets/art/crossover.svg" alt="Dos líneas de resultados medidos que casi se juntan al sumar ejemplos" width="640" height="640"></div></section>
       <section class="tour"><h2 class="chapter">Miralo funcionar</h2>
       <section class="build explainer" id="ex" data-scene="proj_lvp" aria-label="LoRA contra prompting: cuántos datos necesita el fine-tuning, step by step">
-        <div class="build-track" style="height:calc(360vh/var(--z,1))">
+        <div class="build-track" style="--n:4">
           <div class="pin t0">
             <ol class="steps"><li class="step on"><span class="n">1</span><h3>Una tarea, tres enfoques</h3><p>Los pedidos a un asistente de voz se convierten en JSON. Un modelo grande y uno chico reciben 10 ejemplos recuperados en el prompt, y el chico también se ajusta con LoRA usando todos.</p></li><li class="step"><span class="n">2</span><h3>Con 100 ejemplos</h3><p>El modelo grande con prompt acierta el 55% de los registros, y el chico ajustado el 32%.</p></li><li class="step"><span class="n">3</span><h3>Con más ejemplos</h3><p>El modelo ajustado sigue subiendo, hasta el 64% con 2.000, mientras la curva de Gemini se aplana.</p></li><li class="step"><span class="n">4</span><h3>Cuánto cuesta usarlo</h3><p>El modelo ajustado lee 29 veces menos tokens por pedido y usa cerca de la mitad del tiempo de GPU que el mismo modelo con prompt.</p></li></ol>
             <div class="screen" aria-hidden="true">
               <div class="bar"><span class="file">LoRA contra prompting: cuántos datos necesita el fine-tuning</span><span class="sample">Ilustración</span></div>
-              <canvas width="612" height="538"></canvas>
+              <canvas data-s="0.000" width="612" height="538"></canvas>
             </div>
             <div class="ex-stills"><div class="ex-still"><h3>Una tarea, tres enfoques</h3><p>Los pedidos a un asistente de voz se convierten en JSON. Un modelo grande y uno chico reciben 10 ejemplos recuperados en el prompt, y el chico también se ajusta con LoRA usando todos.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Con 100 ejemplos</h3><p>El modelo grande con prompt acierta el 55% de los registros, y el chico ajustado el 32%.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Con más ejemplos</h3><p>El modelo ajustado sigue subiendo, hasta el 64% con 2.000, mientras la curva de Gemini se aplana.</p><canvas aria-hidden="true"></canvas></div><div class="ex-still"><h3>Cuánto cuesta usarlo</h3><p>El modelo ajustado lee 29 veces menos tokens por pedido y usa cerca de la mitad del tiempo de GPU que el mismo modelo con prompt.</p><canvas aria-hidden="true"></canvas></div></div>
             <div class="progress"><i style="transform: scaleX(0);"></i></div>
@@ -92,6 +92,6 @@
 <script src="/assets/es.js?v=a7d2abfa69"></script><script src="/assets/content.js?v=938ab4c2ca"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-<script src="/assets/site.js?v=774bc50a90"></script>
+<script src="/assets/site.js?v=8bf2723cfb"></script>
 </body>
 </html>
