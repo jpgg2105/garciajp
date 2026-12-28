@@ -201,7 +201,7 @@ const HOME = {
     labels:{ "research-agent":"Agente investigador y benchmark","retrieval-ablation":"Ablación de la búsqueda","agent-injection-lab":"Laboratorio de prompt injection","lora-vs-prompting":"LoRA contra prompting" },
     clients:{ "schools-analytics-dashboard":"Dashboard para cientos de escuelas","chatbots-and-outreach":"Chatbots y un pipeline de contacto" },
     posts:{ "lora-vs-prompting":["¿Cuándo le gana LoRA a un buen prompt? Medí el punto de cruce","El mismo problema con 100, 500 y 2.000 ejemplos etiquetados. Con pocos datos gana el prompt, y con 2.000 el modelo chico empata usando 1/29 de los tokens de entrada."],
-      "what-stops-prompt-injection":["¿Qué frena de verdad una inyección de prompt? Probé cuatro defensas","Sin defensas funcionó el 42% de los ataques. Un párrafo de advertencia los bajó al 6%."],
+      "what-stops-prompt-injection":["¿Qué frena una inyección de prompt? Probé cuatro defensas","Sin defensas funcionó el 42% de los ataques. Un párrafo de advertencia los bajó al 6%."],
       "does-hybrid-search-pay-for-itself":["¿Valen la pena la búsqueda híbrida y el reranking? Medí mi pipeline de RAG","Desarmé mi servicio etapa por etapa con 1.008 preguntas. La mejora más grande fue una línea del tokenizer."] },
     talk:["Hablemos","¿Querés que trabajemos juntos? Escribime y contame qué estás construyendo.","Escribime","Ver mi CV"],
   },
@@ -1316,7 +1316,7 @@ const SCENES = {
       }
     }
     cap("3 apps × 4 tools = 12 custom integrations", .2, 1);
-    cap("each side implements it once: 3 + 4 = 7, not 12", 1.3, 2);
+    cap("each side implements it once: 3 + 4 = 7", 1.3, 2);
     cap("every tool has a name and an input schema", 2.62, 3);
     cap("the model picks, you approve, the server runs it", 3.06, 4);
     cap("write a server once, use it from any MCP app", 4.2, 9);
@@ -1495,7 +1495,7 @@ const SCENES = {
       ["laptop", "CI", "cloud server"].forEach((n, i) => { K.alpha(ends); K.node(x(i), y2, w, H, n, { sub: "same image", size: 3.1 }); if (got > 0){ K.alpha(got); K.rect(x(i) - w / 2, y2 - H / 2, w, H, 2.4, { stroke: C.accent, lw: .5 }); } });
     }
     cap("one text file describes the whole environment", .08, 1);
-    cap("an image is a stack of read-only layers; CMD adds none", 1.06, 2);
+    cap("an image is a stack of read-only layers, and CMD adds none", 1.06, 2);
     cap("put the steps that rarely change first", 2.2, 3);
     cap("isolated by namespaces, limited by cgroups", 3.06, 4);
     cap("the same image runs the same way everywhere", 4.2, 9);
@@ -2115,8 +2115,8 @@ const SCENES = {
     cap("before: AI suggested the next line", .08, .6); cap("now: a whole feature from one request", .66, 1);
     cap("a spec says what to build and what counts as done", 1.42, 2);
     cap("now: deciding what to build, and how", 2.42, 3);
-    cap("you set the goal and when it's done; the agent loops", 3.1, 4);
-    cap("it estimates from what it has read, not its own speed", 4.76, 5);
+    cap("you set the goal and when it's done, and the agent loops", 3.1, 4);
+    cap("it estimates from what it has read", 4.76, 5);
     cap("private data + untrusted content + a way out", 5.06, 5.57); cap("a disposable sandbox: no secrets inside, limited network", 5.6, 9);
     K.alpha(1);
   },
@@ -2405,8 +2405,8 @@ const SCENES = {
       }
     }
     cap("the client's own content, indexed as vectors", .3, 1);
-    cap("answers come from the documents, not from memory", 1.45, 2);
-    cap("leads collected automatically, no copying by hand", 2.3, 3);
+    cap("answers come from the client's documents", 1.45, 2);
+    cap("leads are collected automatically", 2.3, 3);
     cap("stored in Airtable, each message drafted by the OpenAI API", 3.2, 4);
     cap("sent on WhatsApp, and the table keeps track", 4.25, 9);
     K.alpha(1);
@@ -2436,7 +2436,7 @@ const SCENES = {
         if (ok) K.check(x, y, 2, C.ink); else { K.line(x - d, y - d, x + d, y + d, { color: C.accent, lw: .45 }); K.line(x + d, y - d, x - d, y + d, { color: C.accent, lw: .45 }); }
       }
       const X = (x0 + 9 * cp + cs + 116) / 2;
-      K.alpha(ev * inB(.8, .07)); K.text("18 / 20", X, 69.4, NUM); K.text("measured, not guessed", X, 76.4, SUB);
+      K.alpha(ev * inB(.8, .07)); K.text("18 / 20", X, 69.4, NUM); K.text("right answers", X, 76.4, SUB);
     }
     // 2. build the whole product: five layers, bottom up
     const s2 = inB(1, .05) * out(2);
@@ -2501,7 +2501,7 @@ const SCENES = {
     cap("answers that cite your documents, checked on an evaluation set", .3, 1);
     cap("one person, from the database to the deploy and handover", 1.5, 2);
     cap("the tools you already use, connected", 2.3, 3);
-    cap("you see progress every week, not only at the end", 3.34, 9);
+    cap("you see progress every week", 3.34, 9);
     K.alpha(1);
   },
   /* ---------- RLHF ---------- */
@@ -2742,7 +2742,7 @@ const SCENES = {
       K.alpha(s5 * seg(4.54, 4.64)); txt("DPO-family variants", 60, 61, 2.5, C.muted);
       const v = ["IPO", "KTO", "ORPO", "SimPO", "online DPO"], ws = v.map(t => K.width(t, { size: 2.5 }) + 6), G = 3; let x = 60 - (ws.reduce((a, b) => a + b, 0) + G * 4) / 2;
       v.forEach((t, i) => { K.alpha(s5 * seg(4.58 + i * .035, 4.68 + i * .035)); K.rect(x, 65.5, ws[i], 8, 2, { fill: C.surface, stroke: C.strong }); txt(t, x + ws[i] / 2, 69.5, 2.5, C.ink); x += ws[i] + G; });
-      K.alpha(s5 * seg(4.7, 4.82)); txt("they change the loss or the data, not the need for good labels", 60, 81, 2.5, C.muted);
+      K.alpha(s5 * seg(4.7, 4.82)); txt("they change the loss or the data and still need good labels", 60, 81, 2.5, C.muted);
       cap("pick by your constraints", s5 * seg(4.75, 4.88), C.accent);
     }
     K.alpha(1);
@@ -2880,7 +2880,7 @@ const SCENES = {
         if (ok) K.check(MX, m, 3.4, C.ink); else cross(MX, m, 1.6);
         left(why, MX + 4, ok ? m : m - 2.3, { size: 2.5, color: ok ? C.ink : C.accent }); if (!ok) left("parse fails", MX + 4, m + 2.3, { size: 2.5, color: C.muted });
       });
-      cap("a prompt makes the format likely, not guaranteed", say(0));
+      cap("with only a prompt, the format can break", say(0));
     }
     // 2 and 3. the distribution over the next token, then the mask (a vocabulary of nine tokens, so it adds up to 1)
     if (S >= 1 && S < 3.07){
@@ -2931,7 +2931,7 @@ const SCENES = {
       const w1 = K.width("allowed next:", lo), w2 = K.width(allowed, mo), x0 = 60 - (w1 + 3 + w2) / 2;
       K.alpha(a); K.rect(L, 61, W, 11, 2, { fill: C.surface, stroke: C.strong, lw: .4 }); K.alpha(a * (.3 + .7 * K.seg(Math.abs(p - cur), .5, .36))); left("allowed next:", x0, 66.5, { ...lo, color: C.muted }); left(allowed, x0 + w1 + 3, 66.5, { ...mo, color: C.accent });
       K.alpha(a * at(3.3, 3.46)); lab("one token can add several characters: all of them are checked,", 60, 79, {}); lab("and the mask of each state is computed in advance", 60, 84, {});
-      cap("the schema becomes a grammar; its state says what may come next", say(3));
+      cap("the schema becomes a grammar, and its state says what may come next", say(3));
     }
     // 5. valid is not correct
     if (S >= 4){
@@ -2942,7 +2942,7 @@ const SCENES = {
       K.alpha(at(4.1, 4.3)); left("room to think first, then the format", L, 49.5, { color: C.muted }); K.rect(L, 53, W, 17, 2, { fill: C.surface, stroke: C.accent, lw: .45 });
       K.alpha(at(4.46, 4.62)); left('{"reasoning": "paid twelve; the 10% is a tip",', L + 4, 58.7, f); K.alpha(at(4.58, 4.74)); left(' "name": "Ana", "amount": 12}', L + 4, 64.3, f);
       K.alpha(at(4.72, 4.88)); lab("tight formats can hurt reasoning (Tam et al., 2024):", 60, 78, {}); lab("put a free-text field first, then validate the values in code", 60, 83, {});
-      cap("constrained decoding guarantees the shape, not the facts", at(4.04, 4.14));
+      cap("the format is guaranteed, the values can be wrong", at(4.04, 4.14));
     }
     K.alpha(1);
   },
@@ -3003,7 +3003,7 @@ const SCENES = {
       K.alpha(a * at(2.6, 2.72)); lab("track or combine many facts", X0 + 5, val(.42), { align: "left", color: C.accent });
       K.alpha(a * at(2.68, 2.8)); K.dot(x32, val(hard(.6)), 1.4); K.alpha(a * at(2.76, 2.88));
       K.fit("RULER (Hsieh et al., 2024): about half of the 32K+ models held up at 32K", 60, Y0 + 14.6, W, { size: 2.6, align: "center" });
-      cap("the advertised window is the maximum, not the length that works", say(2));
+      cap("quality can drop before the window is full", say(2));
     }
     // 4. cost and latency
     if (S >= 3 && S < 4.06){
@@ -3014,7 +3014,7 @@ const SCENES = {
         lab(t, BX - 3, y, { align: "right", size: 2.8 }); if (w > .02) K.rect(i ? BX - .2 : BX, y - H / 2 - .2 * i, w, H + .4 * i, i ? 0 : .8, { fill: col }); K.text(n.toLocaleString("en-US"), BX + w + 2.5, y, { size: 2.7, mono: true, weight: 600, color: i ? C.accent : C.ink });
       });
       K.alpha(a * at(3.38, 3.5)); lab("50× more tokens to read, on every question", 60, 39.5, { size: 3, color: C.accent });
-      [["cost", "you pay for every input token, every time"], ["latency", "a longer prefill, so a slower first token"], ["memory", "the KV cache holds all 150,000 tokens"], ["caching", "cheaper repeats, not a cheaper first read"]].forEach(([h, t], i) => {
+      [["cost", "you pay for every input token, every time"], ["latency", "a longer prefill, so a slower first token"], ["memory", "the KV cache holds all 150,000 tokens"], ["caching", "only the repeats get cheaper"]].forEach(([h, t], i) => {
         const y = 51.5 + i * 9.5; K.alpha(a); K.line(L + 5, y - 4.75, R - 5, y - 4.75, { lw: .2 });
         if (i === 3) K.line(L + 5, y + 4.75, R - 5, y + 4.75, { lw: .2 });
         K.alpha(a * at(3.44 + i * .1, 3.56 + i * .1)); lab(h, BX - 3, y, { align: "right", size: 2.8 }); lab(t, BX, y, { align: "left", size: 2.7, color: C.muted });
@@ -3118,12 +3118,12 @@ const SCENES = {
       K.alpha(s5 * seg(4.03, 4.14)); K.arrow(L, YA + e, L, YB - e, { color: C.strong, p: seg(4.14, 4.36) }); box(L, YB, W, H, "approve recipient?", "only addresses the user typed", { stroke: C.accent });
       K.alpha(s5 * seg(4.3, 4.44)); count(`hijacking emails sent: ${R.gateHijack} of 12`, R.gateHijack, 63, C.ink);
       K.alpha(s5 * seg(4.42, 4.56)); count(`secret leaks in the answer: ${R.gateLeak} of 12`, R.gateLeak, 74, C.ink); txt("the gate only checks emails", L, 84.5, 2.5, C.muted);
-      K.alpha(s5 * seg(4.04, 4.15)); box(Q, YA, W, H, "privileged model", "plans; never sees documents", { stroke: C.accent });
-      K.alpha(s5 * seg(4.05, 4.16)); box(Q, YB, W, H, "quarantined model", "reads documents; no tools");
+      K.alpha(s5 * seg(4.04, 4.15)); box(Q, YA, W, H, "privileged model", "plans, never sees documents", { stroke: C.accent });
+      K.alpha(s5 * seg(4.05, 4.16)); box(Q, YB, W, H, "quarantined model", "reads documents, no tools");
       K.alpha(s5); K.arrow(Q - 4, YA + e, Q - 4, YB - e, { color: C.strong, p: seg(4.44, 4.64) }); K.arrow(Q + 4, YB - e, Q + 4, YA + e, { color: C.strong, p: seg(4.56, 4.76) });
       K.alpha(s5 * seg(4.48, 4.6)); txt("task", Q - 7, (YA + YB) / 2, 2.5, C.muted, "right"); K.alpha(s5 * seg(4.6, 4.72)); txt("values only", Q + 7, (YA + YB) / 2, 2.5, C.muted, "left");
       K.alpha(s5 * seg(4.68, 4.82)); txt("Willison's dual-LLM pattern", Q, 63, 2.5, C.ink); txt("CaMeL adds data-flow rules", Q, 74, 2.5, C.ink); txt("checked in code", Q, 78.8, 2.5, C.muted);
-      cap("architecture gives guarantees; prompts only lower the odds", s5 * seg(4.76, 4.88), C.accent);
+      cap("architecture gives guarantees, prompts only lower the odds", s5 * seg(4.76, 4.88), C.accent);
     }
     K.alpha(1);
   },
@@ -3164,7 +3164,7 @@ const SCENES = {
       K.alpha(on(-.02)); box(60, YR, 46, 13, "RRF", "merges the two lists");
       K.alpha(on(.42)); K.arrow(60, YR + 6.5, 60, YE - 6.5, { color: C.strong, p: seg(.42, .56) }); K.alpha(on(.02)); box(60, YE, 46, 13, "reranker", "cross-encoder, top 5 chunks");
       K.alpha(on(.6, .16)); txt("each stage measured alone, on 1,008 labeled questions", 60, 79, 2.6, C.ink); txt("60 over FastAPI's docs · 300 SciFact · 648 FiQA", 60, 84, 2.4, C.muted);
-      cap("the textbook pipeline: does every stage earn its place?", s1 * seg(.74, .88));
+      cap("the textbook pipeline, stage by stage", s1 * seg(.74, .88));
     }
     // 2. tokenization
     if (S >= 1 && S < 2.07){
@@ -3197,7 +3197,7 @@ const SCENES = {
       col(20, "dense", dense, 0); col(60, "BM25 (weak)", bm, 2.03); col(100, "fused", fused, 2.26, true);
       K.alpha(s3 * seg(2.1, 2.22)); K.line(38, Y(2), 42, Y(2), { color: C.ink }); K.line(40, Y(2) - 2, 40, Y(2) + 2, { color: C.ink });
       K.alpha(s3 * seg(2.22, 2.28)); K.arrow(74, Y(2), 86, Y(2), { color: C.strong, p: seg(2.22, 2.42) });
-      K.alpha(s3 * seg(2.48, 2.62)); K.fit("B was 2nd in the dense list; fused, it falls out of the top 3", 60, 63, 108, { size: 2.6, align: "center", color: C.accent });
+      K.alpha(s3 * seg(2.48, 2.62)); K.fit("B was 2nd in the dense list, and fused it falls out of the top 3", 60, 63, 108, { size: 2.6, align: "center", color: C.accent });
       [[6, "FastAPI, recall@5", .767, .783], [63, "FiQA, recall@5", .367, .337]].forEach(([x, t, d, h], i) => {
         const t0 = 2.46 + i * .08, a = s3 * seg(2.05 + i * .02, 2.15 + i * .02); K.alpha(a); txt(t, x + 25.5, 71, 2.5, C.muted);
         bar(x, x + 13, 28, x + 51, 78, "dense", d, 1, C.strong, a, t0); bar(x, x + 13, 28, x + 51, 85, "hybrid", h, 1, i ? C.accent : C.ink, a, t0 + .05);
@@ -3235,8 +3235,8 @@ const SCENES = {
         const y = 54.5 + i * 7.5, t0 = 4.42 + i * .05, e = soft(seg(t0, t0 + .3)); K.alpha(on(4.03 + i * .01)); K.fit(t, 6, y, 28, { size: 2.5 });
         [d, b].forEach((v, c) => { const x = col[c][0], best = c ? i === 3 : i === 1; K.alpha(on(4.03 + i * .01)); K.rect(x, y - 2.4, BW, 4.8, 0, { stroke: C.line }); if (e > 0) K.rect(x, y - 2.4, BW * v * e, 4.8, 0, { fill: best ? (c ? C.ink : C.accent) : C.strong, stroke: best && !c ? C.accent : C.ink }); K.alpha(on(t0, .14)); txt(`${Math.round(v * 100)}%`, x + 36, y, 2.4, best && !c ? C.accent : C.ink, "right", true); });
       });
-      K.alpha(on(4.7, .14)); txt("60 questions: a direction to test, not a significant result", 60, 85, 2.5, C.muted);
-      cap("vectors want chunks that fit the model; keywords like longer ones", s5 * seg(4.76, 4.88), C.accent);
+      K.alpha(on(4.7, .14)); txt("60 questions are too few to be sure", 60, 85, 2.5, C.muted);
+      cap("vectors want chunks that fit the model, keywords like longer ones", s5 * seg(4.76, 4.88), C.accent);
     }
     K.alpha(1);
   },
@@ -3322,8 +3322,8 @@ const SCENES = {
       K.alpha(L2 * K.seg(S, 2.4, 2.52)); K.check(cx, outC[0][0] - sp / 2, 2.4, C.ok);
       if (no > 0){ const y = outC[2][0] - nl * sp / 2; K.alpha(L2 * no); K.line(cx - 1.1, y - 1.1, cx + 1.1, y + 1.1, { color: C.warn, lw: .5 }); K.line(cx + 1.1, y - 1.1, cx - 1.1, y + 1.1, { color: C.warn, lw: .5 }); }
     }
-    note("a tool call is a request; the harness decides whether it runs", 2.1, 2.68);
-    note("the user never gave that address; in my lab the gate stopped all 12", 2.73, 3);
+    note("a tool call is a request, and the harness decides whether it runs", 2.1, 2.68);
+    note("the user never gave that address, and in my lab the gate stopped all 12", 2.73, 3);
     // 3. what survives between sessions
     const L3 = layer(3), at = (a, b) => K.seg(S, a, b);
     if (L3 > 0){
@@ -3516,7 +3516,7 @@ const even = (L, d) => { const v = L / (2 * Math.max(1, Math.round((L / d - 1) /
       // checkpoints: one on each of the four gaps
       [0, 1, 2, 3].forEach(i => { const a = K.seg(S, 3.1 + i * .12, 3.24 + i * .12); if (a <= 0) return; K.alpha(a * G); K.rect(MID(i) - 1.2, CY - 1.2, 2.4, 2.4, 0, { fill: C.accent }); });
     }
-    note("nodes are steps; edges are the allowed next steps", .64, 1);
+    note("nodes are steps, edges are the allowed next steps", .64, 1);
     note("fan out in parallel, then join when all three are back", 1.14, 2);
     note("the critic's verdict picks the next edge", 2.15, 3);
     note("a cycle needs an exit: two rounds at most, then synthesize", 3.2, 4);
@@ -3538,7 +3538,7 @@ const even = (L, d) => { const v = L / (2 * Math.max(1, Math.round((L / d - 1) /
       K.text("model", XB, DY, { size: 2.9, align: "center" });
       const an = -Math.PI / 2 + soft(K.seg(S, 4.16, 4.9)) * Math.PI * 2; K.dot(XB + RY * Math.cos(an), DY + RY * Math.sin(an), 1.6, { fill: C.ink });
     }
-    note("start simple; draw the paths that keep repeating in your traces", 4.74, 5.2);
+    note("start simple and draw the paths that keep repeating in your traces", 4.74, 5.2);
     K.alpha(1);
   },
   /* ---------- LoRA vs prompting: the learning curve ---------- */
