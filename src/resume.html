@@ -59,32 +59,32 @@ li::marker { color: #1d6b70; }
 <div class="item">
   <div class="row"><span><b>Research agent and benchmark</b> · <a href="https://github.com/jpgg2105/research-agent">research-agent</a> · <a href="https://github.com/jpgg2105/agent-benchmark">agent-benchmark</a> · <a href="https://github.com/jpgg2105/ai-document-analyst">ai-document-analyst</a></span><span class="when">Python, FastAPI, React, Docker</span></div>
   <ul>
-    <li>A planner, researcher, critic and synthesizer loop against a single LLM call on 100 HotpotQA multi-hop questions, same model, search index and prompt rules: 86% vs 78% correct (+8 points, 95% CI 0 to +17) and +18 points on questions that need a second search, at about 6× the calls.</li>
+    <li>A planner, researcher, critic and synthesizer loop against a single LLM call on 100 HotpotQA multi-hop questions, with the same model, index and prompt rules. The loop got 86% right against 78% (+8 points, 95% CI 0 to +17), and +18 points on questions that need a second search, at about 6× the calls.</li>
   </ul>
 </div>
 <div class="item">
   <div class="row"><span><b>Retrieval ablation</b> · <a href="https://github.com/jpgg2105/retrieval-ablation">retrieval-ablation</a></span><span class="when">sentence-transformers, BM25, BEIR</span></div>
   <ul>
-    <li>Measured each retrieval stage of my RAG service on 1,008 labeled questions: a one-line BM25 tokenizer fix raised recall@5 from 55% to 78%; the reranker took over 95% of query time, and 10 candidates did as well as 20. Fixes merged.</li>
+    <li>Measured each retrieval stage of my RAG service on 1,008 labeled questions. A one-line BM25 tokenizer fix raised recall@5 from 55% to 78%. The reranker took over 95% of query time, and 10 candidates did as well as 20.</li>
   </ul>
 </div>
 <div class="item">
   <div class="row"><span><b>Prompt injection lab</b> · <a href="https://github.com/jpgg2105/agent-injection-lab">agent-injection-lab</a></span><span class="when">Gemini, tool-using agent</span></div>
   <ul>
-    <li>Planted 36 injections in a tool-using assistant's documents and tested four defenses over 360 runs: a system-prompt warning cut successful attacks from 42% to 6%; an approval gate stopped every hijacking email, not leaks in the answer.</li>
+    <li>Planted 36 injections in an assistant's documents and tested four defenses over 360 runs. A system-prompt warning cut successful attacks from 42% to 6%. An approval gate stopped every hijacking email but not leaks in the answer.</li>
   </ul>
 </div>
 <div class="item">
   <div class="row"><span><b>LoRA vs prompting</b> · <a href="https://github.com/jpgg2105/lora-vs-prompting">lora-vs-prompting</a></span><span class="when">PEFT, Transformers, Colab T4</span></div>
   <ul>
-    <li>Fine-tuned Qwen2.5-1.5B with LoRA against few-shot Gemini Flash-Lite on structured extraction at 100, 500 and 2,000 labeled examples: prompting won by over 20 points at 100; at 2,000 LoRA was within noise (64% vs 66% exact) with 29× fewer input tokens.</li>
+    <li>Fine-tuned Qwen2.5-1.5B with LoRA against few-shot Gemini Flash-Lite on structured extraction at 100, 500 and 2,000 examples. Prompting won by over 20 points at 100. At 2,000 LoRA was within noise (64% vs 66%) with 29× less input.</li>
   </ul>
 </div>
 
 <h2>Education</h2>
 <div class="item">
   <div class="row"><span><b>Universidad de Palermo</b></span><span class="when">Oct 2024 – Jul 2029 (expected)</span></div>
-  <div class="sub">B.Eng. in Artificial Intelligence Engineering; intermediate AI Analyst degree expected Dec 2026</div>
+  <div class="sub">B.Eng. in Artificial Intelligence Engineering, with an intermediate AI Analyst degree expected Dec 2026</div>
 </div>
 <div class="item">
   <div class="row"><span><b>University of Pennsylvania</b></span><span class="when">Aug 2023 – May 2024</span></div>
@@ -98,14 +98,15 @@ li::marker { color: #1d6b70; }
 <h2>Technical skills</h2>
 <ul>
   <li><b>AI / ML:</b> RAG, LLM integration (Gemini, OpenAI, Anthropic), vector search (ChromaDB, Pinecone, Qdrant), multi-agent systems, LLM evaluation, LoRA fine-tuning (PEFT, Transformers), PyTorch, scikit-learn</li>
-  <li><b>Backend and frontend:</b> Python, FastAPI, Flask, REST APIs, SQLAlchemy, Alembic, JWT, RBAC, OAuth; React, TypeScript, Vite, Tailwind CSS</li>
+  <li><b>Backend and frontend:</b> Python, FastAPI, Flask, REST APIs, SQLAlchemy, Alembic, JWT, RBAC, OAuth, React, TypeScript, Vite, Tailwind CSS</li>
   <li><b>Infrastructure:</b> PostgreSQL, Docker, GitHub Actions, Git, Linux, Gunicorn, systemd, nginx, Azure, pytest, Playwright</li>
   <li><b>Languages:</b> Python, TypeScript, JavaScript, SQL, Java, PHP, C</li>
 </ul>
 
 <h2>Honors and languages</h2>
 <ul>
-  <li>Bronze Medal, International Junior Science Olympiad (Qatar, 2019); Gold Medal, National Junior Science Olympiad (2019); 80% UPenn scholarship; 100% ITBA scholarship offer. Spanish (native), English (C2), French (A2), Italian (basic).</li>
+  <li>Bronze Medal at the International Junior Science Olympiad (Qatar, 2019) and Gold Medal at the National Junior Science Olympiad (2019). 100% scholarship offer from ITBA.</li>
+  <li>Spanish (native), English (C2), French (A2), Italian (basic).</li>
 </ul>
 </body>
 </html>
