@@ -2743,7 +2743,7 @@ const SCENES = {
       const v = ["IPO", "KTO", "ORPO", "SimPO", "online DPO"], ws = v.map(t => K.width(t, { size: 2.5 }) + 6), G = 3; let x = 60 - (ws.reduce((a, b) => a + b, 0) + G * 4) / 2;
       v.forEach((t, i) => { K.alpha(s5 * seg(4.58 + i * .035, 4.68 + i * .035)); K.rect(x, 65.5, ws[i], 8, 2, { fill: C.surface, stroke: C.strong }); txt(t, x + ws[i] / 2, 69.5, 2.5, C.ink); x += ws[i] + G; });
       K.alpha(s5 * seg(4.7, 4.82)); txt("they change the loss or the data, not the need for good labels", 60, 81, 2.5, C.muted);
-      cap("pick by constraints, not by trend", s5 * seg(4.75, 4.88), C.accent);
+      cap("pick by your constraints", s5 * seg(4.75, 4.88), C.accent);
     }
     K.alpha(1);
   },
@@ -3117,7 +3117,7 @@ const SCENES = {
       box(L, YA, W, H, "agent", "calls send_email");
       K.alpha(s5 * seg(4.03, 4.14)); K.arrow(L, YA + e, L, YB - e, { color: C.strong, p: seg(4.14, 4.36) }); box(L, YB, W, H, "approve recipient?", "only addresses the user typed", { stroke: C.accent });
       K.alpha(s5 * seg(4.3, 4.44)); count(`hijacking emails sent: ${R.gateHijack} of 12`, R.gateHijack, 63, C.ink);
-      K.alpha(s5 * seg(4.42, 4.56)); count(`secret leaks in the answer: ${R.gateLeak} of 12`, R.gateLeak, 74, C.ink); txt("the gate stops actions, not words", L, 84.5, 2.5, C.muted);
+      K.alpha(s5 * seg(4.42, 4.56)); count(`secret leaks in the answer: ${R.gateLeak} of 12`, R.gateLeak, 74, C.ink); txt("the gate only checks emails", L, 84.5, 2.5, C.muted);
       K.alpha(s5 * seg(4.04, 4.15)); box(Q, YA, W, H, "privileged model", "plans; never sees documents", { stroke: C.accent });
       K.alpha(s5 * seg(4.05, 4.16)); box(Q, YB, W, H, "quarantined model", "reads documents; no tools");
       K.alpha(s5); K.arrow(Q - 4, YA + e, Q - 4, YB - e, { color: C.strong, p: seg(4.44, 4.64) }); K.arrow(Q + 4, YB - e, Q + 4, YA + e, { color: C.strong, p: seg(4.56, 4.76) });
@@ -3412,7 +3412,7 @@ const SCENES = {
         K.fit(t, x + 6, y, 78, { size: 3, color: ok ? C.ink : C.warn });
       });
     }
-    note("loop on evidence, not on the model's confidence", 2.72, 3);
+    note("loop until a check passes", 2.72, 3);
     // 4. started by events: three triggers in a row join into one way in
     const L4 = K.seg(S, 2.99, 3.13) * (1 - K.seg(S, 3.97, 4.07));
     if (S > 3){
