@@ -7601,7 +7601,7 @@ const wordHTML = w => `<span class="word" style="--lsb:${LSB[(lang === "es" ? tr
 const plate = (art, alt = "") => `<div class="plate" data-art="${art}"><img src="/assets/art/${art}.svg" alt="${esc(alt)}" width="640" height="640"${alt ? "" : ' aria-hidden="true"'}></div>`;
 /* Every page opens like a thumbnail: label, word, full stop, engraving. */
 const pageHead = (label, n, word, text, art, extra = "") => `
-      <section class="head" data-draw><div><h1>${label ? `<span class="label">${esc(label)}${n ? `<i>${esc(n)}</i>` : ""}</span>` : ""}${wordHTML(word)}</h1><p>${text}</p>${extra}</div>${plate(art)}</section>`;
+      <section class="head" data-draw><div><h1>${label ? `<span class="label">${esc(label)}${n ? `<i>${esc(n)}</i>` : ""}</span>` : ""}${wordHTML(word)}</h1>${text ? `<p>${text}</p>` : ""}${extra}</div>${plate(art)}</section>`;
 const monthName = d => d.toLocaleDateString(LOC,{month:"long"});
 function schedule(){
   const d = new Date(); d.setDate(1);
@@ -7768,7 +7768,7 @@ const V = {
 
   projects: () => `
     <div class="page">
-      ${pageHead("", "", "Projects", "Each page covers the problem, how the system works and what changed.", "gears")}
+      ${pageHead("", "", "Projects", "", "gears")}
       <section><h2 class="chapter">Everything here</h2><div class="projs">${SITE.projects.map(projRow).join("")}</div></section>
       ${ctaHTML()}
     </div>`,
