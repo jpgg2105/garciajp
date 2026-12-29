@@ -43,7 +43,7 @@ TOPICS = dict(
     helm="wheel", loop="recycle:3", steps="dag", infected="doc@bug", hybrid="join:in", cache="cells:lower,6", schema="braces:rows@lock",
     longorrag="docs:3@lens", search="lens:docs,3", tools="cycle:3@wrench", arcs="arcs", net="neurons", fan="fan", request="globe",
     lowrank="mats:low", noise="noise", plug="plug", btree="tree:2,3,path,box", ship="ship", measure="ruler@check", puzzle="puzzle",
-    dominoes="dominoes:5", halving="array:8,one", sand="sand:.4", causes="hbars:6", flask="flask", code="window:code", trophy="trophy", choice="fork:2@check",
+    dominoes="dominoes:5", halving="array:8,one", sand="sand:.4", causes="hbars:6", flask="flask", journal="book@check", code="window:code", trophy="trophy", choice="fork:2@check",
     # pages
     gears="rack:3,3,gear,4", book="book", cv="doc:1@person", person="person@gear", calendar="calendar", compass="compass")
 

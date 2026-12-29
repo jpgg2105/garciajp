@@ -842,6 +842,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
     "goatcounter": "jpgarcia2154"
   },
   "writingOrder": [
+    "can-a-crashed-agent-avoid-refunding-twice",
     "how-agent-harnesses-work",
     "how-agent-loops-work",
     "how-agent-graphs-work",
@@ -880,6 +881,101 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
     "youtube": "https://www.youtube.com/@JuanGarciaAI"
   },
   "projects": [
+    {
+      "slug": "exactly-once-agent",
+      "title": "An agent that crashes in the middle of a refund",
+      "client": "Personal project",
+      "role": "Author",
+      "when": "2026",
+      "summary": "A benchmark that crashes a scripted agent at every point of a refund task, for seven runtime designs, over 9,850 runs. Restarting from scratch refunded the customer twice in 75% of single crashes. Writing each decision down before acting took that to zero. No design got every side effect exactly once.",
+      "problem": "An agent's process can die after the payment API applied a refund and before the agent wrote that down. The agent that starts again has to find out whether the refund happened. I wanted to know which runtime designs get that right, and which only look like they do.",
+      "solution": "A refund task with four simulated systems on SQLite: payments with idempotency keys, email with a sent folder you can search, tickets, and a billing webhook with neither. A seeded script stands in for the model. Seven runtimes, from restarting from scratch to a durable journal, were crashed at every point a clean run reaches, and a grader read only the systems' own log of side effects.",
+      "flows": [
+        {
+          "title": "One step of the durable runtime",
+          "steps": [
+            [
+              "Model decides",
+              ""
+            ],
+            [
+              "Journal the call",
+              "tool, arguments, key"
+            ],
+            [
+              "Call the tool",
+              "the crash can land here"
+            ],
+            [
+              "Journal the result",
+              "the step is done"
+            ]
+          ]
+        },
+        {
+          "title": "On restart, a call with no result",
+          "steps": [
+            [
+              "Keys",
+              "same call, same key"
+            ],
+            [
+              "Searchable",
+              "look it up by tag first"
+            ],
+            [
+              "Neither",
+              "flag it or send it again"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "Idempotency keys stopped double refunds after a lost response (25% to 0) but barely after a crash (10% to 8%), because the restarted agent asks the model again and the model words the refund differently.",
+        "The journal cost 5 extra fsynced writes per run (11 against 6) and saved model calls (6.2 against 6.8), because the restarted agent doesn't plan the pending step again.",
+        "The billing webhook has no keys and no lookup. Flagging it for a human caught 12% of crashes, and in 2 of every 3 the webhook had in fact been delivered. Sending it again duplicated it in 8%.",
+        "930 cases rerun in processes killed with os._exit gave the same outcome as the in-process crashes. The model is a script, so no real LLM is involved."
+      ],
+      "stack": [
+        "Python",
+        "SQLite",
+        "pytest",
+        "GitHub Actions",
+        "matplotlib"
+      ],
+      "result": "Over 1,000 or 1,250 single crashes per runtime, restarting from scratch refunded twice in 75%, checkpoints in 10%, checkpoints with idempotency keys in 8%, and a journal of decisions replayed after the restart in none. The best durable runtime got every side effect exactly once in 92% of single crashes. With a 30% chance of crashing at every point, restarting from scratch never finished, and every runtime with a journal did. Write-up: [Can an agent that crashes avoid refunding twice? I crashed one 9,850 times](/writing/can-a-crashed-agent-avoid-refunding-twice/)",
+      "code": "https://github.com/jpgg2105/exactly-once-agent",
+      "codeNote": "",
+      "demo": "",
+      "tour": {
+        "scene": "proj_exactly",
+        "steps": [
+          [
+            "The crash that matters",
+            "The payment API applied the refund, and the agent's process died before writing that down. The agent that starts again doesn't know whether the customer was paid."
+          ],
+          [
+            "Restart from scratch",
+            "The new agent plans the task again and refunds again. Over 1,000 single crashes that happened in 75%."
+          ],
+          [
+            "Idempotency keys",
+            "The restarted model words the reason differently, so the same key comes back with other arguments and a 409. The agent retries with a new key. Double refunds fell only from 10% to 8%."
+          ],
+          [
+            "Write the decision down first",
+            "The runtime journals the exact call before making it and replays it after a restart. Double refunds went to zero."
+          ],
+          [
+            "The call no design fixes",
+            "The billing webhook has no keys and no lookup. The runtime can flag it for a human (12% of crashes) or send it again (8% sent it twice)."
+          ]
+        ]
+      },
+      "word": "Crashes",
+      "art": "journal",
+      "label": "Agent crash benchmark"
+    },
     {
       "slug": "research-agent",
       "title": "Research agent with its own benchmark",
@@ -1907,6 +2003,131 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
         ]
       ],
       "art": "steps"
+    },
+    {
+      "slug": "can-a-crashed-agent-avoid-refunding-twice",
+      "kind": "article",
+      "date": "2026-12-28",
+      "read": 6,
+      "title": "Can an agent that crashes avoid refunding twice? I crashed one 9,850 times",
+      "excerpt": "Restarting from scratch refunded the customer twice in 75% of crashes, and idempotency keys only brought that to 8%. Writing the decision down before acting took it to zero. One call can't be made exactly once at all.",
+      "body": [
+        "An agent that acts on other systems can die halfway through a task. If its process is killed after the payment API applied a refund and before the agent wrote that down, the agent that starts again doesn't know whether the customer was paid. I built a benchmark to see which runtime designs handle that, and crashed a scripted agent at every point of a refund task.",
+        "**Restarting from scratch refunded the customer twice in 75% of single crashes. Journaling each decision before acting, and replaying it after the restart, took that to zero.** Idempotency keys, the usual advice, worked after a lost response but barely helped after a crash, from 10% to 8%. No design got every side effect exactly once, because one of the four systems, a billing webhook, gives the agent no way to check or deduplicate.",
+        {
+          "h": "The setup"
+        },
+        {
+          "ul": [
+            "**The task:** refund an order, email the customer, close the ticket and notify billing. Each of the four write tools is backed by a simulated system on SQLite.",
+            "**The systems:** payments take an idempotency key and answer 409 to a reused key with other arguments. Email has no keys but a sent folder you can search. Tickets are idempotent by nature. The billing webhook has neither keys nor a lookup.",
+            "**The model:** a seeded script that stands in for a model at a temperature above zero. It always finishes the task, but it words the refund reason and the email in one of a few ways, and it samples again after every restart.",
+            "**The crashes:** five crash points around each tool call, from “the model decided” to “the result is journaled”. Every point a clean run reaches was crashed once, over 50 seeds, plus runs with a lost response and runs with random crash storms.",
+            "**The grade:** read only from the systems' own log of side effects, never from what the agent believes it did."
+          ]
+        },
+        {
+          "h": "The results"
+        },
+        {
+          "table": {
+            "head": [
+              "Runtime",
+              "Exactly once",
+              "Refunded twice",
+              "Duplicate email or webhook",
+              "Flagged for a human"
+            ],
+            "rows": [
+              [
+                "Restart from scratch",
+                "20%",
+                "75%",
+                "5%",
+                "0"
+              ],
+              [
+                "Checkpoint tool results",
+                "70%",
+                "10%",
+                "20%",
+                "0"
+              ],
+              [
+                "+ idempotency key per step",
+                "72%",
+                "8%",
+                "20%",
+                "0"
+              ],
+              [
+                "+ key from a hash of the arguments",
+                "72%",
+                "8%",
+                "20%",
+                "0"
+              ],
+              [
+                "Journal decisions + keys",
+                "84%",
+                "0",
+                "16%",
+                "0"
+              ],
+              [
+                "Durable, at least once",
+                "92%",
+                "0",
+                "8%",
+                "0"
+              ],
+              [
+                "Durable, at most once",
+                "88%",
+                "0",
+                "0",
+                "12%"
+              ]
+            ],
+            "note": "One crash per run, at every crash point a clean run reaches, over 50 seeds: 1,000 runs per runtime without a decision journal and 1,250 with one, because only those have the crash point after the decision is journaled. A run that both refunded twice and duplicated a message counts only as refunded twice. Restarting from scratch refunded $31,960 too much over its 1,000 crashes."
+          }
+        },
+        {
+          "h": "Why the keys didn't stop it"
+        },
+        "After a lost response, keys worked. Double refunds went from 25% to 0. After a crash they went from 10% to 8%. The difference is what the restarted agent knows. It has lost the decision, so it asks the model again, and the model words the refund reason differently. The same step key with other arguments gets a 409, the agent retries at the next step with a new key, and the payment API refunds a second time. A key built from a hash of the arguments misses for the same reason, since the arguments changed.",
+        "The 8% depends on my script, which repeats the same reason about one time in five. A model that reproduced its arguments exactly would make hashed keys work much better. The repo has a script that measures this for a real model by asking for the next call many times from the same history. I haven't run it, because it needs an API key.",
+        {
+          "h": "Writing the decision down first"
+        },
+        "The journal runtime writes the chosen call, with its tool, arguments and key, before executing it. On restart it issues exactly that call again instead of asking the model, and double refunds went to zero. It cost 5 extra fsynced writes per run, 11 against 6. It also saved model calls, 6.2 against 6.8 per run, because the restarted agent doesn't plan the pending step again.",
+        "Replay alone still sent some emails twice, because the email API has no keys. The two durable runtimes also search the sent folder for the message's tag before sending again, and that removed those duplicates.",
+        {
+          "h": "The call that can't be made exactly once"
+        },
+        "The billing webhook has no keys and no lookup. After a crash between deciding and recording, nothing can tell the runtime whether it was delivered, so it has to pick a mistake. The at-most-once runtime flags the case for a human, which happened in 12% of crashes, and in 2 of every 3 of those the webhook had in fact been delivered. The at-least-once runtime sends it again and duplicated it in 8% of crashes. Which mistake is acceptable depends on what billing does with the webhook, so it's a decision for whoever owns billing.",
+        {
+          "h": "Under repeated crashes"
+        },
+        "With a 10% chance of crashing at every point, restarting from scratch refunded twice in 78% of 50 runs. At 30% none of its 50 runs finished. A clean run passes 20 crash points, so an attempt survives with a probability of 0.7²⁰, about 0.08%, and the harness gives up after 25 restarts. By then 48 of the 50 had refunded more than once. Every runtime with a decision journal finished, and the best one got every side effect exactly once in 52% of runs. The rest sent a message twice.",
+        {
+          "h": "Does an exception behave like a killed process?"
+        },
+        "In the benchmark, a crash is an exception raised at the crash point. To check that it matches real process death, I reran 930 single-crash cases in child processes that call os._exit(137), with a fresh process for every restart and nothing shared but the two SQLite files. All 930 outcomes were the same. Power loss, which can also lose writes the operating system hadn't flushed to disk, isn't tested.",
+        {
+          "h": "Limits"
+        },
+        {
+          "ul": [
+            "**The model is a script.** The 8% with keys depends on how often it repeats its wording, and a real model may repeat more or less.",
+            "**The simulated payment API accepts a second refund** of the same charge when it comes with a new key. A provider that rejects a refund above the charged amount would block the duplicate in this task, though not in one with partial refunds.",
+            "**One task with four write tools.** A longer task has more crash points and more steps to plan again.",
+            "**Everything runs on one machine.** Network failures appear only as lost responses."
+          ]
+        },
+        "This is a benchmark and a reference implementation. Durable execution systems such as Temporal, Restate, DBOS or Inngest give you the journal and the replay, and you still have to classify what a retry does to each of your own tools. Everything is reproducible, with one row per run, in [exactly-once-agent on GitHub](https://github.com/jpgg2105/exactly-once-agent)."
+      ],
+      "art": "journal"
     },
     {
       "slug": "lora-vs-prompting",
@@ -3914,6 +4135,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
     ]
   ],
   "featured": [
+    "can-a-crashed-agent-avoid-refunding-twice",
     "lora-vs-prompting",
     "what-stops-prompt-injection",
     "does-hybrid-search-pay-for-itself",
@@ -4439,6 +4661,7 @@ const EX_DATA = (() => {
 
 /* agent-injection-lab results (31 Oct - 1 Nov 2026, Gemini 3.5 Flash-Lite, after hand review) */
 const INJ_RESULTS = { n: 36, none: 15 / 36, warning: 2 / 36, spotlight: 1 / 36, screen: 1 / 36, screenAnswered: 2, gateHijack: 0, gateLeak: 8 };
+const EO_RESULTS = { restart: 752 / 1000, checkpoint: 100 / 1000, keys: 84 / 1000, journal: 0, flagged: 150 / 1250, dupHook: 100 / 1250 };   // exactly-once-agent, results/summary.json
 
 const SCENES = {
   /* ---------- RAG ---------- */
@@ -7543,6 +7766,94 @@ const even = (L, d) => { const v = L / (2 * Math.max(1, Math.round((L / d - 1) /
       cap("past a few hundred examples, fine-tuning is cheaper to run", s4 * seg(3.55, 3.63), C.accent);
     }
     K.alpha(1);
+  },  /* ---------- exactly-once-agent: what a crash does to a refund ---------- */
+  proj_exactly(K, S, time){
+    const C = K.C, ctx = K.ctx, seg = (a, b) => K.seg(S, a, b);
+    const vis = (n, last) => (n ? seg(n, n + .06) : 1) * (last ? 1 : 1 - seg(n + .93, n + .97));
+    const cap = (t, a, col) => { K.alpha(a); K.fit(t, 60, 93, 108, { size: 2.7, align: "center", color: col || C.muted }); };
+    const txt = (t, x, y, size, color, align = "center", mono) => K.text(t, x, y, { size, color, align, mono });
+    // a box by its centre: a title, and under it any number of quiet lines, centred as one block
+    const box = (x, y, w, h, title, subs = [], o = {}) => {
+      K.rect(x - w / 2, y - h / 2, w, h, 2, { fill: C.surface, stroke: o.stroke || C.strong, lw: o.stroke === C.accent ? .5 : .35 });
+      const lines = [].concat(subs), top = y - (lines.length ? 4.4 + 3.9 * (lines.length - 1) : 0) / 2;
+      K.fit(title, x, top, w - 4, { size: o.size || 2.8, align: "center", color: o.color || C.ink });
+      lines.forEach((l, i) => K.fit(l, x, top + 4.4 + i * 3.9, w - 4, { size: 2.4, align: "center", color: C.muted }));
+    };
+    const cross = (x, y, r, p) => { const a = K.clamp(p * 2), b = K.clamp(p * 2 - 1);
+      if (a > 0) K.line(x - r, y - r, x - r + 2 * r * a, y - r + 2 * r * a, { color: C.accent, lw: .7 });
+      if (b > 0) K.line(x + r, y - r, x + r - 2 * r * b, y - r + 2 * r * b, { color: C.accent, lw: .7 }); };
+    // bars on one shared scale, 0 to 100%
+    const bars = (rows, y0, gap, BX, BW, t0, a) => rows.forEach(([t, v, hot], i) => {
+      const y = y0 + i * gap, w = BW * v * K.ease(seg(t0 + i * .06, t0 + .3 + i * .06));
+      K.alpha(a * seg(t0 + i * .06 - .04, t0 + i * .06 + .04)); txt(t, BX - 3, y, 2.5, C.ink, "right"); K.rect(BX, y - 2.2, BW, 4.4, 0, { stroke: C.line });
+      if (w > .05) K.rect(BX, y - 2.2, w, 4.4, 0, { fill: hot ? C.accent : C.ink, stroke: hot ? C.accent : C.ink });
+      txt(`${Math.round(v * 100)}%`, BX + BW + 2.5, y, 2.6, hot ? C.accent : C.ink, "left", true);
+    });
+    const R = EO_RESULTS, XA = 25, XP = 95, W = 34, H = 17;
+    // 1. the refund is applied, then the process dies before writing it down
+    if (S < 1){
+      const s1 = vis(0), on = t => s1 * seg(t, t + .08);
+      K.alpha(s1); box(XA, 30, W, H, "agent", ["refund order 1042"], { stroke: seg(.3, .34) > 0 ? C.accent : C.strong });
+      K.alpha(s1); box(XP, 30, W, H, "payments API", ["keys, 409 on reuse"]);
+      K.alpha(on(.06)); K.arrow(XA + W / 2, 30, XP - W / 2, 30, { color: C.strong, p: seg(.06, .2) }); txt("refund $42.50", 60, 26, 2.5, C.muted);
+      K.alpha(on(.2)); txt("refund applied", XP + 1.6, 43.5, 2.6, C.ink); K.check(XP + 1.6 - K.width("refund applied", { size: 2.6 }) / 2 - 2.6, 43.5, 2.4, C.ink);
+      K.alpha(on(.32)); txt("process killed", XA, 43.5, 2.6, C.accent);
+      K.alpha(on(.42)); box(60, 66, 76, 20, "the agent's journal", ["last entry: “decided to refund”", "nothing says the refund happened"]);
+      cap("the refund happened, the record of it didn't", s1 * seg(.48, .55), C.accent);
+    }
+    // 2. restarting from scratch plans the refund again
+    if (S >= 1 && S < 2){
+      const s2 = vis(1), on = t => s2 * seg(t, t + .08);
+      K.alpha(s2); box(XA, 24, W, H, "agent, restarted", ["asks the model again"]);
+      K.alpha(s2); box(XP, 24, W, H, "payments API", ["keys, 409 on reuse"]);
+      K.alpha(on(1.1)); K.arrow(XA + W / 2, 24, XP - W / 2, 24, { color: C.accent, lw: .45, p: seg(1.1, 1.3) }); txt("refund it again", 60, 20, 2.5, C.accent);
+      K.alpha(on(1.3)); txt("refunds of order 1042", XP, 38, 2.5, C.muted);
+      K.alpha(on(1.34)); txt("$42.50", XP, 43, 2.6, C.ink, "center", true); K.alpha(on(1.42)); txt("$42.50", XP, 48, 2.6, C.accent, "center", true);
+      K.alpha(on(1.46)); txt("refunded twice, out of 1,000 single crashes", 60, 60, 2.6, C.ink);
+      bars([["restart from scratch", R.restart, true]], 69, 0, 46, 54, 1.5, s2);
+      cap("starting over repeats the side effects that already happened", s2 * seg(1.74, 1.82), C.accent);
+    }
+    // 3. idempotency keys: the model rewords the call, so the key no longer matches
+    if (S >= 2 && S < 3){
+      const s3 = vis(2), on = t => s3 * seg(t, t + .08), CX = 6, CW = 60, o = { size: 2.5, mono: true };
+      const card = (y, lab, k, why, hot, t) => { K.alpha(on(t)); txt(lab, CX, y - 3, 2.5, C.muted, "left");
+        K.rect(CX, y, CW, 9, 2, { fill: C.surface, stroke: hot ? C.accent : C.strong, lw: hot ? .5 : .35 }); K.text(k, CX + 3, y + 4.5, o); K.text(why, CX + 3 + K.width(k, o) + K.width(" ", o), y + 4.5, { ...o, color: hot ? C.accent : C.ink }); };
+      card(14, "before the crash", "key k1", "“damaged item”", false, 2.04);
+      card(36, "after the restart", "key k1", "“arrived broken”", true, 2.14);
+      card(58, "the agent retries", "key k2", "“arrived broken”", true, 2.42);
+      K.alpha(s3); box(XP, 40.5, W - 4, 21, "payments API", ["same key, other", "arguments: 409"]);
+      K.alpha(on(2.22)); K.arrow(CX + CW, 40.5, XP - 15, 40.5, { color: C.strong, p: seg(2.22, 2.36) });
+      K.alpha(on(2.5)); K.path([[CX + CW, 62.5], [XP, 62.5], [XP, 51]], { color: C.accent, lw: .45, p: seg(2.5, 2.66) }); K.alpha(on(2.62)); K.arrow(XP, 53, XP, 51.05, { color: C.accent, lw: .45 }); txt("refunded again", 81, 66.5, 2.5, C.accent);
+      K.alpha(on(2.66)); txt("refunded twice after a crash", 60, 76, 2.6, C.ink);
+      K.alpha(on(2.7)); txt(`checkpoints ${Math.round(R.checkpoint * 100)}%, with keys ${Math.round(R.keys * 100)}%`, 60, 82, 2.6, C.accent, "center", true);
+      cap("keys stop a resent call, not a call the model words again", s3 * seg(2.76, 2.84), C.accent);
+    }
+    // 4. journal the decision before acting, replay it after a restart
+    if (S >= 3 && S < 4){
+      const s4 = vis(3), on = t => s4 * seg(t, t + .08), BW = 22, X = [18, 46, 74, 102];
+      [["decide", "", null], ["journal", "the call", C.accent], ["call", "the tool", null], ["journal", "the result", null]].forEach(([t, sub, st], i) => {
+        K.alpha(on(3.04 + i * .06)); box(X[i], 16, BW, 13, t, sub ? [sub] : [], { stroke: st || C.strong });
+        if (i) { K.alpha(on(3.08 + i * .06)); K.arrow(X[i - 1] + BW / 2, 16, X[i] - BW / 2, 16, { color: C.strong, p: seg(3.08 + i * .06, 3.14 + i * .06) }); }
+      });
+      K.alpha(s4); cross(88, 16, 1.3, seg(3.3, 3.38)); K.alpha(on(3.34)); txt("crash here", 88, 27, 2.5, C.accent);
+      K.alpha(on(3.42)); K.arrow(60, 31, 60, 37, { color: C.strong, p: seg(3.42, 3.5) }); box(60, 44, 80, 14, "on restart, replay the journaled call", ["same tool, same arguments, same key"], { stroke: C.accent });
+      K.alpha(on(3.5)); txt("refunded twice, single crashes", 60, 58.5, 2.6, C.ink);
+      bars([["restart from scratch", R.restart, false], ["checkpoints", R.checkpoint, false], ["+ idempotency keys", R.keys, false], ["journal + replay", R.journal, true]], 65, 6, 46, 54, 3.52, s4);
+      cap("write the call down before making it, and replay it after a crash", s4 * seg(3.8, 3.88), C.accent);
+    }
+    // 5. a call with no keys and no lookup can't be made exactly once
+    if (S >= 4){
+      const s5 = vis(4, true), on = t => s5 * seg(t, t + .08), L = 31, Q = 89;
+      K.alpha(s5); box(60, 17, 64, 17, "billing webhook", ["no keys, no lookup", "after a crash: delivered or not?"], { stroke: C.accent });
+      K.alpha(on(4.12)); K.path([[60, 25.5], [60, 32], [L, 32], [L, 38]], { color: C.strong, p: seg(4.12, 4.26) }); K.path([[60, 32], [Q, 32], [Q, 38]], { color: C.strong, p: seg(4.12, 4.26) });
+      K.alpha(on(4.24)); K.arrow(L, 37, L, 39, { color: C.strong }); K.arrow(Q, 37, Q, 39, { color: C.strong });
+      K.alpha(on(4.2)); box(L, 47, 50, 16, "at most once", ["flag it for a human"]); K.alpha(on(4.26)); box(Q, 47, 50, 16, "at least once", ["send it again"]);
+      K.alpha(on(4.38)); txt(`${Math.round(R.flagged * 100)}%`, L, 63, 4, C.accent, "center", true); txt("of crashes flagged", L, 69, 2.5, C.muted); txt("2 in 3 had been delivered", L, 73.5, 2.5, C.muted);
+      K.alpha(on(4.46)); txt(`${Math.round(R.dupHook * 100)}%`, Q, 63, 4, C.accent, "center", true); txt("of crashes sent", Q, 69, 2.5, C.muted); txt("the webhook twice", Q, 73.5, 2.5, C.muted);
+      K.alpha(on(4.56)); txt("no runtime made this call exactly once", 60, 83, 2.6, C.ink);
+      cap("whoever owns billing has to choose which mistake to allow", s5 * seg(4.66, 4.74), C.accent);
+    }
+    K.alpha(1);
   },
 };
 
@@ -7678,7 +7989,7 @@ function schedule(){
     ? `<div class="full"><b>${m.name}</b><span>Booked</span></div>`
     : `<a href="${url("/book/")}"><b>${m.name}</b><span>Available</span></a>`).join("")}</div>`;
 }
-const ART_ALT = { agents:"Four agents in a loop, with a magnifying glass", stages:"A funnel of four stages that leaves the best results", shielded:"A shield that stops a bug", crossover:"Two lines of measured results that almost meet as the examples grow", dashboard:"A window with a bar chart and a line chart", chats:"Three speech bubbles of a conversation",
+const ART_ALT = { agents:"Four agents in a loop, with a magnifying glass", journal:"An open journal with one line marked and a check", stages:"A funnel of four stages that leaves the best results", shielded:"A shield that stops a bug", crossover:"Two lines of measured results that almost meet as the examples grow", dashboard:"A window with a bar chart and a line chart", chats:"Three speech bubbles of a conversation",
   bell:"An engraved normal distribution with its mean marked" };
 const projRow = (p, i) => `
   <a class="proj" data-draw href="${url(`/projects/${p.slug}/`)}">

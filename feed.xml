@@ -6,7 +6,14 @@
   <atom:link href="https://garciajp.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Animated explainers and notes on building with AI: RAG, agents, evaluation, alignment and problem solving.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 06 Nov 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Can an agent that crashes avoid refunding twice? I crashed one 9,850 times</title>
+    <link>https://garciajp.com/writing/can-a-crashed-agent-avoid-refunding-twice/</link>
+    <guid isPermaLink="true">https://garciajp.com/writing/can-a-crashed-agent-avoid-refunding-twice/</guid>
+    <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Restarting from scratch refunded the customer twice in 75% of crashes, and idempotency keys only brought that to 8%. Writing the decision down before acting took it to zero. One call can&#x27;t be made exactly once at all.</description>
+  </item>
   <item>
     <title>How an agent harness works</title>
     <link>https://garciajp.com/writing/how-agent-harnesses-work/</link>

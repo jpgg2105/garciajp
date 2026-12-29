@@ -6,6 +6,7 @@
   <url><loc>https://garciajp.com/about/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://garciajp.com/writing/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://garciajp.com/book/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://garciajp.com/projects/exactly-once-agent/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://garciajp.com/projects/research-agent/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://garciajp.com/projects/retrieval-ablation/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://garciajp.com/projects/agent-injection-lab/</loc><lastmod>2026-12-28</lastmod></url>
@@ -15,6 +16,7 @@
   <url><loc>https://garciajp.com/writing/how-agent-harnesses-work/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://garciajp.com/writing/how-agent-loops-work/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://garciajp.com/writing/how-agent-graphs-work/</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://garciajp.com/writing/can-a-crashed-agent-avoid-refunding-twice/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://garciajp.com/writing/lora-vs-prompting/</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://garciajp.com/writing/what-stops-prompt-injection/</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://garciajp.com/writing/does-hybrid-search-pay-for-itself/</loc><lastmod>2026-11-01</lastmod></url>
@@ -51,6 +53,7 @@
   <url><loc>https://garciajp.com/es/about/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://garciajp.com/es/writing/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://garciajp.com/es/book/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://garciajp.com/es/projects/exactly-once-agent/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://garciajp.com/es/projects/research-agent/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://garciajp.com/es/projects/retrieval-ablation/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://garciajp.com/es/projects/agent-injection-lab/</loc><lastmod>2026-12-28</lastmod></url>
@@ -60,6 +63,7 @@
   <url><loc>https://garciajp.com/es/writing/how-agent-harnesses-work/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://garciajp.com/es/writing/how-agent-loops-work/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://garciajp.com/es/writing/how-agent-graphs-work/</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://garciajp.com/es/writing/can-a-crashed-agent-avoid-refunding-twice/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://garciajp.com/es/writing/lora-vs-prompting/</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://garciajp.com/es/writing/what-stops-prompt-injection/</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://garciajp.com/es/writing/does-hybrid-search-pay-for-itself/</loc><lastmod>2026-11-01</lastmod></url>

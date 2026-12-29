@@ -505,6 +505,7 @@ const EX_DATA = (() => {
 
 /* agent-injection-lab results (31 Oct - 1 Nov 2026, Gemini 3.5 Flash-Lite, after hand review) */
 const INJ_RESULTS = { n: 36, none: 15 / 36, warning: 2 / 36, spotlight: 1 / 36, screen: 1 / 36, screenAnswered: 2, gateHijack: 0, gateLeak: 8 };
+const EO_RESULTS = { restart: 752 / 1000, checkpoint: 100 / 1000, keys: 84 / 1000, journal: 0, flagged: 150 / 1250, dupHook: 100 / 1250 };   // exactly-once-agent, results/summary.json
 
 const SCENES = {
   /* ---------- RAG ---------- */
@@ -3609,6 +3610,94 @@ const even = (L, d) => { const v = L / (2 * Math.max(1, Math.round((L / d - 1) /
       cap("past a few hundred examples, fine-tuning is cheaper to run", s4 * seg(3.55, 3.63), C.accent);
     }
     K.alpha(1);
+  },  /* ---------- exactly-once-agent: what a crash does to a refund ---------- */
+  proj_exactly(K, S, time){
+    const C = K.C, ctx = K.ctx, seg = (a, b) => K.seg(S, a, b);
+    const vis = (n, last) => (n ? seg(n, n + .06) : 1) * (last ? 1 : 1 - seg(n + .93, n + .97));
+    const cap = (t, a, col) => { K.alpha(a); K.fit(t, 60, 93, 108, { size: 2.7, align: "center", color: col || C.muted }); };
+    const txt = (t, x, y, size, color, align = "center", mono) => K.text(t, x, y, { size, color, align, mono });
+    // a box by its centre: a title, and under it any number of quiet lines, centred as one block
+    const box = (x, y, w, h, title, subs = [], o = {}) => {
+      K.rect(x - w / 2, y - h / 2, w, h, 2, { fill: C.surface, stroke: o.stroke || C.strong, lw: o.stroke === C.accent ? .5 : .35 });
+      const lines = [].concat(subs), top = y - (lines.length ? 4.4 + 3.9 * (lines.length - 1) : 0) / 2;
+      K.fit(title, x, top, w - 4, { size: o.size || 2.8, align: "center", color: o.color || C.ink });
+      lines.forEach((l, i) => K.fit(l, x, top + 4.4 + i * 3.9, w - 4, { size: 2.4, align: "center", color: C.muted }));
+    };
+    const cross = (x, y, r, p) => { const a = K.clamp(p * 2), b = K.clamp(p * 2 - 1);
+      if (a > 0) K.line(x - r, y - r, x - r + 2 * r * a, y - r + 2 * r * a, { color: C.accent, lw: .7 });
+      if (b > 0) K.line(x + r, y - r, x + r - 2 * r * b, y - r + 2 * r * b, { color: C.accent, lw: .7 }); };
+    // bars on one shared scale, 0 to 100%
+    const bars = (rows, y0, gap, BX, BW, t0, a) => rows.forEach(([t, v, hot], i) => {
+      const y = y0 + i * gap, w = BW * v * K.ease(seg(t0 + i * .06, t0 + .3 + i * .06));
+      K.alpha(a * seg(t0 + i * .06 - .04, t0 + i * .06 + .04)); txt(t, BX - 3, y, 2.5, C.ink, "right"); K.rect(BX, y - 2.2, BW, 4.4, 0, { stroke: C.line });
+      if (w > .05) K.rect(BX, y - 2.2, w, 4.4, 0, { fill: hot ? C.accent : C.ink, stroke: hot ? C.accent : C.ink });
+      txt(`${Math.round(v * 100)}%`, BX + BW + 2.5, y, 2.6, hot ? C.accent : C.ink, "left", true);
+    });
+    const R = EO_RESULTS, XA = 25, XP = 95, W = 34, H = 17;
+    // 1. the refund is applied, then the process dies before writing it down
+    if (S < 1){
+      const s1 = vis(0), on = t => s1 * seg(t, t + .08);
+      K.alpha(s1); box(XA, 30, W, H, "agent", ["refund order 1042"], { stroke: seg(.3, .34) > 0 ? C.accent : C.strong });
+      K.alpha(s1); box(XP, 30, W, H, "payments API", ["keys, 409 on reuse"]);
+      K.alpha(on(.06)); K.arrow(XA + W / 2, 30, XP - W / 2, 30, { color: C.strong, p: seg(.06, .2) }); txt("refund $42.50", 60, 26, 2.5, C.muted);
+      K.alpha(on(.2)); txt("refund applied", XP + 1.6, 43.5, 2.6, C.ink); K.check(XP + 1.6 - K.width("refund applied", { size: 2.6 }) / 2 - 2.6, 43.5, 2.4, C.ink);
+      K.alpha(on(.32)); txt("process killed", XA, 43.5, 2.6, C.accent);
+      K.alpha(on(.42)); box(60, 66, 76, 20, "the agent's journal", ["last entry: “decided to refund”", "nothing says the refund happened"]);
+      cap("the refund happened, the record of it didn't", s1 * seg(.48, .55), C.accent);
+    }
+    // 2. restarting from scratch plans the refund again
+    if (S >= 1 && S < 2){
+      const s2 = vis(1), on = t => s2 * seg(t, t + .08);
+      K.alpha(s2); box(XA, 24, W, H, "agent, restarted", ["asks the model again"]);
+      K.alpha(s2); box(XP, 24, W, H, "payments API", ["keys, 409 on reuse"]);
+      K.alpha(on(1.1)); K.arrow(XA + W / 2, 24, XP - W / 2, 24, { color: C.accent, lw: .45, p: seg(1.1, 1.3) }); txt("refund it again", 60, 20, 2.5, C.accent);
+      K.alpha(on(1.3)); txt("refunds of order 1042", XP, 38, 2.5, C.muted);
+      K.alpha(on(1.34)); txt("$42.50", XP, 43, 2.6, C.ink, "center", true); K.alpha(on(1.42)); txt("$42.50", XP, 48, 2.6, C.accent, "center", true);
+      K.alpha(on(1.46)); txt("refunded twice, out of 1,000 single crashes", 60, 60, 2.6, C.ink);
+      bars([["restart from scratch", R.restart, true]], 69, 0, 46, 54, 1.5, s2);
+      cap("starting over repeats the side effects that already happened", s2 * seg(1.74, 1.82), C.accent);
+    }
+    // 3. idempotency keys: the model rewords the call, so the key no longer matches
+    if (S >= 2 && S < 3){
+      const s3 = vis(2), on = t => s3 * seg(t, t + .08), CX = 6, CW = 60, o = { size: 2.5, mono: true };
+      const card = (y, lab, k, why, hot, t) => { K.alpha(on(t)); txt(lab, CX, y - 3, 2.5, C.muted, "left");
+        K.rect(CX, y, CW, 9, 2, { fill: C.surface, stroke: hot ? C.accent : C.strong, lw: hot ? .5 : .35 }); K.text(k, CX + 3, y + 4.5, o); K.text(why, CX + 3 + K.width(k, o) + K.width(" ", o), y + 4.5, { ...o, color: hot ? C.accent : C.ink }); };
+      card(14, "before the crash", "key k1", "“damaged item”", false, 2.04);
+      card(36, "after the restart", "key k1", "“arrived broken”", true, 2.14);
+      card(58, "the agent retries", "key k2", "“arrived broken”", true, 2.42);
+      K.alpha(s3); box(XP, 40.5, W - 4, 21, "payments API", ["same key, other", "arguments: 409"]);
+      K.alpha(on(2.22)); K.arrow(CX + CW, 40.5, XP - 15, 40.5, { color: C.strong, p: seg(2.22, 2.36) });
+      K.alpha(on(2.5)); K.path([[CX + CW, 62.5], [XP, 62.5], [XP, 51]], { color: C.accent, lw: .45, p: seg(2.5, 2.66) }); K.alpha(on(2.62)); K.arrow(XP, 53, XP, 51.05, { color: C.accent, lw: .45 }); txt("refunded again", 81, 66.5, 2.5, C.accent);
+      K.alpha(on(2.66)); txt("refunded twice after a crash", 60, 76, 2.6, C.ink);
+      K.alpha(on(2.7)); txt(`checkpoints ${Math.round(R.checkpoint * 100)}%, with keys ${Math.round(R.keys * 100)}%`, 60, 82, 2.6, C.accent, "center", true);
+      cap("keys stop a resent call, not a call the model words again", s3 * seg(2.76, 2.84), C.accent);
+    }
+    // 4. journal the decision before acting, replay it after a restart
+    if (S >= 3 && S < 4){
+      const s4 = vis(3), on = t => s4 * seg(t, t + .08), BW = 22, X = [18, 46, 74, 102];
+      [["decide", "", null], ["journal", "the call", C.accent], ["call", "the tool", null], ["journal", "the result", null]].forEach(([t, sub, st], i) => {
+        K.alpha(on(3.04 + i * .06)); box(X[i], 16, BW, 13, t, sub ? [sub] : [], { stroke: st || C.strong });
+        if (i) { K.alpha(on(3.08 + i * .06)); K.arrow(X[i - 1] + BW / 2, 16, X[i] - BW / 2, 16, { color: C.strong, p: seg(3.08 + i * .06, 3.14 + i * .06) }); }
+      });
+      K.alpha(s4); cross(88, 16, 1.3, seg(3.3, 3.38)); K.alpha(on(3.34)); txt("crash here", 88, 27, 2.5, C.accent);
+      K.alpha(on(3.42)); K.arrow(60, 31, 60, 37, { color: C.strong, p: seg(3.42, 3.5) }); box(60, 44, 80, 14, "on restart, replay the journaled call", ["same tool, same arguments, same key"], { stroke: C.accent });
+      K.alpha(on(3.5)); txt("refunded twice, single crashes", 60, 58.5, 2.6, C.ink);
+      bars([["restart from scratch", R.restart, false], ["checkpoints", R.checkpoint, false], ["+ idempotency keys", R.keys, false], ["journal + replay", R.journal, true]], 65, 6, 46, 54, 3.52, s4);
+      cap("write the call down before making it, and replay it after a crash", s4 * seg(3.8, 3.88), C.accent);
+    }
+    // 5. a call with no keys and no lookup can't be made exactly once
+    if (S >= 4){
+      const s5 = vis(4, true), on = t => s5 * seg(t, t + .08), L = 31, Q = 89;
+      K.alpha(s5); box(60, 17, 64, 17, "billing webhook", ["no keys, no lookup", "after a crash: delivered or not?"], { stroke: C.accent });
+      K.alpha(on(4.12)); K.path([[60, 25.5], [60, 32], [L, 32], [L, 38]], { color: C.strong, p: seg(4.12, 4.26) }); K.path([[60, 32], [Q, 32], [Q, 38]], { color: C.strong, p: seg(4.12, 4.26) });
+      K.alpha(on(4.24)); K.arrow(L, 37, L, 39, { color: C.strong }); K.arrow(Q, 37, Q, 39, { color: C.strong });
+      K.alpha(on(4.2)); box(L, 47, 50, 16, "at most once", ["flag it for a human"]); K.alpha(on(4.26)); box(Q, 47, 50, 16, "at least once", ["send it again"]);
+      K.alpha(on(4.38)); txt(`${Math.round(R.flagged * 100)}%`, L, 63, 4, C.accent, "center", true); txt("of crashes flagged", L, 69, 2.5, C.muted); txt("2 in 3 had been delivered", L, 73.5, 2.5, C.muted);
+      K.alpha(on(4.46)); txt(`${Math.round(R.dupHook * 100)}%`, Q, 63, 4, C.accent, "center", true); txt("of crashes sent", Q, 69, 2.5, C.muted); txt("the webhook twice", Q, 73.5, 2.5, C.muted);
+      K.alpha(on(4.56)); txt("no runtime made this call exactly once", 60, 83, 2.6, C.ink);
+      cap("whoever owns billing has to choose which mistake to allow", s5 * seg(4.66, 4.74), C.accent);
+    }
+    K.alpha(1);
   },
 };
 
@@ -3744,7 +3833,7 @@ function schedule(){
     ? `<div class="full"><b>${m.name}</b><span>Booked</span></div>`
     : `<a href="${url("/book/")}"><b>${m.name}</b><span>Available</span></a>`).join("")}</div>`;
 }
-const ART_ALT = { agents:"Four agents in a loop, with a magnifying glass", stages:"A funnel of four stages that leaves the best results", shielded:"A shield that stops a bug", crossover:"Two lines of measured results that almost meet as the examples grow", dashboard:"A window with a bar chart and a line chart", chats:"Three speech bubbles of a conversation",
+const ART_ALT = { agents:"Four agents in a loop, with a magnifying glass", journal:"An open journal with one line marked and a check", stages:"A funnel of four stages that leaves the best results", shielded:"A shield that stops a bug", crossover:"Two lines of measured results that almost meet as the examples grow", dashboard:"A window with a bar chart and a line chart", chats:"Three speech bubbles of a conversation",
   bell:"An engraved normal distribution with its mean marked" };
 const projRow = (p, i) => `
   <a class="proj" data-draw href="${url(`/projects/${p.slug}/`)}">
