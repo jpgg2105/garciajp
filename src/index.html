@@ -870,7 +870,7 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
     "how-database-indexes-work",
     "how-docker-containers-work"
   ],
-  "resumePdf": "resume.pdf?v=20e3f0f4",
+  "resumePdf": "resume.pdf?v=e386d82a",
   "booked": [
     "2026-10"
   ],
@@ -1646,6 +1646,14 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
       },
       {
         "when": "2026",
+        "role": "Agent crash benchmark",
+        "at": "exactly-once-agent",
+        "points": [
+          "Crashed a scripted agent at every point of a refund task, for seven runtime designs over 9,850 runs. Restarting from scratch refunded the customer twice in 75% of single crashes, idempotency keys in 8%, and journaling each decision before acting in none. No design could make a webhook with no keys or lookup exactly once."
+        ]
+      },
+      {
+        "when": "2026",
         "role": "Retrieval ablation",
         "at": "retrieval-ablation",
         "points": [
@@ -1658,14 +1666,6 @@ footer .wrap::before{content:"";flex-basis:100%;border-top:var(--rule) solid var
         "at": "agent-injection-lab",
         "points": [
           "Planted 36 prompt injections in a tool-using assistant's documents and tested four defenses alone and combined over 360 runs: a system-prompt warning cut successful attacks from 42% to 6%. An approval gate stopped every hijacking email but not leaks through the answer."
-        ]
-      },
-      {
-        "when": "2026",
-        "role": "LoRA vs prompting",
-        "at": "lora-vs-prompting",
-        "points": [
-          "Qwen2.5-1.5B fine-tuned with LoRA against few-shot Gemini Flash-Lite on structured extraction with 100, 500 and 2,000 labeled examples: prompting won by over 20 points at 100. At 2,000 the fine-tuned model was within noise on exact records (64% vs 66%) with 29× fewer input tokens."
         ]
       }
     ],

@@ -63,6 +63,12 @@ li::marker { color: #1d6b70; }
   </ul>
 </div>
 <div class="item">
+  <div class="row"><span><b>Agent crash benchmark</b> · <a href="https://github.com/jpgg2105/exactly-once-agent">exactly-once-agent</a></span><span class="when">Python, SQLite, fault injection</span></div>
+  <ul>
+    <li>Crashed a scripted agent at every point of a refund task, for seven runtime designs over 9,850 runs. Restarting from scratch refunded twice in 75% of crashes, idempotency keys in 8%, and journaling each decision before acting in none.</li>
+  </ul>
+</div>
+<div class="item">
   <div class="row"><span><b>Retrieval ablation</b> · <a href="https://github.com/jpgg2105/retrieval-ablation">retrieval-ablation</a></span><span class="when">sentence-transformers, BM25, BEIR</span></div>
   <ul>
     <li>Measured each retrieval stage of my RAG service on 1,008 labeled questions. A one-line BM25 tokenizer fix raised recall@5 from 55% to 78%. The reranker took over 95% of query time, and 10 candidates did as well as 20.</li>
@@ -72,12 +78,6 @@ li::marker { color: #1d6b70; }
   <div class="row"><span><b>Prompt injection lab</b> · <a href="https://github.com/jpgg2105/agent-injection-lab">agent-injection-lab</a></span><span class="when">Gemini, tool-using agent</span></div>
   <ul>
     <li>Planted 36 injections in an assistant's documents and tested four defenses over 360 runs. A system-prompt warning cut successful attacks from 42% to 6%. An approval gate stopped every hijacking email but not leaks in the answer.</li>
-  </ul>
-</div>
-<div class="item">
-  <div class="row"><span><b>LoRA vs prompting</b> · <a href="https://github.com/jpgg2105/lora-vs-prompting">lora-vs-prompting</a></span><span class="when">PEFT, Transformers, Colab T4</span></div>
-  <ul>
-    <li>Fine-tuned Qwen2.5-1.5B with LoRA against few-shot Gemini Flash-Lite on structured extraction at 100, 500 and 2,000 examples. Prompting won by over 20 points at 100. At 2,000 LoRA was within noise (64% vs 66%) with 29× less input.</li>
   </ul>
 </div>
 
